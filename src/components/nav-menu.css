@@ -1,0 +1,77 @@
+@layer bestiary.components {
+    .b-menubar {
+        --b-menubar-bg: var(--b-bg-surface);
+        --b-menubar-border: var(--b-border-default);
+        --b-menubar-radius: var(--b-radius-md);
+
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: calc(var(--b-space-unit) * 1);
+        padding: calc(var(--b-space-unit) * 1.5);
+        border: var(--b-border-width) solid var(--b-menubar-border);
+        border-radius: var(--b-menubar-radius);
+        background-color: var(--b-menubar-bg);
+        list-style: none;
+    }
+
+    .b-sidebar-nav {
+        --b-sidebar-gap: calc(var(--b-space-unit) * 1);
+
+        display: flex;
+        flex-direction: column;
+        gap: var(--b-sidebar-gap);
+        list-style: none;
+    }
+
+    .b-nav-group {
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--b-space-unit) * 0.75);
+        margin-block-start: calc(var(--b-space-unit) * 2);
+
+        &:first-child {
+            margin-block-start: 0;
+        }
+    }
+
+    .b-nav-item {
+        --b-nav-item-radius: var(--b-radius-md);
+        --b-nav-item-px: calc(var(--b-space-unit) * 3);
+        --b-nav-item-py: calc(var(--b-space-unit) * 2);
+
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--b-space-unit) * 2);
+        padding-inline: var(--b-nav-item-px);
+        padding-block: var(--b-nav-item-py);
+        border: 0;
+        border-radius: var(--b-nav-item-radius);
+        background: transparent;
+        color: var(--b-text-muted);
+        font-size: var(--b-text-sm);
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color var(--b-duration-fast) var(--b-ease-default), color
+            var(--b-duration-fast) var(--b-ease-default);
+
+        &:hover:not(:disabled, [aria-disabled="true"]) {
+            background-color: var(--b-bg-muted);
+            color: var(--b-text-main);
+        }
+
+        &[aria-current="page"],
+        &[data-state="active"] {
+            background-color: color-mix(in oklch, var(--b-color-primary) 14%, transparent);
+            color: var(--b-color-primary);
+            font-weight: 600;
+        }
+
+        &:disabled,
+        &[aria-disabled="true"] {
+            opacity: 0.45;
+            pointer-events: none;
+        }
+    }
+}

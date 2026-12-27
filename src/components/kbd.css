@@ -1,0 +1,36 @@
+@layer bestiary.components {
+    .b-kbd {
+        --b-kbd-bg: var(--b-bg-muted);
+        --b-kbd-color: var(--b-text-main);
+        --b-kbd-border: var(--b-border-default);
+        --b-kbd-radius: var(--b-radius-xs);
+        --b-kbd-font-size: var(--b-text-xs);
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 1.5em;
+        padding-inline: calc(var(--b-space-unit) * 1.5);
+        padding-block: calc(var(--b-space-unit) * 0.5);
+        border: var(--b-border-width) solid var(--b-kbd-border);
+        border-block-end-width: 2px;
+        border-radius: var(--b-kbd-radius);
+        background-color: var(--b-kbd-bg);
+        color: var(--b-kbd-color);
+        font-family: var(--b-font-mono);
+        font-size: var(--b-kbd-font-size);
+        font-weight: 500;
+        line-height: 1.1;
+        box-shadow: var(--b-shadow-xs);
+
+        &[data-size="sm"] {
+            --b-kbd-font-size: 0.6875rem;
+            padding-inline: calc(var(--b-space-unit) * 1);
+        }
+
+        &[data-size="lg"] {
+            --b-kbd-font-size: var(--b-text-sm);
+            padding-inline: calc(var(--b-space-unit) * 2);
+        }
+    }
+}

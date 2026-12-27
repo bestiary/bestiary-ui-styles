@@ -1,0 +1,89 @@
+@layer bestiary.components {
+    .b-tree {
+        --b-tree-indent: calc(var(--b-space-unit) * 5);
+        --b-tree-radius: var(--b-radius-sm);
+
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        list-style: none;
+        font-size: var(--b-text-sm);
+        color: var(--b-text-main);
+
+        &[aria-disabled="true"],
+        &[data-disabled="true"] {
+            opacity: 0.55;
+            pointer-events: none;
+        }
+    }
+
+    .b-tree-item {
+        display: flex;
+        flex-direction: column;
+
+        &[aria-expanded="false"] > .b-tree-children {
+            display: none;
+        }
+
+        &[aria-expanded="true"] > .b-tree-row .b-tree-toggle {
+            transform: rotate(90deg);
+        }
+    }
+
+    .b-tree-row {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--b-space-unit) * 1.5);
+        padding: calc(var(--b-space-unit) * 1.5) calc(var(--b-space-unit) * 2.5);
+        border-radius: var(--b-tree-radius);
+        cursor: pointer;
+        user-select: none;
+        transition: background-color var(--b-duration-fast) var(--b-ease-default);
+
+        &:hover {
+            background-color: var(--b-bg-muted);
+        }
+
+        &[aria-selected="true"],
+        &[data-selected="true"] {
+            background-color: color-mix(in oklch, var(--b-color-primary) 14%, transparent);
+            color: var(--b-color-primary);
+            font-weight: 500;
+        }
+
+        &[aria-disabled="true"],
+        &[data-disabled="true"] {
+            opacity: 0.45;
+            pointer-events: none;
+        }
+    }
+
+    .b-tree-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: calc(var(--b-space-unit) * 5);
+        height: calc(var(--b-space-unit) * 5);
+        padding: 0;
+        border: 0;
+        border-radius: var(--b-radius-xs);
+        background: transparent;
+        color: var(--b-text-muted);
+        cursor: pointer;
+        transition: transform var(--b-duration-fast) var(--b-ease-default);
+
+        &:dir(rtl) {
+            transform: scaleX(-1);
+        }
+    }
+
+    .b-tree-children {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding-inline-start: var(--b-tree-indent);
+        margin-inline-start: calc(var(--b-space-unit) * 2.5);
+        border-inline-start: var(--b-border-width) solid var(--b-border-default);
+        list-style: none;
+    }
+}

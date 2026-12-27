@@ -1,0 +1,107 @@
+@layer bestiary.components {
+    .b-radio {
+        --b-accent: var(--b-color-primary);
+        --b-on-accent: var(--b-color-on-primary);
+        --b-radio-size: calc(var(--b-space-unit) * 4.5);
+        --b-radio-bg: var(--b-bg-surface);
+        --b-radio-border: var(--b-border-strong);
+
+        appearance: none;
+        position: relative;
+        display: inline-grid;
+        place-content: center;
+        flex-shrink: 0;
+        width: var(--b-radio-size);
+        height: var(--b-radio-size);
+        margin: 0;
+        border: var(--b-border-width) solid var(--b-radio-border);
+        border-radius: var(--b-radius-full);
+        background-color: var(--b-radio-bg);
+        cursor: pointer;
+        transition: background-color var(--b-duration-fast) var(--b-ease-default), border-color
+            var(--b-duration-fast) var(--b-ease-default);
+
+        &::after {
+            content: "";
+            width: calc(var(--b-radio-size) * 0.45);
+            height: calc(var(--b-radio-size) * 0.45);
+            border-radius: var(--b-radius-full);
+            background-color: var(--b-on-accent);
+            transform: scale(0);
+            transition: transform var(--b-duration-fast) var(--b-ease-default);
+        }
+
+        &[data-severity="secondary"] {
+            --b-accent: var(--b-color-secondary);
+            --b-on-accent: var(--b-color-on-secondary);
+        }
+
+        &[data-severity="success"] {
+            --b-accent: var(--b-color-success);
+            --b-on-accent: var(--b-color-on-success);
+        }
+
+        &[data-severity="info"] {
+            --b-accent: var(--b-color-info);
+            --b-on-accent: var(--b-color-on-info);
+        }
+
+        &[data-severity="warning"] {
+            --b-accent: var(--b-color-warning);
+            --b-on-accent: var(--b-color-on-warning);
+        }
+
+        &[data-severity="danger"] {
+            --b-accent: var(--b-color-danger);
+            --b-on-accent: var(--b-color-on-danger);
+        }
+
+        &[data-severity="contrast"] {
+            --b-accent: var(--b-color-contrast);
+            --b-on-accent: var(--b-color-on-contrast);
+        }
+
+        &[data-size="sm"] {
+            --b-radio-size: calc(var(--b-space-unit) * 3.75);
+        }
+
+        &[data-size="lg"] {
+            --b-radio-size: calc(var(--b-space-unit) * 5.5);
+        }
+
+        &:hover:not(:disabled) {
+            border-color: var(--b-accent);
+        }
+
+        &:checked {
+            background-color: var(--b-accent);
+            border-color: var(--b-accent);
+
+            &::after {
+                transform: scale(1);
+            }
+        }
+
+        &[aria-invalid="true"] {
+            --b-radio-border: var(--b-color-danger);
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    .b-radio-group {
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--b-space-unit) * 2.5);
+
+        &[data-orientation="horizontal"] {
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: calc(var(--b-space-unit) * 4);
+        }
+    }
+}

@@ -1,0 +1,148 @@
+@layer bestiary.components {
+    .b-drawer {
+        --b-drawer-bg: var(--b-bg-elevated);
+        --b-drawer-color: var(--b-text-main);
+        --b-drawer-border: var(--b-border-default);
+        --b-drawer-shadow: var(--b-shadow-lg);
+        --b-drawer-size: min(24rem, 100vw);
+        --b-drawer-pad-x: calc(var(--b-space-unit) * 5);
+        --b-drawer-pad-y: calc(var(--b-space-unit) * 4);
+        --b-drawer-enter-x: 100%;
+        --b-drawer-enter-y: 0;
+
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: auto;
+        inset-inline-end: 0;
+        margin: 0;
+        width: var(--b-drawer-size);
+        max-width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        padding: 0;
+        border: 0;
+        border-inline-start: var(--b-border-width) solid var(--b-drawer-border);
+        background-color: var(--b-drawer-bg);
+        color: var(--b-drawer-color);
+        box-shadow: var(--b-drawer-shadow);
+        z-index: var(--b-z-drawer);
+        overflow: hidden;
+        opacity: 0;
+        transform: translate3d(var(--b-drawer-enter-x), var(--b-drawer-enter-y), 0);
+        transition: opacity var(--b-duration-normal) var(--b-ease-default), transform
+            var(--b-duration-normal) var(--b-ease-default), overlay var(--b-duration-normal)
+            allow-discrete, display var(--b-duration-normal) allow-discrete;
+
+        /* Hide closed non-<dialog> drawers and invert slide direction in RTL */
+        &:not([open], [data-state="open"]) {
+            display: none;
+        }
+
+        &:dir(rtl) {
+            --b-drawer-enter-x: -100%;
+        }
+
+        &[open],
+        &[data-state="open"] {
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+
+            @starting-style {
+                opacity: 0;
+                transform: translate3d(var(--b-drawer-enter-x), var(--b-drawer-enter-y), 0);
+            }
+        }
+
+        &::backdrop {
+            background-color: oklch(10% 0.01 260 / 0.5);
+            opacity: 0;
+            transition: opacity var(--b-duration-normal) var(--b-ease-default), overlay
+                var(--b-duration-normal) allow-discrete, display var(--b-duration-normal)
+                allow-discrete;
+        }
+
+        &[open]::backdrop {
+            opacity: 1;
+
+            @starting-style {
+                opacity: 0;
+            }
+        }
+
+        &[data-side="left"] {
+            inset-inline-start: 0;
+            inset-inline-end: auto;
+            border-inline-start: 0;
+            border-inline-end: var(--b-border-width) solid var(--b-drawer-border);
+            --b-drawer-enter-x: -100%;
+
+            &:dir(rtl) {
+                --b-drawer-enter-x: 100%;
+            }
+        }
+
+        &[data-side="top"] {
+            inset-inline: 0;
+            inset-block-start: 0;
+            inset-block-end: auto;
+            width: 100vw;
+            height: auto;
+            max-height: 85dvh;
+            border-inline-start: 0;
+            border-block-end: var(--b-border-width) solid var(--b-drawer-border);
+            --b-drawer-enter-x: 0;
+            --b-drawer-enter-y: -100%;
+        }
+
+        &[data-side="bottom"] {
+            inset-inline: 0;
+            inset-block-start: auto;
+            inset-block-end: 0;
+            width: 100vw;
+            height: auto;
+            max-height: 85dvh;
+            border-inline-start: 0;
+            border-block-start: var(--b-border-width) solid var(--b-drawer-border);
+            --b-drawer-enter-x: 0;
+            --b-drawer-enter-y: 100%;
+        }
+
+        &[data-size="sm"] {
+            --b-drawer-size: min(18rem, 100vw);
+        }
+
+        &[data-size="lg"] {
+            --b-drawer-size: min(34rem, 100vw);
+        }
+    }
+
+    .b-drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--b-space-unit) * 3);
+        padding-inline: var(--b-drawer-pad-x);
+        padding-block: var(--b-drawer-pad-y);
+        border-block-end: var(--b-border-width) solid var(--b-border-default);
+        font-weight: 600;
+    }
+
+    .b-drawer-body {
+        flex: 1 1 auto;
+        padding-inline: var(--b-drawer-pad-x);
+        padding-block: var(--b-drawer-pad-y);
+        overflow-y: auto;
+    }
+
+    .b-drawer-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: calc(var(--b-space-unit) * 2);
+        padding-inline: var(--b-drawer-pad-x);
+        padding-block: calc(var(--b-drawer-pad-y) * 0.85);
+        border-block-start: var(--b-border-width) solid var(--b-border-default);
+    }
+}

@@ -1,0 +1,33 @@
+/**
+ * `@bestiary-ui/styles/contract` — zero-runtime TypeScript contract for Bestiary UI CSS classes,
+ * cascade layers, and `data-*` / `aria-*` attribute unions.
+ */
+export {
+    BESTIARY_CLASSES,
+    BESTIARY_LAYERS,
+    BESTIARY_LAYER_PREAMBLE,
+    type AlertVariant,
+    type AvatarShape,
+    type BadgeVariant,
+    type BestiaryClassKey,
+    type BestiaryClassName,
+    type BestiaryLayer,
+    type ButtonVariant,
+    type CardVariant,
+    type ChipVariant,
+    type ComponentSize,
+    type DisclosureState,
+    type DrawerSide,
+    type InputNumberLayout,
+    type InputVariant,
+    type ModalSize,
+    type Orientation,
+    type PasswordStrength,
+    type Severity,
+    type SkeletonShape,
+    type SpeedDialDirection,
+    type StepStatus,
+    type TabsVariant,
+    type ThemeName,
+    type ToastPosition,
+} from "./components.js";

@@ -1,0 +1,140 @@
+@layer bestiary.components {
+    .b-card {
+        --b-card-bg: var(--b-bg-surface);
+        --b-card-color: var(--b-text-main);
+        --b-card-border: var(--b-border-default);
+        --b-card-radius: var(--b-radius-lg);
+        --b-card-shadow: var(--b-shadow-sm);
+        --b-card-pad-x: calc(var(--b-space-unit) * 5);
+        --b-card-pad-y: calc(var(--b-space-unit) * 4);
+
+        display: flex;
+        flex-direction: column;
+        border: var(--b-border-width) solid var(--b-card-border);
+        border-radius: var(--b-card-radius);
+        background-color: var(--b-card-bg);
+        color: var(--b-card-color);
+        box-shadow: var(--b-card-shadow);
+        overflow: hidden;
+        transition: border-color var(--b-duration-fast) var(--b-ease-default), box-shadow
+            var(--b-duration-fast) var(--b-ease-default), transform var(--b-duration-fast)
+            var(--b-ease-default);
+
+        &[data-variant="outlined"] {
+            --b-card-shadow: none;
+        }
+
+        &[data-variant="filled"] {
+            --b-card-bg: var(--b-bg-muted);
+            --b-card-border: transparent;
+            --b-card-shadow: none;
+        }
+
+        &[data-fluid="true"] {
+            width: 100%;
+        }
+
+        &[data-raised="true"] {
+            --b-card-shadow: var(--b-shadow-md);
+
+            &:hover {
+                box-shadow: var(--b-shadow-lg);
+            }
+        }
+
+        &[data-size="xs"] {
+            --b-card-pad-x: calc(var(--b-space-unit) * 3);
+            --b-card-pad-y: calc(var(--b-space-unit) * 2.5);
+        }
+
+        &[data-size="sm"] {
+            --b-card-pad-x: calc(var(--b-space-unit) * 4);
+            --b-card-pad-y: calc(var(--b-space-unit) * 3);
+        }
+
+        &[data-size="lg"] {
+            --b-card-pad-x: calc(var(--b-space-unit) * 6);
+            --b-card-pad-y: calc(var(--b-space-unit) * 5);
+        }
+
+        &[data-size="xl"] {
+            --b-card-pad-x: calc(var(--b-space-unit) * 7.5);
+            --b-card-pad-y: calc(var(--b-space-unit) * 6);
+        }
+
+        &[data-loading="true"] {
+            position: relative;
+            pointer-events: none;
+            opacity: 0.78;
+
+            &::before {
+                content: "";
+                position: absolute;
+                inset-block-start: 0;
+                inset-inline: 0;
+                height: 3px;
+                background: linear-gradient(90deg, transparent, var(--b-color-primary), transparent);
+                background-size: 200% 100%;
+                animation: b-card-loading 1.2s var(--b-ease-default) infinite;
+            }
+        }
+
+        &[data-interactive="true"],
+        &[data-interactive=""] {
+            cursor: pointer;
+
+            &:hover {
+                border-color: var(--b-border-strong);
+                box-shadow: var(--b-shadow-md);
+                transform: translateY(-1px);
+            }
+        }
+    }
+
+    @keyframes b-card-loading {
+        0% {
+            background-position: 200% 0;
+        }
+        100% {
+            background-position: -200% 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .b-card[data-loading="true"]::before {
+            animation: none;
+        }
+    }
+
+    .b-card-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--b-space-unit) * 3);
+        padding-inline: var(--b-card-pad-x);
+        padding-block: var(--b-card-pad-y);
+        border-block-end: var(--b-border-width) solid var(--b-border-default);
+    }
+
+    .b-card-body {
+        flex: 1 1 auto;
+        padding-inline: var(--b-card-pad-x);
+        padding-block: var(--b-card-pad-y);
+    }
+
+    .b-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: calc(var(--b-space-unit) * 2);
+        padding-inline: var(--b-card-pad-x);
+        padding-block: calc(var(--b-card-pad-y) * 0.85);
+        border-block-start: var(--b-border-width) solid var(--b-border-default);
+        background-color: color-mix(in oklch, var(--b-bg-muted) 45%, transparent);
+
+        &:has(> .b-pagination) {
+            justify-content: space-between;
+        }
+    }
+}

@@ -1,0 +1,101 @@
+@layer bestiary.components {
+    .b-rating {
+        --b-accent: var(--b-color-warning);
+        --b-rating-size: 1.25rem;
+        --b-rating-gap: calc(var(--b-space-unit) * 1);
+        --b-rating-empty: var(--b-border-strong);
+
+        display: inline-flex;
+        align-items: center;
+        gap: var(--b-rating-gap);
+
+        &[data-severity="primary"] {
+            --b-accent: var(--b-color-primary);
+        }
+
+        &[data-severity="secondary"] {
+            --b-accent: var(--b-color-secondary);
+        }
+
+        &[data-severity="success"] {
+            --b-accent: var(--b-color-success);
+        }
+
+        &[data-severity="info"] {
+            --b-accent: var(--b-color-info);
+        }
+
+        &[data-severity="danger"] {
+            --b-accent: var(--b-color-danger);
+        }
+
+        &[data-severity="contrast"] {
+            --b-accent: var(--b-color-contrast);
+        }
+
+        &[data-size="sm"] {
+            --b-rating-size: 1rem;
+        }
+
+        &[data-size="lg"] {
+            --b-rating-size: 1.625rem;
+        }
+
+        &[aria-invalid="true"],
+        &[data-invalid="true"] {
+            --b-rating-empty: color-mix(in oklch, var(--b-color-danger) 55%, var(--b-border-strong));
+        }
+
+        &[aria-disabled="true"],
+        &[data-disabled="true"] {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+    }
+
+    .b-rating-item {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--b-rating-empty);
+        font-size: var(--b-rating-size);
+        line-height: 1;
+        cursor: pointer;
+        transition: color var(--b-duration-fast) var(--b-ease-default), transform
+            var(--b-duration-fast) var(--b-ease-default);
+
+        &:hover:not(:disabled) {
+            transform: scale(1.15);
+            color: var(--b-accent);
+        }
+
+        &[data-filled="true"],
+        &[data-filled=""] {
+            color: var(--b-accent);
+        }
+
+        &[data-half="true"],
+        &[data-half=""] {
+            background: linear-gradient(90deg, var(--b-accent) 50%, var(--b-rating-empty) 50%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+
+            /* Fill right half first in RTL layouts */
+            &:dir(rtl) {
+                background: linear-gradient(270deg, var(--b-accent) 50%, var(--b-rating-empty) 50%);
+                -webkit-background-clip: text;
+                background-clip: text;
+            }
+        }
+
+        &:disabled {
+            cursor: default;
+            pointer-events: none;
+        }
+    }
+}

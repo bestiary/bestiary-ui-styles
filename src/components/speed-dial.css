@@ -1,0 +1,74 @@
+@layer bestiary.components {
+    .b-speed-dial {
+        --b-speed-dial-gap: calc(var(--b-space-unit) * 2.5);
+
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        &[data-raised="true"] > .b-speed-dial-trigger {
+            box-shadow: var(--b-shadow-md);
+
+            &:hover {
+                box-shadow: var(--b-shadow-lg);
+            }
+        }
+
+        &[aria-disabled="true"],
+        &[data-disabled="true"] {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        &[data-direction="up"] > .b-speed-dial-actions {
+            flex-direction: column-reverse;
+            inset-block-end: calc(100% + var(--b-speed-dial-gap));
+            transform: translateY(6px) scale(0.95);
+        }
+
+        &[data-direction="down"] > .b-speed-dial-actions {
+            flex-direction: column;
+            inset-block-start: calc(100% + var(--b-speed-dial-gap));
+            transform: translateY(-6px) scale(0.95);
+        }
+
+        &[data-direction="left"] > .b-speed-dial-actions {
+            flex-direction: row-reverse;
+            inset-inline-end: calc(100% + var(--b-speed-dial-gap));
+            transform: translateX(6px) scale(0.95);
+        }
+
+        &[data-direction="right"] > .b-speed-dial-actions {
+            flex-direction: row;
+            inset-inline-start: calc(100% + var(--b-speed-dial-gap));
+            transform: translateX(-6px) scale(0.95);
+        }
+
+        /* Declared after [data-direction] rules so open transform always overrides closed offset */
+        &[data-state="open"] > .b-speed-dial-actions {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(0, 0) scale(1);
+        }
+    }
+
+    .b-speed-dial-trigger {
+        width: calc(var(--b-space-unit) * 12);
+        height: calc(var(--b-space-unit) * 12);
+        border-radius: var(--b-radius-full);
+        box-shadow: var(--b-shadow-md);
+    }
+
+    .b-speed-dial-actions {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: calc(var(--b-space-unit) * 2);
+        opacity: 0;
+        pointer-events: none;
+        z-index: var(--b-z-popover);
+        transition: opacity var(--b-duration-fast) var(--b-ease-default), transform
+            var(--b-duration-fast) var(--b-ease-default);
+    }
+}

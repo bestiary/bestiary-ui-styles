@@ -1,0 +1,11 @@
+ WARN  Issue while reading "/Users/veliar/.npmrc". EPERM: operation not permitted, open '/Users/veliar/.npmrc'
+
+> @bestiary-ui/styles-showcase@0.1.0 build /Users/veliar/Projects/bestiary/bestiary-ui/bestiary-ui-styles/examples/showcase
+> vite build
+
+vite v6.4.6 building for production...
+[2K[1Gtransforming (1) src/main.ts[2K[1G✓ 11 modules transformed.
+[2K[1Grendering chunks (1)...[2K[1G[2K[1Gcomputing gzip size (0)...[2K[1Gcomputing gzip size (1)...[2K[1Gcomputing gzip size (2)...[2K[1Gcomputing gzip size (3)...[2K[1Gdist/index.html                  0.43 kB │ gzip:  0.29 kB
+dist/assets/index-BUFJaPGm.css  67.78 kB │ gzip: 10.42 kB
+dist/assets/index-DBBtF81h.js   18.75 kB │ gzip:  4.76 kB
+✓ built in 429ms

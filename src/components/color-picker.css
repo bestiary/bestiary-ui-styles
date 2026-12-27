@@ -1,0 +1,114 @@
+@layer bestiary.components {
+    .b-color-picker {
+        --b-color-picker-bg: var(--b-bg-elevated);
+        --b-color-picker-border: var(--b-border-default);
+        --b-color-picker-radius: var(--b-radius-lg);
+        --b-color-picker-width: 15rem;
+
+        display: inline-flex;
+        flex-direction: column;
+        gap: calc(var(--b-space-unit) * 3);
+        width: var(--b-color-picker-width);
+        padding: calc(var(--b-space-unit) * 3);
+        border: var(--b-border-width) solid var(--b-color-picker-border);
+        border-radius: var(--b-color-picker-radius);
+        background-color: var(--b-color-picker-bg);
+        box-shadow: var(--b-shadow-md);
+
+        &[data-size="xs"] {
+            --b-color-picker-width: 11rem;
+        }
+
+        &[data-size="sm"] {
+            --b-color-picker-width: 13rem;
+        }
+
+        &[data-size="lg"] {
+            --b-color-picker-width: 18rem;
+        }
+
+        &[data-size="xl"] {
+            --b-color-picker-width: 21rem;
+        }
+
+        &[aria-invalid="true"],
+        &[data-invalid="true"] {
+            --b-color-picker-border: var(--b-color-danger);
+        }
+
+        &[aria-disabled="true"],
+        &[data-disabled="true"] {
+            opacity: 0.55;
+            pointer-events: none;
+        }
+    }
+
+    .b-color-area {
+        position: relative;
+        width: 100%;
+        height: 9rem;
+        border-radius: var(--b-radius-md);
+        background: linear-gradient(to top, oklch(0% 0 0), transparent),
+            linear-gradient(
+                to right,
+                oklch(100% 0 0),
+                var(--b-color-hue-value, oklch(60% 0.25 260))
+            );
+        cursor: crosshair;
+        overflow: hidden;
+    }
+
+    .b-color-hue,
+    .b-color-alpha {
+        position: relative;
+        width: 100%;
+        height: calc(var(--b-space-unit) * 3);
+        border-radius: var(--b-radius-full);
+        cursor: pointer;
+    }
+
+    .b-color-hue {
+        background: linear-gradient(
+            to right,
+            oklch(65% 0.25 0),
+            oklch(75% 0.22 60),
+            oklch(75% 0.22 120),
+            oklch(70% 0.2 180),
+            oklch(62% 0.24 240),
+            oklch(62% 0.25 300),
+            oklch(65% 0.25 360)
+        );
+    }
+
+    .b-color-alpha {
+        background: linear-gradient(
+                to right,
+                transparent,
+                var(--b-color-value, var(--b-color-primary))
+            ), repeating-conic-gradient(var(--b-bg-muted) 0% 25%, var(--b-bg-surface) 0% 50%) 50% /
+            8px 8px;
+    }
+
+    .b-color-swatch {
+        --b-swatch-size: calc(var(--b-space-unit) * 6);
+
+        display: inline-block;
+        width: var(--b-swatch-size);
+        height: var(--b-swatch-size);
+        border: var(--b-border-width) solid var(--b-border-strong);
+        border-radius: var(--b-radius-sm);
+        background-color: var(--b-color-value, var(--b-color-primary));
+        cursor: pointer;
+        box-shadow: var(--b-shadow-xs);
+        transition: transform var(--b-duration-fast) var(--b-ease-default);
+
+        &:hover {
+            transform: scale(1.08);
+        }
+
+        &[aria-selected="true"] {
+            outline: var(--b-ring-width) solid var(--b-ring-color);
+            outline-offset: 2px;
+        }
+    }
+}

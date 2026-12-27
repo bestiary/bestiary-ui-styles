@@ -1,0 +1,89 @@
+@layer bestiary.components {
+    .b-avatar {
+        --b-avatar-size: calc(var(--b-space-unit) * 10);
+        --b-avatar-bg: color-mix(in oklch, var(--b-color-primary) 16%, var(--b-bg-muted));
+        --b-avatar-color: var(--b-color-primary);
+        --b-avatar-radius: var(--b-radius-full);
+        --b-avatar-font-size: var(--b-text-sm);
+
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: var(--b-avatar-size);
+        height: var(--b-avatar-size);
+        border-radius: var(--b-avatar-radius);
+        background-color: var(--b-avatar-bg);
+        color: var(--b-avatar-color);
+        font-size: var(--b-avatar-font-size);
+        font-weight: 600;
+        line-height: 1;
+        text-transform: uppercase;
+        overflow: hidden;
+        user-select: none;
+
+        & > img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        &[data-shape="square"] {
+            --b-avatar-radius: var(--b-radius-md);
+        }
+
+        &[data-size="xs"] {
+            --b-avatar-size: calc(var(--b-space-unit) * 6);
+            --b-avatar-font-size: 0.625rem;
+        }
+
+        &[data-size="sm"] {
+            --b-avatar-size: calc(var(--b-space-unit) * 8);
+            --b-avatar-font-size: var(--b-text-xs);
+        }
+
+        &[data-size="lg"] {
+            --b-avatar-size: calc(var(--b-space-unit) * 12);
+            --b-avatar-font-size: var(--b-text-md);
+        }
+
+        &[data-size="xl"] {
+            --b-avatar-size: calc(var(--b-space-unit) * 16);
+            --b-avatar-font-size: var(--b-text-xl);
+        }
+    }
+
+    .b-avatar-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        & > .b-badge {
+            position: absolute;
+            inset-block-start: -0.25rem;
+            inset-inline-end: -0.25rem;
+            box-shadow: 0 0 0 2px var(--b-bg-surface);
+
+            &[data-dot="true"],
+            &[data-dot=""] {
+                inset-block-start: 0;
+                inset-inline-end: 0;
+            }
+        }
+    }
+
+    .b-avatar-group {
+        display: inline-flex;
+        align-items: center;
+
+        & > .b-avatar {
+            box-shadow: 0 0 0 2px var(--b-bg-surface);
+
+            &:not(:first-child) {
+                margin-inline-start: calc(var(--b-space-unit) * -2.5);
+            }
+        }
+    }
+}

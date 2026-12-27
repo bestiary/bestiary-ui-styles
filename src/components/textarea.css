@@ -1,0 +1,99 @@
+@layer bestiary.components {
+    .b-textarea {
+        --b-textarea-bg: var(--b-bg-surface);
+        --b-textarea-color: var(--b-text-main);
+        --b-textarea-placeholder: var(--b-text-muted);
+        --b-textarea-border: var(--b-border-strong);
+        --b-textarea-border-hover: var(--b-text-muted);
+        --b-textarea-border-focus: var(--b-color-primary);
+        --b-textarea-radius: var(--b-radius-md);
+        --b-textarea-px: calc(var(--b-space-unit) * 3);
+        --b-textarea-py: calc(var(--b-space-unit) * 2.25);
+        --b-textarea-font-size: var(--b-text-sm);
+        --b-textarea-min-height: calc(var(--b-space-unit) * 22);
+
+        display: block;
+        width: 100%;
+        min-height: var(--b-textarea-min-height);
+        padding-inline: var(--b-textarea-px);
+        padding-block: var(--b-textarea-py);
+        border: var(--b-border-width) solid var(--b-textarea-border);
+        border-radius: var(--b-textarea-radius);
+        background-color: var(--b-textarea-bg);
+        color: var(--b-textarea-color);
+        font-size: var(--b-textarea-font-size);
+        line-height: var(--b-leading-normal);
+        resize: vertical;
+        field-sizing: content;
+        box-shadow: var(--b-shadow-xs);
+        transition: border-color var(--b-duration-fast) var(--b-ease-default), background-color
+            var(--b-duration-fast) var(--b-ease-default), box-shadow var(--b-duration-fast)
+            var(--b-ease-default);
+
+        &::placeholder {
+            color: var(--b-textarea-placeholder);
+        }
+
+        &:hover:not(:disabled, [aria-disabled="true"], :read-only) {
+            border-color: var(--b-textarea-border-hover);
+        }
+
+        &:focus,
+        &:focus-visible {
+            outline: 2px solid transparent;
+            border-color: var(--b-textarea-border-focus);
+            box-shadow: 0 0 0 3px
+                color-mix(in oklch, var(--b-textarea-border-focus) 20%, transparent);
+        }
+
+        &[data-variant="filled"] {
+            --b-textarea-bg: var(--b-bg-muted);
+            --b-textarea-border: transparent;
+            --b-textarea-border-hover: var(--b-border-default);
+            box-shadow: none;
+
+            &:focus,
+            &:focus-visible {
+                background-color: var(--b-bg-surface);
+            }
+        }
+
+        &[data-size="sm"] {
+            --b-textarea-px: calc(var(--b-space-unit) * 2.5);
+            --b-textarea-py: calc(var(--b-space-unit) * 1.75);
+            --b-textarea-font-size: var(--b-text-xs);
+            --b-textarea-min-height: calc(var(--b-space-unit) * 18);
+        }
+
+        &[data-size="lg"] {
+            --b-textarea-px: calc(var(--b-space-unit) * 3.5);
+            --b-textarea-py: calc(var(--b-space-unit) * 3);
+            --b-textarea-font-size: var(--b-text-md);
+            --b-textarea-min-height: calc(var(--b-space-unit) * 28);
+        }
+
+        &[data-fluid="true"] {
+            width: 100%;
+        }
+
+        &[aria-invalid="true"],
+        &[data-invalid="true"] {
+            --b-textarea-border: var(--b-color-danger);
+            --b-textarea-border-hover: var(--b-color-danger);
+            --b-textarea-border-focus: var(--b-color-danger);
+        }
+
+        &:read-only:not(:disabled, [aria-disabled="true"], [data-disabled="true"]) {
+            background-color: color-mix(in oklch, var(--b-bg-muted) 55%, var(--b-bg-surface));
+            cursor: default;
+        }
+
+        &:disabled,
+        &[aria-disabled="true"],
+        &[data-disabled="true"] {
+            opacity: 0.55;
+            background-color: var(--b-bg-muted);
+            resize: none;
+        }
+    }
+}

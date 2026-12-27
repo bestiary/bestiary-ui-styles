@@ -1,0 +1,30 @@
+@layer bestiary.components {
+    .b-scroll-area {
+        --b-scrollbar-thumb: var(--b-border-strong);
+        --b-scrollbar-thumb-hover: var(--b-text-muted);
+        --b-scrollbar-track: transparent;
+        --b-scrollbar-size: 6px;
+
+        overflow: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--b-scrollbar-thumb) var(--b-scrollbar-track);
+
+        &::-webkit-scrollbar {
+            width: var(--b-scrollbar-size);
+            height: var(--b-scrollbar-size);
+        }
+
+        &::-webkit-scrollbar-track {
+            background: var(--b-scrollbar-track);
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background-color: var(--b-scrollbar-thumb);
+            border-radius: var(--b-radius-full);
+
+            &:hover {
+                background-color: var(--b-scrollbar-thumb-hover);
+            }
+        }
+    }
+}

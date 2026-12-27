@@ -1,0 +1,98 @@
+@layer bestiary.components {
+    .b-combobox {
+        --b-combobox-bg: var(--b-bg-surface);
+        --b-combobox-border: var(--b-border-strong);
+        --b-combobox-border-focus: var(--b-color-primary);
+        --b-combobox-radius: var(--b-radius-md);
+        --b-combobox-min-height: calc(var(--b-space-unit) * 10);
+        --b-combobox-pad: calc(var(--b-space-unit) * 1.5);
+
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: calc(var(--b-space-unit) * 1.5);
+        width: 100%;
+        min-height: var(--b-combobox-min-height);
+        padding: var(--b-combobox-pad) calc(var(--b-space-unit) * 2.5);
+        border: var(--b-border-width) solid var(--b-combobox-border);
+        border-radius: var(--b-combobox-radius);
+        background-color: var(--b-combobox-bg);
+        box-shadow: var(--b-shadow-xs);
+        transition: border-color var(--b-duration-fast) var(--b-ease-default), box-shadow
+            var(--b-duration-fast) var(--b-ease-default);
+
+        &:focus-within {
+            border-color: var(--b-combobox-border-focus);
+            box-shadow: 0 0 0 3px
+                color-mix(in oklch, var(--b-combobox-border-focus) 20%, transparent);
+        }
+
+        &[data-variant="filled"] {
+            --b-combobox-bg: var(--b-bg-muted);
+            --b-combobox-border: transparent;
+            box-shadow: none;
+        }
+
+        &[data-size="sm"] {
+            --b-combobox-min-height: calc(var(--b-space-unit) * 8.5);
+            --b-combobox-radius: var(--b-radius-sm);
+        }
+
+        &[data-size="lg"] {
+            --b-combobox-min-height: calc(var(--b-space-unit) * 11.5);
+        }
+
+        &[data-fluid="true"] {
+            width: 100%;
+        }
+
+        &:has([aria-invalid="true"], [data-invalid="true"]),
+        &[aria-invalid="true"],
+        &[data-invalid="true"] {
+            --b-combobox-border: var(--b-color-danger);
+            --b-combobox-border-focus: var(--b-color-danger);
+        }
+
+        /* Scope :has() to .b-combobox-input so chip remove buttons do not affect container state */
+        &:has(> .b-combobox-input:read-only) {
+            background-color: color-mix(in oklch, var(--b-bg-muted) 55%, var(--b-bg-surface));
+        }
+
+        &[data-loading="true"] {
+            cursor: wait;
+            opacity: 0.8;
+        }
+
+        &:has(> .b-combobox-input:disabled, > .b-combobox-input[aria-disabled="true"]),
+        &[aria-disabled="true"],
+        &[data-disabled="true"] {
+            opacity: 0.55;
+            background-color: var(--b-bg-muted);
+            pointer-events: none;
+        }
+    }
+
+    .b-combobox-chips {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: calc(var(--b-space-unit) * 1);
+    }
+
+    .b-combobox-input {
+        flex: 1 1 6rem;
+        min-width: 4rem;
+        border: 0;
+        background: transparent;
+        color: var(--b-text-main);
+        font-size: var(--b-text-sm);
+        line-height: var(--b-leading-normal);
+        /* Transparent outline preserves visible focus indicator in forced-colors mode */
+        outline: 2px solid transparent;
+
+        &::placeholder {
+            color: var(--b-text-muted);
+        }
+    }
+}

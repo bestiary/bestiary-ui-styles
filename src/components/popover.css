@@ -1,0 +1,52 @@
+@layer bestiary.components {
+    .b-popover {
+        --b-popover-bg: var(--b-bg-elevated);
+        --b-popover-color: var(--b-text-main);
+        --b-popover-border: var(--b-border-default);
+        --b-popover-radius: var(--b-radius-lg);
+        --b-popover-shadow: var(--b-shadow-lg);
+        --b-popover-pad: calc(var(--b-space-unit) * 4);
+
+        padding: var(--b-popover-pad);
+        border: var(--b-border-width) solid var(--b-popover-border);
+        border-radius: var(--b-popover-radius);
+        background-color: var(--b-popover-bg);
+        color: var(--b-popover-color);
+        box-shadow: var(--b-popover-shadow);
+        z-index: var(--b-z-popover);
+        max-width: min(24rem, calc(100vw - 2rem));
+
+        /* Keep :popover-open and [data-state] in separate rules so browsers without Popover API still apply [data-state] */
+        &[popover]:not(:popover-open) {
+            display: none;
+        }
+
+        &[data-state="closed"] {
+            display: none;
+        }
+
+        &:popover-open {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity var(--b-duration-fast) var(--b-ease-default), transform
+                var(--b-duration-fast) var(--b-ease-default);
+
+            @starting-style {
+                opacity: 0;
+                transform: translateY(-4px);
+            }
+        }
+
+        &[data-state="open"] {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity var(--b-duration-fast) var(--b-ease-default), transform
+                var(--b-duration-fast) var(--b-ease-default);
+
+            @starting-style {
+                opacity: 0;
+                transform: translateY(-4px);
+            }
+        }
+    }
+}

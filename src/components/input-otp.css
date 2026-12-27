@@ -1,0 +1,83 @@
+@layer bestiary.components {
+    .b-otp {
+        --b-otp-gap: calc(var(--b-space-unit) * 2);
+        --b-otp-slot-size: calc(var(--b-space-unit) * 11);
+        --b-otp-radius: var(--b-radius-md);
+        --b-otp-font-size: var(--b-text-lg);
+
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--b-otp-gap);
+        max-width: 100%;
+
+        &[data-variant="filled"] .b-otp-slot {
+            background-color: var(--b-bg-muted);
+            border-color: transparent;
+            box-shadow: none;
+        }
+
+        &[data-size="sm"] {
+            --b-otp-slot-size: calc(var(--b-space-unit) * 9);
+            --b-otp-font-size: var(--b-text-md);
+            --b-otp-radius: var(--b-radius-sm);
+        }
+
+        &[data-size="lg"] {
+            --b-otp-slot-size: calc(var(--b-space-unit) * 13);
+            --b-otp-font-size: var(--b-text-xl);
+            --b-otp-radius: var(--b-radius-lg);
+        }
+    }
+
+    .b-otp-slot {
+        width: var(--b-otp-slot-size);
+        height: var(--b-otp-slot-size);
+        border: var(--b-border-width) solid var(--b-border-strong);
+        border-radius: var(--b-otp-radius);
+        background-color: var(--b-bg-surface);
+        color: var(--b-text-main);
+        font-family: var(--b-font-mono);
+        font-size: var(--b-otp-font-size);
+        font-weight: 600;
+        text-align: center;
+        box-shadow: var(--b-shadow-xs);
+        transition: border-color var(--b-duration-fast) var(--b-ease-default), box-shadow
+            var(--b-duration-fast) var(--b-ease-default);
+
+        &:hover:not(:disabled) {
+            border-color: var(--b-border-strong);
+        }
+
+        &:focus,
+        &:focus-visible,
+        &[data-active="true"] {
+            outline: 2px solid transparent;
+            border-color: var(--b-color-primary);
+            box-shadow: 0 0 0 3px color-mix(in oklch, var(--b-color-primary) 20%, transparent);
+        }
+
+        &[aria-invalid="true"],
+        &[data-invalid="true"] {
+            border-color: var(--b-color-danger);
+        }
+
+        &:read-only:not(:disabled) {
+            background-color: color-mix(in oklch, var(--b-bg-muted) 55%, var(--b-bg-surface));
+            cursor: default;
+        }
+
+        &:disabled,
+        &[aria-disabled="true"],
+        &[data-disabled="true"] {
+            opacity: 0.5;
+            background-color: var(--b-bg-muted);
+        }
+    }
+
+    .b-otp-separator {
+        color: var(--b-text-muted);
+        font-weight: 600;
+        user-select: none;
+    }
+}

@@ -1,0 +1,45 @@
+@layer bestiary.components {
+    .b-divider {
+        --b-divider-color: var(--b-border-default);
+        --b-divider-thickness: var(--b-border-width);
+        --b-divider-gap: calc(var(--b-space-unit) * 3);
+
+        display: flex;
+        align-items: center;
+        gap: var(--b-divider-gap);
+        width: 100%;
+        color: var(--b-text-muted);
+        font-size: var(--b-text-xs);
+        font-weight: 500;
+        border: 0;
+
+        &::before,
+        &::after {
+            content: "";
+            flex: 1 1 auto;
+            block-size: var(--b-divider-thickness);
+            background-color: var(--b-divider-color);
+        }
+
+        &:empty {
+            gap: 0;
+
+            &::after {
+                display: none;
+            }
+        }
+
+        &[data-orientation="vertical"] {
+            flex-direction: column;
+            width: auto;
+            align-self: stretch;
+            min-height: calc(var(--b-space-unit) * 4);
+
+            &::before,
+            &::after {
+                inline-size: var(--b-divider-thickness);
+                block-size: auto;
+            }
+        }
+    }
+}

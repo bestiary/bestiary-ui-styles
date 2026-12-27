@@ -1,0 +1,56 @@
+@layer bestiary.components {
+    .b-float-label {
+        --b-float-label-color: var(--b-text-muted);
+        --b-float-label-focus-color: var(--b-color-primary);
+        --b-float-label-bg: var(--b-bg-surface);
+
+        position: relative;
+        display: block;
+        width: 100%;
+
+        & > label {
+            position: absolute;
+            inset-inline-start: calc(var(--b-space-unit) * 3);
+            top: 50%;
+            transform: translateY(-50%);
+            padding-inline: calc(var(--b-space-unit) * 1);
+            background-color: transparent;
+            color: var(--b-float-label-color);
+            font-size: var(--b-text-sm);
+            line-height: 1;
+            pointer-events: none;
+            transition:
+                top var(--b-duration-fast) var(--b-ease-default),
+                transform var(--b-duration-fast) var(--b-ease-default),
+                font-size var(--b-duration-fast) var(--b-ease-default),
+                color var(--b-duration-fast) var(--b-ease-default),
+                background-color var(--b-duration-fast) var(--b-ease-default);
+        }
+
+        /* Textareas align resting label near top edge rather than vertical center */
+        &:has(> textarea) > label {
+            top: 0.75rem;
+            transform: none;
+        }
+
+        /* Scoped to form controls so the <label> itself never triggers :not(:placeholder-shown) */
+        &:has(input:focus, textarea:focus, select:focus) > label,
+        &:has(input:not(:placeholder-shown), textarea:not(:placeholder-shown), select:valid)
+            > label,
+        &[data-filled="true"] > label {
+            top: 0;
+            transform: translateY(-50%);
+            background-color: var(--b-float-label-bg);
+            font-size: var(--b-text-xs);
+            font-weight: 500;
+        }
+
+        &:has(input:focus, textarea:focus, select:focus) > label {
+            color: var(--b-float-label-focus-color);
+        }
+
+        &:has([aria-invalid="true"], [data-invalid="true"]) > label {
+            color: var(--b-color-danger);
+        }
+    }
+}

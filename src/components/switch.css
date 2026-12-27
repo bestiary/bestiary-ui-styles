@@ -1,0 +1,97 @@
+@layer bestiary.components {
+    .b-switch {
+        --b-accent: var(--b-color-primary);
+        --b-on-accent: var(--b-color-on-primary);
+        --b-switch-width: calc(var(--b-space-unit) * 10);
+        --b-switch-height: calc(var(--b-space-unit) * 5.5);
+        --b-switch-pad: 2px;
+        --b-switch-bg: var(--b-border-strong);
+        --b-switch-thumb: var(--b-bg-surface);
+
+        appearance: none;
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+        width: var(--b-switch-width);
+        height: var(--b-switch-height);
+        padding: var(--b-switch-pad);
+        margin: 0;
+        border: 0;
+        border-radius: var(--b-radius-full);
+        background-color: var(--b-switch-bg);
+        cursor: pointer;
+        transition: background-color var(--b-duration-fast) var(--b-ease-default);
+
+        &::after {
+            content: "";
+            width: calc(var(--b-switch-height) - var(--b-switch-pad) * 2);
+            height: calc(var(--b-switch-height) - var(--b-switch-pad) * 2);
+            border-radius: var(--b-radius-full);
+            background-color: var(--b-switch-thumb);
+            box-shadow: var(--b-shadow-xs);
+            transition: transform var(--b-duration-fast) var(--b-ease-default);
+        }
+
+        &[data-severity="secondary"] {
+            --b-accent: var(--b-color-secondary);
+        }
+
+        &[data-severity="success"] {
+            --b-accent: var(--b-color-success);
+        }
+
+        &[data-severity="info"] {
+            --b-accent: var(--b-color-info);
+        }
+
+        &[data-severity="warning"] {
+            --b-accent: var(--b-color-warning);
+        }
+
+        &[data-severity="danger"] {
+            --b-accent: var(--b-color-danger);
+        }
+
+        &[data-severity="contrast"] {
+            --b-accent: var(--b-color-contrast);
+        }
+
+        &[data-size="sm"] {
+            --b-switch-width: calc(var(--b-space-unit) * 8);
+            --b-switch-height: calc(var(--b-space-unit) * 4.5);
+        }
+
+        &[data-size="lg"] {
+            --b-switch-width: calc(var(--b-space-unit) * 12);
+            --b-switch-height: calc(var(--b-space-unit) * 6.5);
+        }
+
+        &:checked,
+        &[aria-checked="true"] {
+            background-color: var(--b-accent);
+
+            &::after {
+                transform: translateX(calc(var(--b-switch-width) - var(--b-switch-height)));
+            }
+
+            /* Mirror thumb slide direction in RTL layouts */
+            &:dir(rtl)::after {
+                transform: translateX(calc((var(--b-switch-width) - var(--b-switch-height)) * -1));
+            }
+        }
+
+        /* Use box-shadow instead of outline so :focus-visible ring never collides with invalid state */
+        &[aria-invalid="true"],
+        &[data-invalid="true"] {
+            box-shadow: 0 0 0 2px var(--b-color-danger);
+        }
+
+        &:disabled,
+        &[aria-disabled="true"],
+        &[data-disabled="true"] {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+}

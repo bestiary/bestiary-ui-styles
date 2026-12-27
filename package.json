@@ -1,0 +1,72 @@
+{
+    "name": "@bestiary-ui/styles",
+    "version": "1.0.0",
+    "description": "Framework-agnostic modern CSS design system for Bestiary UI",
+    "license": "MIT",
+    "keywords": [
+        "bestiary-ui",
+        "css",
+        "design-system",
+        "tokens",
+        "oklch",
+        "css-layers",
+        "themes",
+        "framework-agnostic",
+        "ui-components"
+    ],
+    "publishConfig": {
+        "access": "public"
+    },
+    "type": "module",
+    "packageManager": "pnpm@10.26.2",
+    "engines": {
+        "node": ">=20"
+    },
+    "sideEffects": ["**/*.css"],
+    "files": ["dist", "COMPONENTS_CONTRACT.md"],
+    "style": "./dist/index.css",
+    "web-types": "./dist/web-types.json",
+    "exports": {
+        ".": "./dist/index.css",
+        "./index.css": "./dist/index.css",
+        "./layers.css": "./dist/layers.css",
+        "./reset.css": "./dist/reset.css",
+        "./tokens.css": "./dist/tokens.css",
+        "./base.css": "./dist/base.css",
+        "./themes/*.css": "./dist/themes/*.css",
+        "./components/*.css": "./dist/components/*.css",
+        "./web-types.json": "./dist/web-types.json",
+        "./vscode.html-custom-data.json": "./dist/vscode.html-custom-data.json",
+        "./vscode.css-custom-data.json": "./dist/vscode.css-custom-data.json",
+        "./contract": {
+            "types": "./dist/contract/index.d.ts",
+            "import": "./dist/contract/index.js"
+        }
+    },
+    "scripts": {
+        "build": "tsx scripts/build.ts && tsc -p tsconfig.json",
+        "typecheck": "tsc -p tsconfig.json --noEmit",
+        "format": "biome format --write src scripts tests e2e biome.json package.json tsconfig.json",
+        "format:check": "biome format src scripts tests e2e biome.json package.json tsconfig.json",
+        "test": "vitest run tests/",
+        "test:e2e": "playwright test",
+        "dev:showcase": "vite showcase",
+        "build:showcase": "vite build showcase",
+        "docs:dev": "vitepress dev docs",
+        "docs:build": "pnpm build && vitepress build docs",
+        "docs:preview": "vitepress preview docs",
+        "changeset": "changeset"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "^1.9.4",
+        "@changesets/cli": "^2.29.4",
+        "@playwright/test": "^1.52.0",
+        "@types/node": "^22.15.0",
+        "lightningcss": "^1.29.2",
+        "tsx": "^4.19.3",
+        "typescript": "^5.8.3",
+        "vite": "^6.2.0",
+        "vitepress": "^1.6.3",
+        "vitest": "^3.1.4"
+    }
+}

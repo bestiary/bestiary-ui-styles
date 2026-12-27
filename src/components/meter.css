@@ -1,0 +1,65 @@
+@layer bestiary.components {
+    .b-meter {
+        --b-meter-height: calc(var(--b-space-unit) * 2.5);
+        --b-meter-radius: var(--b-radius-full);
+        --b-meter-gap: calc(var(--b-space-unit) * 2.5);
+
+        display: flex;
+        flex-direction: column;
+        gap: var(--b-meter-gap);
+        width: 100%;
+    }
+
+    .b-meter-track {
+        display: flex;
+        width: 100%;
+        height: var(--b-meter-height);
+        border-radius: var(--b-meter-radius);
+        background-color: var(--b-bg-muted);
+        overflow: hidden;
+        gap: 2px;
+    }
+
+    .b-meter-segment {
+        --b-accent: var(--b-color-primary);
+
+        height: 100%;
+        width: var(--b-meter-value, 0%);
+        background-color: var(--b-accent);
+        transition: width var(--b-duration-normal) var(--b-ease-default);
+
+        &[data-severity="secondary"] {
+            --b-accent: var(--b-color-secondary);
+        }
+
+        &[data-severity="success"] {
+            --b-accent: var(--b-color-success);
+        }
+
+        &[data-severity="info"] {
+            --b-accent: var(--b-color-info);
+        }
+
+        &[data-severity="warning"] {
+            --b-accent: var(--b-color-warning);
+        }
+
+        &[data-severity="danger"] {
+            --b-accent: var(--b-color-danger);
+        }
+
+        &[data-severity="contrast"] {
+            --b-accent: var(--b-color-contrast);
+        }
+    }
+
+    .b-meter-legend {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: calc(var(--b-space-unit) * 4);
+        font-size: var(--b-text-xs);
+        color: var(--b-text-muted);
+        list-style: none;
+    }
+}

@@ -1,0 +1,45 @@
+@layer bestiary.components {
+    .b-breadcrumb {
+        --b-breadcrumb-gap: calc(var(--b-space-unit) * 2);
+        --b-breadcrumb-color: var(--b-text-muted);
+        --b-breadcrumb-current-color: var(--b-text-main);
+
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--b-breadcrumb-gap);
+        list-style: none;
+        font-size: var(--b-text-sm);
+        color: var(--b-breadcrumb-color);
+    }
+
+    .b-breadcrumb-item {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--b-breadcrumb-gap);
+
+        &:not(:first-child)::before {
+            content: "/";
+            color: var(--b-border-strong);
+            user-select: none;
+        }
+
+        & > a {
+            color: inherit;
+            text-decoration: none;
+            transition: color var(--b-duration-fast) var(--b-ease-default);
+
+            &:hover {
+                color: var(--b-breadcrumb-current-color);
+                text-decoration: underline;
+            }
+        }
+
+        &[aria-current="page"],
+        & > [aria-current="page"] {
+            color: var(--b-breadcrumb-current-color);
+            font-weight: 500;
+            pointer-events: none;
+        }
+    }
+}

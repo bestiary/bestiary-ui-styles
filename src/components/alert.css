@@ -1,0 +1,75 @@
+@layer bestiary.components {
+    .b-alert {
+        --b-accent: var(--b-color-info);
+        --b-on-accent: var(--b-color-on-info);
+        --b-alert-bg: color-mix(in oklch, var(--b-accent) 12%, var(--b-bg-surface));
+        --b-alert-color: var(--b-text-main);
+        --b-alert-title-color: color-mix(in oklch, var(--b-accent), var(--b-text-main) 25%);
+        --b-alert-border: color-mix(in oklch, var(--b-accent) 32%, transparent);
+        --b-alert-radius: var(--b-radius-md);
+        --b-alert-pad: calc(var(--b-space-unit) * 3.5);
+
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--b-space-unit) * 1);
+        padding: var(--b-alert-pad);
+        border: var(--b-border-width) solid var(--b-alert-border);
+        border-radius: var(--b-alert-radius);
+        background-color: var(--b-alert-bg);
+        color: var(--b-alert-color);
+        font-size: var(--b-text-sm);
+        line-height: var(--b-leading-normal);
+
+        &[data-severity="primary"] {
+            --b-accent: var(--b-color-primary);
+            --b-on-accent: var(--b-color-on-primary);
+        }
+
+        &[data-severity="secondary"] {
+            --b-accent: var(--b-color-secondary);
+            --b-on-accent: var(--b-color-on-secondary);
+        }
+
+        &[data-severity="success"] {
+            --b-accent: var(--b-color-success);
+            --b-on-accent: var(--b-color-on-success);
+        }
+
+        &[data-severity="warning"] {
+            --b-accent: var(--b-color-warning);
+            --b-on-accent: var(--b-color-on-warning);
+        }
+
+        &[data-severity="danger"] {
+            --b-accent: var(--b-color-danger);
+            --b-on-accent: var(--b-color-on-danger);
+        }
+
+        &[data-severity="contrast"] {
+            --b-accent: var(--b-color-contrast);
+            --b-on-accent: var(--b-color-on-contrast);
+        }
+
+        &[data-variant="solid"] {
+            --b-alert-bg: var(--b-accent);
+            --b-alert-color: var(--b-on-accent);
+            --b-alert-title-color: var(--b-on-accent);
+            --b-alert-border: transparent;
+        }
+
+        &[data-variant="outline"] {
+            --b-alert-bg: var(--b-bg-surface);
+            --b-alert-border: color-mix(in oklch, var(--b-accent) 55%, var(--b-border-default));
+        }
+    }
+
+    .b-alert-title {
+        font-weight: 600;
+        color: var(--b-alert-title-color);
+        line-height: var(--b-leading-tight);
+    }
+
+    .b-alert-body {
+        color: inherit;
+    }
+}

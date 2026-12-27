@@ -1,0 +1,49 @@
+@layer bestiary.theme {
+    [data-theme="dark"] {
+        color-scheme: dark;
+
+        --b-color-primary: oklch(68% 0.16 155);
+        --b-color-on-primary: oklch(16% 0.02 155);
+
+        --b-color-secondary: oklch(68% 0.035 260);
+        --b-color-on-secondary: oklch(16% 0.015 260);
+
+        --b-color-success: oklch(70% 0.16 150);
+        --b-color-on-success: oklch(16% 0.03 150);
+
+        --b-color-info: oklch(70% 0.15 235);
+        --b-color-on-info: oklch(16% 0.03 235);
+
+        --b-color-warning: oklch(80% 0.16 78);
+        --b-color-on-warning: oklch(18% 0.04 78);
+
+        --b-color-danger: oklch(66% 0.2 25);
+        --b-color-on-danger: oklch(16% 0.03 25);
+
+        --b-color-contrast: oklch(94% 0.008 260);
+        --b-color-on-contrast: oklch(16% 0.015 260);
+
+        --b-bg-canvas: oklch(16% 0.015 260);
+        --b-bg-surface: oklch(20% 0.016 260);
+        --b-bg-elevated: oklch(24.5% 0.018 260);
+        --b-bg-muted: oklch(27% 0.016 260);
+
+        --b-text-main: oklch(93% 0.008 260);
+        --b-text-muted: oklch(68% 0.016 260);
+        --b-text-inverse: oklch(16% 0.015 260);
+
+        --b-border-default: oklch(34% 0.016 260);
+        --b-border-strong: oklch(54% 0.02 260);
+
+        --b-ring-color: var(--b-color-primary);
+
+        --b-shadow-xs: 0 1px 2px 0 oklch(5% 0.01 260 / 0.35);
+        --b-shadow-sm: 0 1px 3px 0 oklch(5% 0.01 260 / 0.45), 0 1px 2px -1px
+            oklch(5% 0.01 260 / 0.35);
+        --b-shadow: var(--b-shadow-sm);
+        --b-shadow-md: 0 6px 14px -2px oklch(5% 0.01 260 / 0.5), 0 2px 6px -2px
+            oklch(5% 0.01 260 / 0.4);
+        --b-shadow-lg: 0 16px 32px -4px oklch(5% 0.01 260 / 0.6), 0 6px 12px -4px
+            oklch(5% 0.01 260 / 0.45);
+    }
+}

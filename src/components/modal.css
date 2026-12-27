@@ -1,0 +1,114 @@
+@layer bestiary.components {
+    .b-modal {
+        --b-modal-bg: var(--b-bg-elevated);
+        --b-modal-color: var(--b-text-main);
+        --b-modal-border: var(--b-border-default);
+        --b-modal-radius: var(--b-radius-xl);
+        --b-modal-shadow: var(--b-shadow-lg);
+        --b-modal-width: min(32rem, calc(100vw - 2rem));
+        --b-modal-pad-x: calc(var(--b-space-unit) * 5);
+        --b-modal-pad-y: calc(var(--b-space-unit) * 4);
+
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: var(--b-modal-width);
+        max-width: calc(100vw - 2rem);
+        height: fit-content;
+        max-height: calc(100dvh - 2rem);
+        padding: 0;
+        border: var(--b-border-width) solid var(--b-modal-border);
+        border-radius: var(--b-modal-radius);
+        background-color: var(--b-modal-bg);
+        color: var(--b-modal-color);
+        box-shadow: var(--b-modal-shadow);
+        z-index: var(--b-z-modal);
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+        transition: opacity var(--b-duration-normal) var(--b-ease-default), transform
+            var(--b-duration-normal) var(--b-ease-default), overlay var(--b-duration-normal)
+            allow-discrete, display var(--b-duration-normal) allow-discrete;
+
+        /* Hide closed non-<dialog> modals so inset: 0 never intercepts page clicks */
+        &:not([open], [data-state="open"]) {
+            display: none;
+        }
+
+        &[open],
+        &[data-state="open"] {
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+
+            @starting-style {
+                opacity: 0;
+                transform: translateY(8px) scale(0.98);
+            }
+        }
+
+        &::backdrop {
+            background-color: oklch(10% 0.01 260 / 0.5);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            transition: opacity var(--b-duration-normal) var(--b-ease-default), overlay
+                var(--b-duration-normal) allow-discrete, display var(--b-duration-normal)
+                allow-discrete;
+        }
+
+        &[open]::backdrop {
+            opacity: 1;
+
+            @starting-style {
+                opacity: 0;
+            }
+        }
+
+        &[data-size="sm"] {
+            --b-modal-width: min(24rem, calc(100vw - 2rem));
+        }
+
+        &[data-size="lg"] {
+            --b-modal-width: min(44rem, calc(100vw - 2rem));
+        }
+
+        &[data-size="xl"] {
+            --b-modal-width: min(60rem, calc(100vw - 2rem));
+        }
+
+        &[data-size="full"] {
+            --b-modal-width: calc(100vw - 2rem);
+            height: calc(100dvh - 2rem);
+        }
+    }
+
+    .b-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--b-space-unit) * 3);
+        padding-inline: var(--b-modal-pad-x);
+        padding-block: var(--b-modal-pad-y);
+        border-block-end: var(--b-border-width) solid var(--b-border-default);
+        font-weight: 600;
+    }
+
+    .b-modal-body {
+        flex: 1 1 auto;
+        padding-inline: var(--b-modal-pad-x);
+        padding-block: var(--b-modal-pad-y);
+        overflow-y: auto;
+    }
+
+    .b-modal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: calc(var(--b-space-unit) * 2);
+        padding-inline: var(--b-modal-pad-x);
+        padding-block: calc(var(--b-modal-pad-y) * 0.85);
+        border-block-start: var(--b-border-width) solid var(--b-border-default);
+        background-color: color-mix(in oklch, var(--b-bg-muted) 45%, transparent);
+    }
+}

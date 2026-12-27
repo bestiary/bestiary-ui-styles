@@ -1,0 +1,5 @@
+ WARN  Issue while reading "/Users/veliar/.npmrc". EPERM: operation not permitted, open '/Users/veliar/.npmrc'
+
+> @bestiary-ui/styles-showcase@0.1.0 typecheck /Users/veliar/Projects/bestiary/bestiary-ui/bestiary-ui-styles/examples/showcase
+> tsc --noEmit
+

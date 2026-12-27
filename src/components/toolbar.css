@@ -1,0 +1,49 @@
+@layer bestiary.components {
+    .b-toolbar {
+        --b-toolbar-bg: var(--b-bg-surface);
+        --b-toolbar-border: var(--b-border-default);
+        --b-toolbar-radius: var(--b-radius-md);
+        --b-toolbar-pad: calc(var(--b-space-unit) * 2);
+
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--b-space-unit) * 2.5);
+        padding: var(--b-toolbar-pad);
+        border: var(--b-border-width) solid var(--b-toolbar-border);
+        border-radius: var(--b-toolbar-radius);
+        background-color: var(--b-toolbar-bg);
+        box-shadow: var(--b-shadow-xs);
+
+        &[data-size="xs"] {
+            --b-toolbar-pad: calc(var(--b-space-unit) * 1);
+        }
+
+        &[data-size="sm"] {
+            --b-toolbar-pad: calc(var(--b-space-unit) * 1.5);
+        }
+
+        &[data-size="lg"] {
+            --b-toolbar-pad: calc(var(--b-space-unit) * 3);
+        }
+
+        &[data-size="xl"] {
+            --b-toolbar-pad: calc(var(--b-space-unit) * 4);
+        }
+    }
+
+    .b-toolbar-group {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--b-space-unit) * 1.5);
+    }
+
+    .b-toolbar-separator {
+        align-self: stretch;
+        inline-size: var(--b-border-width);
+        min-block-size: calc(var(--b-space-unit) * 5);
+        background-color: var(--b-border-default);
+        border: 0;
+    }
+}

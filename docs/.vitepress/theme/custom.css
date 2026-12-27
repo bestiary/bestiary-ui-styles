@@ -1,0 +1,201 @@
+@import "../../../dist/index.css";
+@import "../../../dist/themes/dark.css";
+@import "../../../dist/themes/high-contrast.css";
+@import "../../../dist/themes/compact.css";
+
+/* Bestiary Emerald Green Brand Palette for VitePress */
+:root {
+  --vp-c-brand-1: oklch(50% 0.15 155);
+  --vp-c-brand-2: oklch(45% 0.15 155);
+  --vp-c-brand-3: oklch(40% 0.15 155);
+  --vp-c-brand-soft: oklch(50% 0.15 155 / 0.14);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(
+    120deg,
+    oklch(50% 0.15 155) 20%,
+    oklch(60% 0.15 185) 100%
+  );
+}
+
+.dark {
+  --vp-c-brand-1: oklch(68% 0.16 155);
+  --vp-c-brand-2: oklch(62% 0.16 155);
+  --vp-c-brand-3: oklch(56% 0.16 155);
+  --vp-c-brand-soft: oklch(68% 0.16 155 / 0.16);
+}
+
+/* Isolate VitePress unlayered base.css & .vp-doc resets inside live Bestiary previews */
+.vp-bestiary-stage {
+  padding: 1.25rem;
+  background-color: var(--b-bg-canvas);
+  color: var(--b-text-main);
+  font-family: var(--b-font-sans);
+  line-height: var(--b-leading-normal);
+  overflow: visible;
+}
+
+.vp-bestiary-stage.vp-bestiary-stage :is(button, input, optgroup, select, textarea, a, hr, table, thead, tbody, tr, th, td, ul, ol, li, dl, dt, dd, p, dialog) {
+  border: revert-layer;
+  padding: revert-layer;
+  margin: revert-layer;
+  line-height: revert-layer;
+  color: revert-layer;
+  font-family: revert-layer;
+  font-size: revert-layer;
+  font-weight: revert-layer;
+  background: revert-layer;
+  outline: revert-layer;
+  text-decoration: revert-layer;
+  list-style: revert-layer;
+}
+
+.vp-bestiary-stage table {
+  display: table;
+  width: 100%;
+}
+
+/* Reusable Docs Components */
+.vp-demo-box {
+  margin: 1rem 0 1.5rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  overflow: visible;
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  font-size: 0.8rem;
+}
+
+.vp-demo-tabs {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.vp-demo-tab {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--vp-c-text-2);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.vp-demo-tab[data-active="true"] {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  border-color: color-mix(in oklch, var(--vp-c-brand-1) 30%, transparent);
+}
+
+.vp-demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-alt);
+  font-size: 0.78rem;
+}
+
+.vp-demo-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--vp-c-text-2);
+}
+
+.vp-demo-controls select {
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 5px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-size: 0.78rem;
+}
+
+.vp-demo-code {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  background: var(--vp-code-block-bg);
+  color: var(--vp-c-text-1);
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.vp-theme-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+  font-size: 0.8rem;
+}
+
+.vp-fw-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.75rem;
+}
+
+.vp-fw-switcher select {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.vp-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.vp-demo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Utility layer demo for Architecture & Composition pages */
+@layer bestiary.utilities {
+  .bg-primary {
+    background-color: var(--b-color-primary, oklch(54% 0.16 155));
+  }
+  .text-base {
+    font-size: var(--b-text-base, 1rem);
+  }
+  .shadow {
+    box-shadow: var(--b-shadow, 0 1px 3px 0 oklch(15% 0.02 260 / 0.08));
+  }
+  .p-8 {
+    padding: calc(var(--b-space-unit, 0.25rem) * 8);
+  }
+  .u-rounded-none {
+    border-radius: 0;
+  }
+}

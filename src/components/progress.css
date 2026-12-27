@@ -1,0 +1,77 @@
+@layer bestiary.components {
+    .b-progress {
+        --b-accent: var(--b-color-primary);
+        --b-progress-bg: var(--b-bg-muted);
+        --b-progress-height: calc(var(--b-space-unit) * 2);
+        --b-progress-radius: var(--b-radius-full);
+
+        position: relative;
+        width: 100%;
+        height: var(--b-progress-height);
+        border-radius: var(--b-progress-radius);
+        background-color: var(--b-progress-bg);
+        overflow: hidden;
+
+        &[data-severity="secondary"] {
+            --b-accent: var(--b-color-secondary);
+        }
+
+        &[data-severity="success"] {
+            --b-accent: var(--b-color-success);
+        }
+
+        &[data-severity="info"] {
+            --b-accent: var(--b-color-info);
+        }
+
+        &[data-severity="warning"] {
+            --b-accent: var(--b-color-warning);
+        }
+
+        &[data-severity="danger"] {
+            --b-accent: var(--b-color-danger);
+        }
+
+        &[data-severity="contrast"] {
+            --b-accent: var(--b-color-contrast);
+        }
+
+        &[data-size="sm"] {
+            --b-progress-height: calc(var(--b-space-unit) * 1.25);
+        }
+
+        &[data-size="lg"] {
+            --b-progress-height: calc(var(--b-space-unit) * 3.5);
+        }
+
+        &[data-indeterminate="true"] .b-progress-bar,
+        &[data-indeterminate=""] .b-progress-bar {
+            width: 40%;
+            animation: b-progress-indeterminate 1.4s var(--b-ease-default) infinite;
+        }
+    }
+
+    .b-progress-bar {
+        height: 100%;
+        width: var(--b-progress-value, 0%);
+        border-radius: inherit;
+        background-color: var(--b-accent);
+        transition: width var(--b-duration-normal) var(--b-ease-default);
+    }
+
+    @keyframes b-progress-indeterminate {
+        0% {
+            transform: translateX(-100%);
+        }
+        100% {
+            transform: translateX(350%);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .b-progress:is([data-indeterminate="true"], [data-indeterminate=""]) .b-progress-bar {
+            animation: none;
+            width: 100%;
+        }
+    }
+}

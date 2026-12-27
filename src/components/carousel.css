@@ -1,0 +1,65 @@
+@layer bestiary.components {
+    .b-carousel {
+        --b-carousel-radius: var(--b-radius-lg);
+        --b-carousel-gap: calc(var(--b-space-unit) * 3);
+
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--b-space-unit) * 3);
+        width: 100%;
+    }
+
+    .b-carousel-track {
+        display: flex;
+        gap: var(--b-carousel-gap);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        border-radius: var(--b-carousel-radius);
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .b-carousel-slide {
+        flex: 0 0 100%;
+        scroll-snap-align: start;
+        border-radius: var(--b-carousel-radius);
+        overflow: hidden;
+    }
+
+    .b-carousel-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--b-space-unit) * 2);
+    }
+
+    .b-carousel-dots {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(var(--b-space-unit) * 1.5);
+
+        & > button {
+            width: calc(var(--b-space-unit) * 2);
+            height: calc(var(--b-space-unit) * 2);
+            padding: 0;
+            border: 0;
+            border-radius: var(--b-radius-full);
+            background-color: var(--b-border-strong);
+            cursor: pointer;
+            transition: width var(--b-duration-fast) var(--b-ease-default), background-color
+                var(--b-duration-fast) var(--b-ease-default);
+
+            &[aria-current="true"],
+            &[aria-selected="true"] {
+                width: calc(var(--b-space-unit) * 5);
+                background-color: var(--b-color-primary);
+            }
+        }
+    }
+}

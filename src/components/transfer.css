@@ -1,0 +1,46 @@
+@layer bestiary.components {
+    .b-transfer {
+        --b-transfer-gap: calc(var(--b-space-unit) * 3);
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        gap: var(--b-transfer-gap);
+        width: 100%;
+
+        &[aria-disabled="true"],
+        &[data-disabled="true"] {
+            opacity: 0.55;
+            pointer-events: none;
+        }
+
+        @media (max-width: 480px) {
+            grid-template-columns: minmax(0, 1fr);
+
+            & > .b-transfer-actions {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+    }
+
+    .b-transfer-list {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-height: 12rem;
+        max-height: 18rem;
+        padding: calc(var(--b-space-unit) * 2);
+        border: var(--b-border-width) solid var(--b-border-default);
+        border-radius: var(--b-radius-lg);
+        background-color: var(--b-bg-surface);
+        overflow-y: auto;
+        list-style: none;
+    }
+
+    .b-transfer-actions {
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--b-space-unit) * 2);
+    }
+}

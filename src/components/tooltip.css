@@ -1,0 +1,52 @@
+@layer bestiary.components {
+    .b-tooltip {
+        --b-tooltip-bg: var(--b-color-contrast);
+        --b-tooltip-color: var(--b-color-on-contrast);
+        --b-tooltip-radius: var(--b-radius-sm);
+        --b-tooltip-shadow: var(--b-shadow-sm);
+        --b-tooltip-px: calc(var(--b-space-unit) * 2.5);
+        --b-tooltip-py: calc(var(--b-space-unit) * 1.25);
+
+        display: inline-block;
+        padding-inline: var(--b-tooltip-px);
+        padding-block: var(--b-tooltip-py);
+        border: 0;
+        border-radius: var(--b-tooltip-radius);
+        background-color: var(--b-tooltip-bg);
+        color: var(--b-tooltip-color);
+        font-size: var(--b-text-xs);
+        font-weight: 500;
+        line-height: var(--b-leading-tight);
+        box-shadow: var(--b-tooltip-shadow);
+        z-index: var(--b-z-tooltip);
+        max-width: 18rem;
+        pointer-events: none;
+
+        /* Keep :popover-open and [data-state] in separate rules for forgiving fallback */
+        &[popover]:not(:popover-open) {
+            display: none;
+        }
+
+        &[data-state="closed"] {
+            display: none;
+        }
+
+        &:popover-open {
+            opacity: 1;
+            transition: opacity var(--b-duration-fast) var(--b-ease-default);
+
+            @starting-style {
+                opacity: 0;
+            }
+        }
+
+        &[data-state="open"] {
+            opacity: 1;
+            transition: opacity var(--b-duration-fast) var(--b-ease-default);
+
+            @starting-style {
+                opacity: 0;
+            }
+        }
+    }
+}

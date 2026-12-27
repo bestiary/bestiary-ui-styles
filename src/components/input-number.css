@@ -1,0 +1,142 @@
+@layer bestiary.components {
+    .b-input-number {
+        --b-input-number-bg: var(--b-bg-surface);
+        --b-input-number-border: var(--b-border-strong);
+        --b-input-number-border-focus: var(--b-color-primary);
+        --b-input-number-radius: var(--b-radius-md);
+        --b-input-number-height: calc(var(--b-space-unit) * 10);
+        --b-input-number-btn-bg: var(--b-bg-muted);
+
+        display: inline-flex;
+        align-items: stretch;
+        height: var(--b-input-number-height);
+        border: var(--b-border-width) solid var(--b-input-number-border);
+        border-radius: var(--b-input-number-radius);
+        background-color: var(--b-input-number-bg);
+        overflow: hidden;
+        box-shadow: var(--b-shadow-xs);
+        transition: border-color var(--b-duration-fast) var(--b-ease-default), box-shadow
+            var(--b-duration-fast) var(--b-ease-default);
+
+        &:focus-within {
+            border-color: var(--b-input-number-border-focus);
+            box-shadow: 0 0 0 3px
+                color-mix(in oklch, var(--b-input-number-border-focus) 20%, transparent);
+        }
+
+        &[data-fluid="true"] {
+            display: flex;
+            width: 100%;
+        }
+
+        &[data-variant="filled"] {
+            --b-input-number-bg: var(--b-bg-muted);
+            --b-input-number-border: transparent;
+            box-shadow: none;
+        }
+
+        &:has([aria-invalid="true"], [data-invalid="true"]),
+        &[aria-invalid="true"],
+        &[data-invalid="true"] {
+            --b-input-number-border: var(--b-color-danger);
+            --b-input-number-border-focus: var(--b-color-danger);
+        }
+
+        /* Scope :has() to direct <input> so +/- buttons never trigger disabled/readonly on the wrapper */
+        &:has(> input:read-only) {
+            background-color: color-mix(in oklch, var(--b-bg-muted) 55%, var(--b-bg-surface));
+        }
+
+        &:has(> input:disabled, > input[aria-disabled="true"]),
+        &[aria-disabled="true"],
+        &[data-disabled="true"] {
+            opacity: 0.55;
+            pointer-events: none;
+        }
+
+        & > input {
+            appearance: textfield;
+            flex: 1 1 auto;
+            min-width: 3.5rem;
+            padding-inline: calc(var(--b-space-unit) * 3);
+            border: 0;
+            background: transparent;
+            color: var(--b-text-main);
+            font-size: var(--b-text-sm);
+            font-variant-numeric: tabular-nums;
+            text-align: center;
+            /* Transparent outline preserves visible focus indicator in forced-colors mode */
+            outline: 2px solid transparent;
+
+            &::-webkit-inner-spin-button,
+            &::-webkit-outer-spin-button {
+                appearance: none;
+                margin: 0;
+            }
+        }
+
+        & .b-input-number-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: calc(var(--b-space-unit) * 8);
+            border: 0;
+            background-color: var(--b-input-number-btn-bg);
+            color: var(--b-text-main);
+            font-size: var(--b-text-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color var(--b-duration-fast) var(--b-ease-default);
+
+            &:hover:not(:disabled) {
+                background-color: color-mix(
+                    in oklch,
+                    var(--b-input-number-btn-bg),
+                    var(--b-text-main) 10%
+                );
+            }
+        }
+
+        &[data-layout="horizontal"] {
+            & > .b-input-number-btn:first-child {
+                border-inline-end: var(--b-border-width) solid var(--b-border-default);
+            }
+
+            & > .b-input-number-btn:last-child {
+                border-inline-start: var(--b-border-width) solid var(--b-border-default);
+            }
+        }
+
+        &[data-layout="stacked"] {
+            & > input {
+                text-align: start;
+            }
+
+            & .b-input-number-actions {
+                display: flex;
+                flex-direction: column;
+                border-inline-start: var(--b-border-width) solid var(--b-border-default);
+
+                & > .b-input-number-btn {
+                    flex: 1 1 50%;
+                    min-width: calc(var(--b-space-unit) * 6.5);
+                    font-size: var(--b-text-xs);
+                    line-height: 1;
+
+                    &:first-child {
+                        border-block-end: var(--b-border-width) solid var(--b-border-default);
+                    }
+                }
+            }
+        }
+
+        &[data-size="sm"] {
+            --b-input-number-height: calc(var(--b-space-unit) * 8.5);
+            --b-input-number-radius: var(--b-radius-sm);
+        }
+
+        &[data-size="lg"] {
+            --b-input-number-height: calc(var(--b-space-unit) * 11.5);
+        }
+    }
+}

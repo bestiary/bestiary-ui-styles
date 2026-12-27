@@ -1,0 +1,98 @@
+@layer bestiary.components {
+    .b-badge {
+        --b-accent: var(--b-color-primary);
+        --b-on-accent: var(--b-color-on-primary);
+        --b-badge-bg: color-mix(in oklch, var(--b-accent) 14%, transparent);
+        --b-badge-color: color-mix(in oklch, var(--b-accent), var(--b-text-main) 12%);
+        --b-badge-border: transparent;
+        --b-badge-radius: var(--b-radius-full);
+        --b-badge-px: calc(var(--b-space-unit) * 2.25);
+        --b-badge-py: calc(var(--b-space-unit) * 0.75);
+        --b-badge-font-size: var(--b-text-xs);
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(var(--b-space-unit) * 1.25);
+        padding-inline: var(--b-badge-px);
+        padding-block: var(--b-badge-py);
+        border: var(--b-border-width) solid var(--b-badge-border);
+        border-radius: var(--b-badge-radius);
+        background-color: var(--b-badge-bg);
+        color: var(--b-badge-color);
+        font-size: var(--b-badge-font-size);
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+
+        &[data-severity="secondary"] {
+            --b-accent: var(--b-color-secondary);
+            --b-on-accent: var(--b-color-on-secondary);
+        }
+
+        &[data-severity="success"] {
+            --b-accent: var(--b-color-success);
+            --b-on-accent: var(--b-color-on-success);
+        }
+
+        &[data-severity="info"] {
+            --b-accent: var(--b-color-info);
+            --b-on-accent: var(--b-color-on-info);
+        }
+
+        &[data-severity="warning"] {
+            --b-accent: var(--b-color-warning);
+            --b-on-accent: var(--b-color-on-warning);
+        }
+
+        &[data-severity="danger"] {
+            --b-accent: var(--b-color-danger);
+            --b-on-accent: var(--b-color-on-danger);
+        }
+
+        &[data-severity="contrast"] {
+            --b-accent: var(--b-color-contrast);
+            --b-on-accent: var(--b-color-on-contrast);
+        }
+
+        &[data-variant="solid"] {
+            --b-badge-bg: var(--b-accent);
+            --b-badge-color: var(--b-on-accent);
+        }
+
+        &[data-variant="outline"] {
+            --b-badge-bg: transparent;
+            --b-badge-color: var(--b-accent);
+            --b-badge-border: color-mix(in oklch, var(--b-accent) 50%, var(--b-border-default));
+        }
+
+        &[data-severity="warning"]:not([data-variant="solid"]) {
+            --b-badge-color: color-mix(in oklch, var(--b-accent), var(--b-text-main) 45%);
+        }
+
+        &[data-size="xs"] {
+            --b-badge-px: calc(var(--b-space-unit) * 1.5);
+            --b-badge-py: calc(var(--b-space-unit) * 0.25);
+            --b-badge-font-size: 0.6875rem;
+        }
+
+        &[data-size="sm"] {
+            --b-badge-px: calc(var(--b-space-unit) * 2);
+            --b-badge-py: calc(var(--b-space-unit) * 0.5);
+        }
+
+        &[data-size="lg"] {
+            --b-badge-px: calc(var(--b-space-unit) * 3);
+            --b-badge-py: calc(var(--b-space-unit) * 1);
+            --b-badge-font-size: var(--b-text-sm);
+        }
+
+        &[data-dot="true"],
+        &[data-dot=""] {
+            width: calc(var(--b-space-unit) * 2.25);
+            height: calc(var(--b-space-unit) * 2.25);
+            padding: 0;
+            background-color: var(--b-accent);
+        }
+    }
+}

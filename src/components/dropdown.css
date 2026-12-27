@@ -1,0 +1,84 @@
+@layer bestiary.components {
+    .b-menu {
+        --b-menu-bg: var(--b-bg-elevated);
+        --b-menu-border: var(--b-border-default);
+        --b-menu-radius: var(--b-radius-md);
+        --b-menu-shadow: var(--b-shadow-md);
+        --b-menu-pad: calc(var(--b-space-unit) * 1.25);
+        --b-menu-min-width: 12rem;
+
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: var(--b-menu-min-width);
+        padding: var(--b-menu-pad);
+        border: var(--b-border-width) solid var(--b-menu-border);
+        border-radius: var(--b-menu-radius);
+        background-color: var(--b-menu-bg);
+        color: var(--b-text-main);
+        box-shadow: var(--b-menu-shadow);
+        z-index: var(--b-z-dropdown);
+        list-style: none;
+
+        &[popover]:not(:popover-open) {
+            display: none;
+        }
+
+        &[data-state="closed"] {
+            display: none;
+        }
+    }
+
+    .b-menu-item {
+        --b-menu-item-radius: var(--b-radius-sm);
+        --b-menu-item-px: calc(var(--b-space-unit) * 2.5);
+        --b-menu-item-py: calc(var(--b-space-unit) * 2);
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--b-space-unit) * 2.5);
+        width: 100%;
+        padding-inline: var(--b-menu-item-px);
+        padding-block: var(--b-menu-item-py);
+        border: 0;
+        border-radius: var(--b-menu-item-radius);
+        background: transparent;
+        color: inherit;
+        font-size: var(--b-text-sm);
+        text-align: start;
+        text-decoration: none;
+        cursor: pointer;
+        user-select: none;
+        transition: background-color var(--b-duration-fast) var(--b-ease-default);
+
+        &:hover:not(:disabled, [aria-disabled="true"]),
+        &[data-highlighted="true"],
+        &[data-highlighted=""] {
+            background-color: var(--b-bg-muted);
+        }
+
+        &[data-severity="danger"] {
+            color: var(--b-color-danger);
+
+            &:hover:not(:disabled, [aria-disabled="true"]),
+            &[data-highlighted="true"],
+            &[data-highlighted=""] {
+                background-color: color-mix(in oklch, var(--b-color-danger) 12%, transparent);
+            }
+        }
+
+        &:disabled,
+        &[aria-disabled="true"] {
+            opacity: 0.45;
+            pointer-events: none;
+        }
+    }
+
+    .b-menu-separator {
+        height: var(--b-border-width);
+        margin-block: calc(var(--b-space-unit) * 1);
+        background-color: var(--b-border-default);
+        border: 0;
+    }
+}

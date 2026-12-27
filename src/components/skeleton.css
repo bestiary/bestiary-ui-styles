@@ -1,0 +1,52 @@
+@layer bestiary.components {
+    .b-skeleton {
+        --b-skeleton-bg: var(--b-bg-muted);
+        --b-skeleton-highlight: color-mix(in oklch, var(--b-bg-surface) 65%, var(--b-bg-muted));
+        --b-skeleton-radius: var(--b-radius-md);
+
+        display: block;
+        width: 100%;
+        height: calc(var(--b-space-unit) * 4);
+        border-radius: var(--b-skeleton-radius);
+        background: linear-gradient(
+            90deg,
+            var(--b-skeleton-bg) 25%,
+            var(--b-skeleton-highlight) 50%,
+            var(--b-skeleton-bg) 75%
+        );
+        background-size: 200% 100%;
+        animation: b-skeleton-shimmer 1.5s var(--b-ease-default) infinite;
+
+        &[data-shape="text"] {
+            height: 1em;
+            --b-skeleton-radius: var(--b-radius-xs);
+        }
+
+        &[data-shape="rect"] {
+            height: calc(var(--b-space-unit) * 24);
+            --b-skeleton-radius: var(--b-radius-md);
+        }
+
+        &[data-shape="circle"] {
+            width: calc(var(--b-space-unit) * 10);
+            height: calc(var(--b-space-unit) * 10);
+            --b-skeleton-radius: var(--b-radius-full);
+        }
+    }
+
+    @keyframes b-skeleton-shimmer {
+        0% {
+            background-position: 200% 0;
+        }
+        100% {
+            background-position: -200% 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .b-skeleton {
+            animation: none;
+            background: var(--b-skeleton-bg);
+        }
+    }
+}

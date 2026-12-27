@@ -1,0 +1,89 @@
+@layer bestiary.components {
+    .b-timeline {
+        --b-timeline-gap: calc(var(--b-space-unit) * 4);
+        --b-timeline-marker-size: calc(var(--b-space-unit) * 3.5);
+        --b-timeline-line-color: var(--b-border-default);
+
+        display: flex;
+        flex-direction: column;
+        list-style: none;
+
+        &[data-orientation="horizontal"] {
+            flex-direction: row;
+            align-items: flex-start;
+
+            & > .b-timeline-item {
+                flex: 1 1 0;
+                flex-direction: column;
+                padding-block-end: 0;
+                padding-inline-end: var(--b-timeline-gap);
+
+                & > .b-timeline-connector {
+                    inset-inline: calc(var(--b-timeline-marker-size) + 4px) 0;
+                    inset-block: calc(var(--b-timeline-marker-size) / 2) auto;
+                    inline-size: auto;
+                    block-size: 2px;
+                }
+            }
+        }
+    }
+
+    .b-timeline-item {
+        --b-accent: var(--b-color-primary);
+
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: calc(var(--b-space-unit) * 3.5);
+        padding-block-end: var(--b-timeline-gap);
+
+        &:last-child {
+            padding-block-end: 0;
+
+            & > .b-timeline-connector {
+                display: none;
+            }
+        }
+
+        &[data-severity="success"] {
+            --b-accent: var(--b-color-success);
+        }
+
+        &[data-severity="info"] {
+            --b-accent: var(--b-color-info);
+        }
+
+        &[data-severity="warning"] {
+            --b-accent: var(--b-color-warning);
+        }
+
+        &[data-severity="danger"] {
+            --b-accent: var(--b-color-danger);
+        }
+
+        &[data-severity="secondary"] {
+            --b-accent: var(--b-color-secondary);
+        }
+    }
+
+    .b-timeline-marker {
+        position: relative;
+        z-index: 1;
+        flex-shrink: 0;
+        width: var(--b-timeline-marker-size);
+        height: var(--b-timeline-marker-size);
+        margin-block-start: calc(var(--b-space-unit) * 1);
+        border: 2px solid var(--b-accent);
+        border-radius: var(--b-radius-full);
+        background-color: var(--b-bg-surface);
+    }
+
+    .b-timeline-connector {
+        position: absolute;
+        inset-inline-start: calc(var(--b-timeline-marker-size) / 2 - 1px);
+        inset-block-start: calc(var(--b-timeline-marker-size) + var(--b-space-unit) * 1.5);
+        inset-block-end: 0;
+        inline-size: 2px;
+        background-color: var(--b-timeline-line-color);
+    }
+}

@@ -1,0 +1,49 @@
+@layer bestiary.components {
+    .b-field {
+        --b-field-gap: calc(var(--b-space-unit) * 1.5);
+        --b-field-label-color: var(--b-text-main);
+        --b-field-hint-color: var(--b-text-muted);
+        --b-field-error-color: var(--b-color-danger);
+
+        display: flex;
+        flex-direction: column;
+        gap: var(--b-field-gap);
+
+        &:has([aria-invalid="true"]) {
+            --b-field-label-color: var(--b-field-error-color);
+        }
+
+        &:has(
+                :is(input, textarea, select):disabled,
+                :is(input, textarea, select)[aria-disabled="true"]
+            ) {
+            opacity: 0.65;
+        }
+
+        &:has([required]) .b-field-label::after {
+            content: " *";
+            color: var(--b-color-danger);
+        }
+    }
+
+    .b-field-label {
+        font-size: var(--b-text-sm);
+        font-weight: 500;
+        color: var(--b-field-label-color);
+        line-height: var(--b-leading-tight);
+        transition: color var(--b-duration-fast) var(--b-ease-default);
+    }
+
+    .b-field-hint {
+        font-size: var(--b-text-xs);
+        color: var(--b-field-hint-color);
+        line-height: var(--b-leading-normal);
+    }
+
+    .b-field-error {
+        font-size: var(--b-text-xs);
+        font-weight: 500;
+        color: var(--b-field-error-color);
+        line-height: var(--b-leading-normal);
+    }
+}

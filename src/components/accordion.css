@@ -1,0 +1,84 @@
+@layer bestiary.components {
+    .b-accordion {
+        --b-accordion-bg: var(--b-bg-surface);
+        --b-accordion-border: var(--b-border-default);
+        --b-accordion-radius: var(--b-radius-lg);
+
+        display: flex;
+        flex-direction: column;
+        border: var(--b-border-width) solid var(--b-accordion-border);
+        border-radius: var(--b-accordion-radius);
+        background-color: var(--b-accordion-bg);
+        overflow: hidden;
+    }
+
+    .b-accordion-item {
+        border-block-end: var(--b-border-width) solid var(--b-border-default);
+
+        &:last-child {
+            border-block-end: 0;
+        }
+
+        &[open] > .b-accordion-trigger::after,
+        &[data-state="open"] > .b-accordion-trigger::after {
+            transform: rotate(225deg);
+        }
+
+        &:not([open], [data-state="open"]) > .b-accordion-panel {
+            display: none;
+        }
+    }
+
+    .b-accordion-trigger {
+        --b-accordion-px: calc(var(--b-space-unit) * 4);
+        --b-accordion-py: calc(var(--b-space-unit) * 3.5);
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--b-space-unit) * 3);
+        width: 100%;
+        padding-inline: var(--b-accordion-px);
+        padding-block: var(--b-accordion-py);
+        border: 0;
+        background: transparent;
+        color: var(--b-text-main);
+        font-size: var(--b-text-sm);
+        font-weight: 600;
+        text-align: start;
+        list-style: none;
+        cursor: pointer;
+        transition: background-color var(--b-duration-fast) var(--b-ease-default);
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &:hover:not(:disabled, [aria-disabled="true"]) {
+            background-color: color-mix(in oklch, var(--b-bg-muted) 60%, transparent);
+        }
+
+        &::after {
+            content: "";
+            flex-shrink: 0;
+            width: 0.55rem;
+            height: 0.55rem;
+            border-right: 2px solid var(--b-text-muted);
+            border-bottom: 2px solid var(--b-text-muted);
+            transform: rotate(45deg);
+            transition: transform var(--b-duration-fast) var(--b-ease-default);
+        }
+
+        &[aria-expanded="true"]::after {
+            transform: rotate(225deg);
+        }
+    }
+
+    .b-accordion-panel {
+        padding-inline: calc(var(--b-space-unit) * 4);
+        padding-block-end: calc(var(--b-space-unit) * 4);
+        color: var(--b-text-muted);
+        font-size: var(--b-text-sm);
+        line-height: var(--b-leading-normal);
+    }
+}

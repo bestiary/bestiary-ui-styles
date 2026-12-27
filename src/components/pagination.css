@@ -1,0 +1,62 @@
+@layer bestiary.components {
+    .b-pagination {
+        --b-pagination-gap: calc(var(--b-space-unit) * 1.25);
+        --b-pagination-item-size: calc(var(--b-space-unit) * 9);
+        --b-pagination-radius: var(--b-radius-md);
+        --b-pagination-font-size: var(--b-text-sm);
+
+        display: inline-flex;
+        align-items: center;
+        gap: var(--b-pagination-gap);
+        list-style: none;
+
+        &[data-size="sm"] {
+            --b-pagination-item-size: calc(var(--b-space-unit) * 7.5);
+            --b-pagination-font-size: var(--b-text-xs);
+            --b-pagination-radius: var(--b-radius-sm);
+        }
+
+        &[data-size="lg"] {
+            --b-pagination-item-size: calc(var(--b-space-unit) * 11);
+            --b-pagination-font-size: var(--b-text-md);
+        }
+    }
+
+    .b-pagination-item {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: var(--b-pagination-item-size);
+        height: var(--b-pagination-item-size);
+        padding-inline: calc(var(--b-space-unit) * 2.25);
+        border: var(--b-border-width) solid var(--b-border-default);
+        border-radius: var(--b-pagination-radius);
+        background-color: var(--b-bg-surface);
+        color: var(--b-text-main);
+        font-size: var(--b-pagination-font-size);
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        user-select: none;
+        transition: background-color var(--b-duration-fast) var(--b-ease-default), border-color
+            var(--b-duration-fast) var(--b-ease-default), color var(--b-duration-fast)
+            var(--b-ease-default);
+
+        &:hover:not(:disabled, [aria-disabled="true"], [aria-current="page"]) {
+            background-color: var(--b-bg-muted);
+            border-color: var(--b-border-strong);
+        }
+
+        &[aria-current="page"] {
+            background-color: var(--b-color-primary);
+            border-color: var(--b-color-primary);
+            color: var(--b-color-on-primary);
+        }
+
+        &:disabled,
+        &[aria-disabled="true"] {
+            opacity: 0.45;
+            pointer-events: none;
+        }
+    }
+}

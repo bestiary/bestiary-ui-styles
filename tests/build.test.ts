@@ -1,0 +1,173 @@
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { transform } from "lightningcss";
+import { describe, expect, it } from "vitest";
+import { BESTIARY_CLASSES, BESTIARY_LAYER_PREAMBLE } from "../src/contract/index.js";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const pkgRoot = resolve(__dirname, "..");
+const distDir = join(pkgRoot, "dist");
+
+function collectCssFiles(dir: string): string[] {
+    if (!existsSync(dir)) return [];
+    const files: string[] = [];
+    for (const entry of readdirSync(dir)) {
+        const fullPath = join(dir, entry);
+        if (statSync(fullPath).isDirectory()) {
+            files.push(...collectCssFiles(fullPath));
+        } else if (entry.endsWith(".css")) {
+            files.push(fullPath);
+        }
+    }
+    return files.sort();
+}
+
+describe("@bestiary-ui/styles build artifacts", () => {
+    it("emits core CSS entry points", () => {
+        for (const file of ["index.css", "layers.css", "reset.css", "tokens.css", "base.css"]) {
+            expect(existsSync(join(distDir, file)), `missing dist/${file}`).toBe(true);
+        }
+    });
+
+    it("prepends the exact @layer preamble to every CSS file in dist/", () => {
+        const cssFiles = collectCssFiles(distDir);
+        expect(cssFiles.length).toBeGreaterThan(0);
+
+        for (const file of cssFiles) {
+            const content = readFileSync(file, "utf8");
+            expect(
+                content.startsWith(BESTIARY_LAYER_PREAMBLE),
+                `${relative(pkgRoot, file)} must start with exact @layer preamble`
+            ).toBe(true);
+        }
+    });
+
+    it("validates every built CSS file with lightningcss with zero warnings", () => {
+        const cssFiles = collectCssFiles(distDir);
+        for (const file of cssFiles) {
+            const content = readFileSync(file, "utf8");
+            const res = transform({
+                filename: relative(pkgRoot, file),
+                code: Buffer.from(content),
+                minify: false,
+                errorRecovery: false,
+            });
+            expect(res.warnings, `warnings in ${relative(pkgRoot, file)}`).toEqual([]);
+        }
+    });
+
+    it("emits all 4 built-in themes inside @layer bestiary.theme without component rules", () => {
+        for (const theme of ["dark.css", "system.css", "high-contrast.css", "compact.css"]) {
+            const themePath = join(distDir, "themes", theme);
+            expect(existsSync(themePath), `missing dist/themes/${theme}`).toBe(true);
+            const content = readFileSync(themePath, "utf8");
+            expect(content).toContain("@layer bestiary.theme");
+            expect(content).not.toMatch(/\.b-[a-z]/);
+        }
+    });
+
+    it("keeps BESTIARY_CLASSES 100% synchronized with built dist/index.css", () => {
+        const bundleCss = readFileSync(join(distDir, "index.css"), "utf8");
+        for (const [key, className] of Object.entries(BESTIARY_CLASSES)) {
+            expect(
+                bundleCss.includes(`.${className}`),
+                `dist/index.css is missing .${className} (contract key: ${key})`
+            ).toBe(true);
+        }
+    });
+
+    it("emits standalone CSS for every component file inside @layer bestiary.components", () => {
+        const compDir = join(distDir, "components");
+        const files = readdirSync(compDir).filter((f) => f.endsWith(".css"));
+        expect(files.length).toBe(55);
+        for (const file of files) {
+            const content = readFileSync(join(compDir, file), "utf8");
+            expect(content).toContain("@layer bestiary.components");
+        }
+    });
+
+    it("imports every src/components/*.css file in src/index.css", () => {
+        const srcCompDir = join(pkgRoot, "src", "components");
+        const indexCss = readFileSync(join(pkgRoot, "src", "index.css"), "utf8");
+        const files = readdirSync(srcCompDir).filter((f) => f.endsWith(".css"));
+        for (const file of files) {
+            expect(
+                indexCss.includes(`./components/${file}`),
+                `src/index.css is missing @import "./components/${file}"`
+            ).toBe(true);
+        }
+    });
+
+    it('uses explicit [data-X="true"], [data-X=""] instead of bare boolean [data-X] selectors', () => {
+        const srcCompDir = join(pkgRoot, "src", "components");
+        const bareBooleanRe =
+            /\[data-(loading|icon-only|dot|interactive|striped|hoverable|bordered|indeterminate|highlighted|today|selected|in-range|outside|filled|half)\]/;
+        for (const file of readdirSync(srcCompDir).filter((f) => f.endsWith(".css"))) {
+            const content = readFileSync(join(srcCompDir, file), "utf8");
+            expect(content, `bare boolean data-* selector found in ${file}`).not.toMatch(
+                bareBooleanRe
+            );
+        }
+    });
+
+    it("enforces ARCHITECTURE.md z-index scale, closed modal/drawer hiding, and orthogonal compact density", () => {
+        const tokensCss = readFileSync(join(distDir, "tokens.css"), "utf8");
+        expect(tokensCss).toContain("--b-z-sticky:1000");
+        expect(tokensCss).toContain("--b-z-drawer:1020");
+        expect(tokensCss).toContain("--b-z-modal:1030");
+        expect(tokensCss).toContain("--b-z-dropdown:1040");
+
+        const modalCss = readFileSync(join(distDir, "components", "modal.css"), "utf8");
+        expect(modalCss).toContain("height:fit-content");
+        expect(modalCss).toContain("display:none");
+
+        const compactCss = readFileSync(join(distDir, "themes", "compact.css"), "utf8");
+        expect(compactCss).toContain("[data-density=compact]");
+    });
+
+    it("generates valid IDE autocomplete metadata (web-types.json and VS Code custom data)", () => {
+        const webTypes = JSON.parse(readFileSync(join(distDir, "web-types.json"), "utf8"));
+        expect(webTypes.name).toBe("@bestiary-ui/styles");
+        expect(webTypes.contributions.css.classes.length).toBe(
+            Object.keys(BESTIARY_CLASSES).length
+        );
+        expect(webTypes.contributions.html.attributes.length).toBeGreaterThanOrEqual(20);
+        expect(webTypes.contributions.css.properties.length).toBeGreaterThan(40);
+
+        const vscodeHtml = JSON.parse(
+            readFileSync(join(distDir, "vscode.html-custom-data.json"), "utf8")
+        );
+        expect(vscodeHtml.version).toBe(1.1);
+        expect(
+            vscodeHtml.globalAttributes.some((a: { name: string }) => a.name === "data-variant")
+        ).toBe(true);
+
+        const vscodeCss = JSON.parse(
+            readFileSync(join(distDir, "vscode.css-custom-data.json"), "utf8")
+        );
+        expect(vscodeCss.version).toBe(1.1);
+        expect(
+            vscodeCss.properties.some((p: { name: string }) => p.name === "--b-color-primary")
+        ).toBe(true);
+    });
+
+    it("has no @apply directives and no dependency on @bestiary-ui/styles-utils", () => {
+        const pkgJson = JSON.parse(readFileSync(join(pkgRoot, "package.json"), "utf8"));
+        const allDeps = {
+            ...pkgJson.dependencies,
+            ...pkgJson.devDependencies,
+            ...pkgJson.peerDependencies,
+        };
+        expect(
+            Object.keys(allDeps).some(
+                (d) => d.includes("bestiary-ui/utils") || d.includes("bestiary-ui/styles-utils")
+            )
+        ).toBe(false);
+
+        for (const file of collectCssFiles(distDir)) {
+            const content = readFileSync(file, "utf8");
+            expect(content).not.toMatch(/@apply\b/);
+        }
+    });
+});

@@ -1,0 +1,117 @@
+@layer bestiary.components {
+    .b-chip {
+        --b-accent: var(--b-color-primary);
+        --b-on-accent: var(--b-color-on-primary);
+        --b-chip-bg: color-mix(in oklch, var(--b-accent) 14%, transparent);
+        --b-chip-color: color-mix(in oklch, var(--b-accent), var(--b-text-main) 15%);
+        --b-chip-border: transparent;
+        --b-chip-radius: var(--b-radius-full);
+        --b-chip-px: calc(var(--b-space-unit) * 2.5);
+        --b-chip-py: calc(var(--b-space-unit) * 1);
+        --b-chip-font-size: var(--b-text-xs);
+
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--b-space-unit) * 1.5);
+        padding-inline: var(--b-chip-px);
+        padding-block: var(--b-chip-py);
+        border: var(--b-border-width) solid var(--b-chip-border);
+        border-radius: var(--b-chip-radius);
+        background-color: var(--b-chip-bg);
+        color: var(--b-chip-color);
+        font-size: var(--b-chip-font-size);
+        font-weight: 500;
+        line-height: 1.2;
+        white-space: nowrap;
+
+        &[data-severity="secondary"] {
+            --b-accent: var(--b-color-secondary);
+            --b-on-accent: var(--b-color-on-secondary);
+        }
+
+        &[data-severity="success"] {
+            --b-accent: var(--b-color-success);
+            --b-on-accent: var(--b-color-on-success);
+        }
+
+        &[data-severity="info"] {
+            --b-accent: var(--b-color-info);
+            --b-on-accent: var(--b-color-on-info);
+        }
+
+        &[data-severity="warning"] {
+            --b-accent: var(--b-color-warning);
+            --b-on-accent: var(--b-color-on-warning);
+        }
+
+        &[data-severity="danger"] {
+            --b-accent: var(--b-color-danger);
+            --b-on-accent: var(--b-color-on-danger);
+        }
+
+        &[data-severity="contrast"] {
+            --b-accent: var(--b-color-contrast);
+            --b-on-accent: var(--b-color-on-contrast);
+        }
+
+        &[data-variant="solid"] {
+            --b-chip-bg: var(--b-accent);
+            --b-chip-color: var(--b-on-accent);
+        }
+
+        &[data-variant="outline"] {
+            --b-chip-bg: transparent;
+            --b-chip-color: var(--b-accent);
+            --b-chip-border: color-mix(in oklch, var(--b-accent) 45%, var(--b-border-default));
+        }
+
+        &[data-size="sm"] {
+            --b-chip-px: calc(var(--b-space-unit) * 2);
+            --b-chip-py: calc(var(--b-space-unit) * 0.5);
+        }
+
+        &[data-size="lg"] {
+            --b-chip-px: calc(var(--b-space-unit) * 3.5);
+            --b-chip-py: calc(var(--b-space-unit) * 1.5);
+            --b-chip-font-size: var(--b-text-sm);
+        }
+
+        &[data-raised="true"] {
+            box-shadow: var(--b-shadow-md);
+
+            &:hover:not([aria-disabled="true"], [data-disabled="true"]) {
+                box-shadow: var(--b-shadow-lg);
+            }
+        }
+
+        &[aria-disabled="true"],
+        &[data-disabled="true"] {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+    }
+
+    .b-chip-remove {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.15em;
+        height: 1.15em;
+        padding: 0;
+        border: 0;
+        border-radius: var(--b-radius-full);
+        background: transparent;
+        color: currentColor;
+        font-size: inherit;
+        line-height: 1;
+        cursor: pointer;
+        opacity: 0.7;
+        transition: opacity var(--b-duration-fast) var(--b-ease-default), background-color
+            var(--b-duration-fast) var(--b-ease-default);
+
+        &:hover {
+            opacity: 1;
+            background-color: color-mix(in oklch, currentColor 16%, transparent);
+        }
+    }
+}

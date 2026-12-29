@@ -21,7 +21,7 @@
         align-items: center;
         justify-content: center;
         gap: var(--b-btn-gap);
-        min-height: var(--b-btn-height);
+        min-height: max(24px, var(--b-btn-height));
         padding-inline: var(--b-btn-px);
         padding-block: calc(var(--b-space-unit) * 1.5);
         border: var(--b-border-width) solid var(--b-btn-border);
@@ -71,6 +71,9 @@
         &[data-severity="contrast"] {
             --b-accent: var(--b-color-contrast);
             --b-on-accent: var(--b-color-on-contrast);
+            /* Mix toward on-accent so both dark-on-light and light-on-dark contrast buttons react on hover */
+            --b-btn-bg-hover: color-mix(in oklch, var(--b-accent), var(--b-on-accent) 16%);
+            --b-btn-bg-active: color-mix(in oklch, var(--b-accent), var(--b-on-accent) 26%);
         }
 
         /* Variants */
@@ -120,12 +123,20 @@
         &[data-variant="ghost"],
         &[data-variant="link"] {
             &[data-severity="warning"] {
-                --b-btn-color: color-mix(in oklch, var(--b-accent), var(--b-text-main) 42%);
+                --b-btn-color: color-mix(in oklch, var(--b-accent), var(--b-color-on-warning) 40%);
+
+                [data-theme="dark"] & {
+                    --b-btn-color: var(--b-accent);
+                }
             }
         }
 
         &[data-variant="soft"][data-severity="warning"] {
-            --b-btn-color: color-mix(in oklch, var(--b-accent), var(--b-text-main) 45%);
+            --b-btn-color: color-mix(in oklch, var(--b-accent), var(--b-color-on-warning) 42%);
+
+            [data-theme="dark"] & {
+                --b-btn-color: var(--b-accent);
+            }
         }
 
         /* Sizes */
@@ -186,7 +197,7 @@
 
         &[data-icon-only="true"],
         &[data-icon-only=""] {
-            width: var(--b-btn-height);
+            width: max(24px, var(--b-btn-height));
             padding-inline: 0;
         }
 
@@ -232,7 +243,7 @@
         &:disabled,
         &[aria-disabled="true"],
         &[data-disabled="true"] {
-            opacity: 0.5;
+            opacity: var(--b-opacity-disabled, 0.5);
             pointer-events: none;
         }
 

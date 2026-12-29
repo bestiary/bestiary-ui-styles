@@ -85,4 +85,14 @@
             }
         }
     }
+
+    @media print {
+        .b-table-wrap {
+            overflow: visible;
+        }
+
+        .b-table thead th {
+            position: static;
+        }
+    }
 }

@@ -1,18 +1,28 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { bundle, transform } from "lightningcss";
-import { BESTIARY_CLASSES } from "../src/contract/components.js";
+import { BESTIARY_CLASSES, LAYER_PREAMBLE } from "../src/contract/components.js";
 
+const require = createRequire(import.meta.url);
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const pkgRoot = resolve(__dirname, "..");
 const srcDir = join(pkgRoot, "src");
 const distDir = join(pkgRoot, "dist");
 
-const LAYER_PREAMBLE =
-    "@layer bestiary.reset, bestiary.tokens, bestiary.theme, bestiary.base, bestiary.components, bestiary.utilities;";
-const MINIFIED_PREAMBLE =
-    "@layer bestiary.reset,bestiary.tokens,bestiary.theme,bestiary.base,bestiary.components,bestiary.utilities;";
+const stylesCoreDistDir = dirname(require.resolve("@bestiary-ui/styles-core/index.css"));
+const stylesCoreTokensJsonPath = require.resolve("@bestiary-ui/styles-core/tokens.json");
+
+const LAYER_PREAMBLE_STR = LAYER_PREAMBLE;
+const MINIFIED_PREAMBLE = LAYER_PREAMBLE_STR.replace(/,\s+/g, ",");
+
+// Downlevel CSS Nesting (&) for Safari 16.4 / Chrome 111 / Firefox 113 while preserving oklch(), color-mix(), and @layer
+const TARGETS = {
+    chrome: 111 << 16,
+    safari: (16 << 16) | (4 << 8),
+    firefox: 113 << 16,
+};
 
 interface AttrSpec {
     name: string;
@@ -205,23 +215,56 @@ const DATA_ATTRIBUTES: AttrSpec[] = [
         description: "Half-filled star state in .b-rating-item.",
         values: ["true", "false"],
     },
+    {
+        name: "data-contrast",
+        description: "Orthogonal contrast axis (e.g. high-contrast mode).",
+        values: ["high"],
+    },
+    {
+        name: "data-active",
+        description: "Active slot highlight in .b-otp-slot.",
+        values: ["true", "false"],
+    },
+    {
+        name: "data-dragging",
+        description: "Active drag-over highlight on .b-upload-dropzone.",
+        values: ["true", "false"],
+    },
+    {
+        name: "data-outside",
+        description: "Muted day outside current month in .b-calendar-day.",
+        values: ["true", "false"],
+    },
+    {
+        name: "data-accent",
+        description: "Orthogonal brand accent color axis.",
+        values: ["emerald", "blue", "indigo", "mono", "amber", "rose"],
+    },
+    {
+        name: "data-radius",
+        description: "Orthogonal border-radius scale axis.",
+        values: ["sharp", "default", "round"],
+    },
 ];
 
 function ensureDir(filePath: string): void {
     mkdirSync(dirname(filePath), { recursive: true });
 }
 
-function normalizePreamble(css: string): string {
-    const trimmed = css.trimStart();
-    if (trimmed.startsWith(LAYER_PREAMBLE)) {
-        const rest = trimmed.slice(LAYER_PREAMBLE.length).trimStart();
-        return rest ? `${LAYER_PREAMBLE}\n${rest}\n` : `${LAYER_PREAMBLE}\n`;
+function stripPreamble(css: string): string {
+    const trimmed = css.trim();
+    if (trimmed.startsWith(LAYER_PREAMBLE_STR)) {
+        return trimmed.slice(LAYER_PREAMBLE_STR.length).trim();
     }
     if (trimmed.startsWith(MINIFIED_PREAMBLE)) {
-        const rest = trimmed.slice(MINIFIED_PREAMBLE.length).trimStart();
-        return rest ? `${LAYER_PREAMBLE}\n${rest}\n` : `${LAYER_PREAMBLE}\n`;
+        return trimmed.slice(MINIFIED_PREAMBLE.length).trim();
     }
-    return trimmed ? `${LAYER_PREAMBLE}\n${trimmed}\n` : `${LAYER_PREAMBLE}\n`;
+    return trimmed;
+}
+
+function normalizePreamble(css: string): string {
+    const rest = stripPreamble(css);
+    return rest ? `${LAYER_PREAMBLE_STR}\n${rest}\n` : `${LAYER_PREAMBLE_STR}\n`;
 }
 
 function assertNoApply(source: string, filePath: string): void {
@@ -245,26 +288,74 @@ function validateCss(css: string, filename: string): void {
     }
 }
 
-function buildBundledEntry(entryPath: string, outPath: string): void {
-    const raw = readFileSync(entryPath, "utf8");
-    assertNoApply(raw, entryPath);
+function buildFullIndexBundle(componentsEntry: string, outPath: string): void {
+    const rawComponents = readFileSync(componentsEntry, "utf8");
+    assertNoApply(rawComponents, componentsEntry);
 
-    const result = bundle({
-        filename: entryPath,
+    const coreCss = readFileSync(join(stylesCoreDistDir, "index.css"), "utf8");
+    const bundledComponents = bundle({
+        filename: componentsEntry,
         minify: true,
+        targets: TARGETS,
         errorRecovery: false,
     });
 
-    if (result.warnings.length > 0) {
-        const details = result.warnings
+    if (bundledComponents.warnings.length > 0) {
+        const details = bundledComponents.warnings
             .map((w) => `  - ${w.message} (${w.loc.line}:${w.loc.column})`)
             .join("\n");
         throw new Error(
-            `lightningcss bundle warnings in ${relative(pkgRoot, entryPath)}:\n${details}`
+            `lightningcss bundle warnings in ${relative(pkgRoot, componentsEntry)}:\n${details}`
         );
     }
 
-    const output = normalizePreamble(result.code.toString("utf8"));
+    const combined = `${stripPreamble(coreCss)}\n${stripPreamble(
+        bundledComponents.code.toString("utf8")
+    )}`;
+    const minified = transform({
+        filename: "dist/index.css",
+        code: Buffer.from(combined),
+        minify: true,
+        targets: TARGETS,
+        errorRecovery: false,
+    });
+
+    const output = normalizePreamble(minified.code.toString("utf8"));
+    validateCss(output, relative(pkgRoot, outPath));
+    ensureDir(outPath);
+    writeFileSync(outPath, output, "utf8");
+}
+
+function buildComponentsBundle(componentsEntry: string, outPath: string): void {
+    const rawComponents = readFileSync(componentsEntry, "utf8");
+    assertNoApply(rawComponents, componentsEntry);
+
+    const bundledComponents = bundle({
+        filename: componentsEntry,
+        minify: true,
+        targets: TARGETS,
+        errorRecovery: false,
+    });
+
+    if (bundledComponents.warnings.length > 0) {
+        const details = bundledComponents.warnings
+            .map((w) => `  - ${w.message} (${w.loc.line}:${w.loc.column})`)
+            .join("\n");
+        throw new Error(
+            `lightningcss bundle warnings in ${relative(pkgRoot, componentsEntry)}:\n${details}`
+        );
+    }
+
+    const output = normalizePreamble(bundledComponents.code.toString("utf8"));
+    validateCss(output, relative(pkgRoot, outPath));
+    ensureDir(outPath);
+    writeFileSync(outPath, output, "utf8");
+}
+
+function emitCoreFile(srcFile: string, outPath: string): void {
+    const raw = readFileSync(srcFile, "utf8");
+    assertNoApply(raw, srcFile);
+    const output = normalizePreamble(raw);
     validateCss(output, relative(pkgRoot, outPath));
     ensureDir(outPath);
     writeFileSync(outPath, output, "utf8");
@@ -278,6 +369,7 @@ function buildStandaloneEntry(entryPath: string, outPath: string): void {
         filename: entryPath,
         code: Buffer.from(raw),
         minify: true,
+        targets: TARGETS,
         errorRecovery: false,
     });
 
@@ -306,23 +398,33 @@ function listCssFiles(dir: string): string[] {
 
 function extractCssTokens(): Array<{ name: string; defaultValue: string; scope: string }> {
     const tokens = new Map<string, { name: string; defaultValue: string; scope: string }>();
-    const tokenRe = /(--b-[a-z0-9-]+)\s*:\s*([^;]+);/g;
 
-    const parseFile = (filePath: string, scope: string) => {
-        const css = readFileSync(filePath, "utf8");
+    // 1. Theme Tokens from @bestiary-ui/styles-core/tokens.json (single source of truth)
+    const coreTokens = JSON.parse(readFileSync(stylesCoreTokensJsonPath, "utf8")) as {
+        default: Record<string, Record<string, string> | string>;
+    };
+
+    for (const [category, group] of Object.entries(coreTokens.default)) {
+        if (typeof group !== "object" || group === null) continue;
+        for (const [name, defaultValue] of Object.entries(group)) {
+            if (name.startsWith("--b-")) {
+                tokens.set(name, { name, defaultValue, scope: `Theme Token (${category})` });
+            }
+        }
+    }
+
+    // 2. Component Tokens from src/components/*.css
+    const tokenRe = /(--b-[a-z0-9-]+)\s*:\s*([^;]+);/g;
+    for (const compFile of listCssFiles(join(srcDir, "components"))) {
+        const compName = relative(join(srcDir, "components"), compFile).replace(/\.css$/, "");
+        const css = readFileSync(compFile, "utf8");
         for (const match of css.matchAll(tokenRe)) {
             const name = match[1];
             const defaultValue = match[2].replace(/\s+/g, " ").trim();
             if (!tokens.has(name)) {
-                tokens.set(name, { name, defaultValue, scope });
+                tokens.set(name, { name, defaultValue, scope: `Component Token (${compName})` });
             }
         }
-    };
-
-    parseFile(join(srcDir, "tokens.css"), "Theme Token");
-    for (const compFile of listCssFiles(join(srcDir, "components"))) {
-        const compName = relative(join(srcDir, "components"), compFile).replace(/\.css$/, "");
-        parseFile(compFile, `Component Token (${compName})`);
     }
 
     return [...tokens.values()].sort((a, b) => a.name.localeCompare(b.name));
@@ -412,27 +514,28 @@ function main(): void {
 
     let builtCount = 0;
 
-    // 1. Full bundle
-    buildBundledEntry(join(srcDir, "index.css"), join(distDir, "index.css"));
+    // 1. Full bundle: @bestiary-ui/styles-core (layers + reset + tokens + base) + all 55 components
+    buildFullIndexBundle(join(srcDir, "index.css"), join(distDir, "index.css"));
     builtCount++;
 
-    // 2. Core standalone entries
-    for (const name of ["layers.css", "reset.css", "tokens.css", "base.css"]) {
-        const srcFile = join(srcDir, name);
-        if (existsSync(srcFile)) {
-            buildStandaloneEntry(srcFile, join(distDir, name));
-            builtCount++;
-        }
-    }
+    // 1b. Components-only bundle (55 components without inlined styles-core)
+    buildComponentsBundle(join(srcDir, "index.css"), join(distDir, "components.css"));
+    builtCount++;
 
-    // 3. Themes
-    for (const themeFile of listCssFiles(join(srcDir, "themes"))) {
-        const name = relative(join(srcDir, "themes"), themeFile);
-        buildStandaloneEntry(themeFile, join(distDir, "themes", name));
+    // 2. Core standalone entries sourced from @bestiary-ui/styles-core
+    for (const name of ["layers.css", "reset.css", "tokens.css", "base.css", "themes.css"]) {
+        emitCoreFile(join(stylesCoreDistDir, name), join(distDir, name));
         builtCount++;
     }
 
-    // 4. Components
+    // 3. Built-in themes sourced from @bestiary-ui/styles-core
+    for (const themeFile of listCssFiles(join(stylesCoreDistDir, "themes"))) {
+        const name = relative(join(stylesCoreDistDir, "themes"), themeFile);
+        emitCoreFile(themeFile, join(distDir, "themes", name));
+        builtCount++;
+    }
+
+    // 4. Component standalone entries
     for (const compFile of listCssFiles(join(srcDir, "components"))) {
         const name = relative(join(srcDir, "components"), compFile);
         buildStandaloneEntry(compFile, join(distDir, "components", name));

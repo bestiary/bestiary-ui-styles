@@ -401,7 +401,13 @@ if (cbIndet) cbIndet.indeterminate = true;
 
 // Theme switcher (syncs desktop + mobile drawer buttons)
 function applyTheme(theme: ThemeName): void {
-  document.documentElement.setAttribute("data-theme", theme);
+  if (theme === "compact") {
+    document.documentElement.setAttribute("data-theme", "default");
+    document.documentElement.setAttribute("data-density", "compact");
+  } else {
+    document.documentElement.removeAttribute("data-density");
+    document.documentElement.setAttribute("data-theme", theme);
+  }
   document.querySelectorAll<HTMLButtonElement>("[data-theme-pick]").forEach((b) => {
     b.dataset.variant = b.dataset.themePick === theme ? "solid" : "outline";
   });

@@ -20,6 +20,14 @@ import "@bestiary-ui/styles/themes/high-contrast.css";
 import "@bestiary-ui/styles/themes/compact.css";
 ```
 
+### Zero-Duplication Core + Components (Vite / npm)
+Pair `@bestiary-ui/styles-core` directly with the components-only bundle so token updates propagate automatically via `pnpm up @bestiary-ui/styles-core`:
+
+```ts
+import "@bestiary-ui/styles-core/index.css";
+import "@bestiary-ui/styles/components.css";
+```
+
 ### Granular / Modular Imports
 Every CSS entry point starts with the identical `@layer` preamble, so import order never breaks cascade precedence:
 
@@ -42,13 +50,19 @@ See [COMPONENTS_CONTRACT.md](./COMPONENTS_CONTRACT.md) for the complete HTML/CSS
 
 ## Themes
 
-Toggle themes dynamically via `data-theme` on `<html>` (or any subtree):
+Toggle themes dynamically via `data-theme` and orthogonal axes (`data-density`, `data-contrast`) on `<html>` (or any subtree):
 
-- Default Light (`:root` in `tokens.css`)
+- Default Light (`:where(:root)` via `@bestiary-ui/styles-core`)
 - `data-theme="dark"` (`@bestiary-ui/styles/themes/dark.css`)
 - `data-theme="system"` or automatic `@media (prefers-color-scheme: dark)` (`@bestiary-ui/styles/themes/system.css`)
-- `data-theme="high-contrast"` (`@bestiary-ui/styles/themes/high-contrast.css` — WCAG AAA, 2px borders)
-- `data-theme="compact"` (`@bestiary-ui/styles/themes/compact.css` — tighter `--b-space-unit` and radii)
+- `data-theme="high-contrast"` or `data-contrast="high"` (`@bestiary-ui/styles/themes/high-contrast.css` — WCAG AAA, 2px borders)
+- `data-density="compact"` (or `data-theme~="compact"`) (`@bestiary-ui/styles/themes/compact.css` — tighter `--b-space-unit` and radii)
+
+Axes compose cleanly without duplicating themes:
+
+```html
+<html data-theme="dark" data-density="compact">
+```
 
 ## 2-Level Token Customization
 
@@ -83,6 +97,15 @@ Every entry point declares the shared Bestiary cascade order:
 ```
 
 Utilities from `@bestiary-ui/styles-utils` live in `bestiary.utilities` and always override `.b-*` component styles cleanly without `!important`.
+
+## IDE Autocomplete (Zero Plugins)
+
+`@bestiary-ui/styles` ships built-in metadata for `.b-*` classes, `data-*` attributes, and `--b-*` CSS custom properties:
+
+- **WebStorm / JetBrains IDEs:** automatic via `"web-types": "./dist/web-types.json"` in `package.json`.
+- **VS Code:** point `html.customData` and `css.customData` in `.vscode/settings.json` to:
+  - `node_modules/@bestiary-ui/styles/dist/vscode.html-custom-data.json`
+  - `node_modules/@bestiary-ui/styles/dist/vscode.css-custom-data.json`
 
 ## Documentation & Development
 

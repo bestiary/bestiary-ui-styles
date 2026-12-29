@@ -6,6 +6,7 @@ export {
     BESTIARY_CLASSES,
     BESTIARY_LAYERS,
     BESTIARY_LAYER_PREAMBLE,
+    LAYER_PREAMBLE,
     type AlertVariant,
     type AvatarShape,
     type BadgeVariant,

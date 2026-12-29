@@ -56,7 +56,7 @@ test.describe("@bestiary-ui/styles Docs & Showcase Portal E2E", () => {
             );
 
         const initialPrimary = await getVar("--b-color-primary");
-        expect(initialPrimary).toContain("155");
+        expect(initialPrimary).toContain("164");
 
         await page.click('[data-preset-primary="oklch(58% 0.21 25)"]');
         expect(await getVar("--b-color-primary")).toContain("25");
@@ -66,7 +66,7 @@ test.describe("@bestiary-ui/styles Docs & Showcase Portal E2E", () => {
         expect(parseFloat(await getVar("--b-radius-md"))).toBeCloseTo(1.1, 1);
 
         await page.click("#studio-reset");
-        expect(await getVar("--b-color-primary")).toContain("155");
+        expect(await getVar("--b-color-primary")).toContain("164");
         expect(parseFloat(await getVar("--b-radius-md"))).toBeCloseTo(0.5, 1);
     });
 
@@ -82,7 +82,7 @@ test.describe("@bestiary-ui/styles Docs & Showcase Portal E2E", () => {
             );
 
         const defaultBg = await getBodyBg();
-        expect(await getRootVar("--b-color-primary")).toContain("155");
+        expect(await getRootVar("--b-color-primary")).toContain("164");
         expect(parseFloat(await getRootVar("--b-space-unit"))).toBeCloseTo(0.25, 2);
         expect(await getRootVar("--b-border-width")).toBe("1px");
 
@@ -97,7 +97,7 @@ test.describe("@bestiary-ui/styles Docs & Showcase Portal E2E", () => {
         expect(await getRootVar("--b-color-primary")).toContain("40%");
 
         await page.locator('.docs-theme-switcher [data-theme-pick="compact"]').click();
-        await expect(page.locator("html")).toHaveAttribute("data-theme", "compact");
+        await expect(page.locator("html")).toHaveAttribute("data-density", "compact");
         expect(parseFloat(await getRootVar("--b-space-unit"))).toBeCloseTo(0.2, 2);
     });
 

@@ -21,6 +21,18 @@
         transition: background-color var(--b-duration-fast) var(--b-ease-default), border-color
             var(--b-duration-fast) var(--b-ease-default);
 
+        /* WCAG 2.2 SC 2.5.8: minimum 24x24px hit area */
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 50% auto auto 50%;
+            transform: translate(-50%, -50%);
+            min-width: 24px;
+            min-height: 24px;
+            width: 100%;
+            height: 100%;
+        }
+
         &::after {
             content: "";
             width: calc(var(--b-radio-size) * 0.45);
@@ -61,12 +73,20 @@
             --b-on-accent: var(--b-color-on-contrast);
         }
 
+        &[data-size="xs"] {
+            --b-radio-size: calc(var(--b-space-unit) * 3.25);
+        }
+
         &[data-size="sm"] {
             --b-radio-size: calc(var(--b-space-unit) * 3.75);
         }
 
         &[data-size="lg"] {
             --b-radio-size: calc(var(--b-space-unit) * 5.5);
+        }
+
+        &[data-size="xl"] {
+            --b-radio-size: calc(var(--b-space-unit) * 6.5);
         }
 
         &:hover:not(:disabled) {
@@ -82,13 +102,31 @@
             }
         }
 
-        &[aria-invalid="true"] {
+        &[aria-invalid="true"],
+        &[data-invalid="true"] {
             --b-radio-border: var(--b-color-danger);
         }
 
         &:disabled {
             opacity: 0.5;
             cursor: not-allowed;
+        }
+    }
+
+    @media (forced-colors: active) {
+        .b-radio {
+            forced-color-adjust: none;
+            border: 1px solid ButtonText;
+            background-color: Canvas;
+
+            &:checked {
+                background-color: Highlight;
+                border-color: Highlight;
+
+                &::after {
+                    background-color: HighlightText;
+                }
+            }
         }
     }
 

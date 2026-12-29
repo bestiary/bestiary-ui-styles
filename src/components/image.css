@@ -49,7 +49,8 @@
         inset-inline-start: 50%;
         transform: translateX(-50%);
 
-        &:dir(rtl) {
+        &:dir(rtl),
+        [dir="rtl"] & {
             transform: translateX(50%);
         }
         display: inline-flex;

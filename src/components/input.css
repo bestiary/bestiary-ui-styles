@@ -14,6 +14,7 @@
         display: block;
         width: 100%;
         height: var(--b-input-height);
+        min-height: max(24px, var(--b-input-height));
         padding-inline: var(--b-input-px);
         border: var(--b-border-width) solid var(--b-input-border);
         border-radius: var(--b-input-radius);
@@ -39,6 +40,12 @@
             outline: 2px solid transparent;
             border-color: var(--b-input-border-focus);
             box-shadow: 0 0 0 3px color-mix(in oklch, var(--b-input-border-focus) 20%, transparent);
+        }
+
+        [data-theme="high-contrast"] &:focus-visible,
+        [data-contrast="high"] &:focus-visible {
+            outline: var(--b-ring-width) solid var(--b-ring-color);
+            outline-offset: var(--b-ring-offset);
         }
 
         &[data-variant="filled"] {
@@ -111,7 +118,7 @@
         &:disabled,
         &[aria-disabled="true"],
         &[data-disabled="true"] {
-            opacity: 0.55;
+            opacity: var(--b-opacity-disabled, 0.55);
             background-color: var(--b-bg-muted);
         }
     }

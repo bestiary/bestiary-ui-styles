@@ -2,11 +2,13 @@
 
 ## Shared 6-Layer Contract
 
-Every built CSS file in `@bestiary-ui/styles` (all 64 entry points) and every CSS output from `@bestiary-ui/styles-utils` begins with the exact same declaration:
+Every built CSS file in `@bestiary-ui/styles` (all 64 entry points) and every CSS output from `@bestiary-ui/styles-utils` shares the exact same foundation from `@bestiary-ui/styles-core` (installed automatically), beginning with this declaration:
 
 ```css
 @layer bestiary.reset, bestiary.tokens, bestiary.theme, bestiary.base, bestiary.components, bestiary.utilities;
 ```
+
+Default tokens in `@bestiary-ui/styles-core` use `:where(:root)` so `@theme` overrides in `@bestiary-ui/styles-utils` always beat defaults cleanly.
 
 | Layer | Purpose |
 |---|---|

@@ -1,7 +1,4 @@
-@import "./layers.css";
-@import "./reset.css";
-@import "./tokens.css";
-@import "./base.css";
+/* Base layers, reset, tokens, and base styles are inlined from @bestiary-ui/styles-core at build time */
 
 /* Group 1: Forms & Inputs */
 @import "./components/button.css";

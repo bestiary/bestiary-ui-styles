@@ -11,7 +11,7 @@ Adjust Level-1 Theme Tokens below and watch every component react in real time:
 
 ## Level 1 — Theme Tokens (`--b-*`)
 
-Declared on `:root` inside `@layer bestiary.tokens` and shared 1-to-1 with `@bestiary-ui/styles-utils`:
+Base layers, reset, tokens, and built-in themes are sourced from `@bestiary-ui/styles-core` (installed automatically as a dependency). Default tokens are declared on `:where(:root)` inside `@layer bestiary.tokens` (zero specificity), so `@theme` overrides in `@bestiary-ui/styles-utils` or custom `:root` rules always win cleanly:
 
 | Category | Key Tokens | Default (Emerald Light) |
 |---|---|---|

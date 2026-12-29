@@ -57,8 +57,16 @@ describe("@bestiary-ui/styles build artifacts", () => {
         }
     });
 
-    it("emits all 4 built-in themes inside @layer bestiary.theme without component rules", () => {
-        for (const theme of ["dark.css", "system.css", "high-contrast.css", "compact.css"]) {
+    it("emits all built-in themes inside @layer bestiary.theme without component rules", () => {
+        expect(existsSync(join(distDir, "themes.css")), "missing dist/themes.css").toBe(true);
+        for (const theme of [
+            "dark.css",
+            "system.css",
+            "high-contrast.css",
+            "compact.css",
+            "accents.css",
+            "radius.css",
+        ]) {
             const themePath = join(distDir, "themes", theme);
             expect(existsSync(themePath), `missing dist/themes/${theme}`).toBe(true);
             const content = readFileSync(themePath, "utf8");
@@ -113,6 +121,9 @@ describe("@bestiary-ui/styles build artifacts", () => {
 
     it("enforces ARCHITECTURE.md z-index scale, closed modal/drawer hiding, and orthogonal compact density", () => {
         const tokensCss = readFileSync(join(distDir, "tokens.css"), "utf8");
+        const indexCss = readFileSync(join(distDir, "index.css"), "utf8");
+        expect(tokensCss).toContain(":where(:root)");
+        expect(indexCss).toContain(":where(:root)");
         expect(tokensCss).toContain("--b-z-sticky:1000");
         expect(tokensCss).toContain("--b-z-drawer:1020");
         expect(tokensCss).toContain("--b-z-modal:1030");
@@ -124,6 +135,47 @@ describe("@bestiary-ui/styles build artifacts", () => {
 
         const compactCss = readFileSync(join(distDir, "themes", "compact.css"), "utf8");
         expect(compactCss).toContain("[data-density=compact]");
+    });
+
+    it("supports full xs..xl size scale and SVG half-star ratings", () => {
+        for (const comp of [
+            "select.css",
+            "segmented.css",
+            "pagination.css",
+            "switch.css",
+            "checkbox.css",
+        ]) {
+            const css = readFileSync(join(distDir, "components", comp), "utf8");
+            expect(css, `${comp} missing data-size=xs`).toContain("[data-size=xs]");
+            expect(css, `${comp} missing data-size=xl`).toContain("[data-size=xl]");
+        }
+
+        const ratingCss = readFileSync(join(distDir, "components", "rating.css"), "utf8");
+        expect(ratingCss).toContain(":has(svg)");
+        expect(ratingCss).toContain("mask-image:");
+    });
+
+    it("compiles CSS Nesting (&) for Safari 16.4 / Firefox 113 and includes forced-colors, print, and RTL fallbacks", () => {
+        const indexCss = readFileSync(join(distDir, "index.css"), "utf8");
+        expect(indexCss).not.toMatch(/&\[|&:|&>/);
+        expect(indexCss).toContain("oklch(");
+        expect(indexCss).toContain("color-mix(");
+        expect(indexCss).toContain("@media (forced-colors:active)");
+        expect(indexCss).toContain("@media print");
+        expect(indexCss).toContain("[dir=rtl]");
+    });
+
+    it("emits components-only dist/components.css without inlined styles-core layers", () => {
+        const componentsCss = readFileSync(join(distDir, "components.css"), "utf8");
+        expect(componentsCss.startsWith(BESTIARY_LAYER_PREAMBLE)).toBe(true);
+        const body = componentsCss.slice(BESTIARY_LAYER_PREAMBLE.length);
+        expect(body).toContain("@layer bestiary.components");
+        expect(body).not.toContain("@layer bestiary.reset");
+        expect(body).not.toContain("@layer bestiary.tokens");
+        expect(body).not.toContain("@layer bestiary.base");
+        for (const className of Object.values(BESTIARY_CLASSES)) {
+            expect(body).toContain(`.${className}`);
+        }
     });
 
     it("generates valid IDE autocomplete metadata (web-types.json and VS Code custom data)", () => {
@@ -141,6 +193,12 @@ describe("@bestiary-ui/styles build artifacts", () => {
         expect(vscodeHtml.version).toBe(1.1);
         expect(
             vscodeHtml.globalAttributes.some((a: { name: string }) => a.name === "data-variant")
+        ).toBe(true);
+        expect(
+            vscodeHtml.globalAttributes.some((a: { name: string }) => a.name === "data-accent")
+        ).toBe(true);
+        expect(
+            vscodeHtml.globalAttributes.some((a: { name: string }) => a.name === "data-radius")
         ).toBe(true);
 
         const vscodeCss = JSON.parse(

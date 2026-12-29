@@ -33,11 +33,14 @@
         "./reset.css": "./dist/reset.css",
         "./tokens.css": "./dist/tokens.css",
         "./base.css": "./dist/base.css",
+        "./themes.css": "./dist/themes.css",
         "./themes/*.css": "./dist/themes/*.css",
+        "./components.css": "./dist/components.css",
         "./components/*.css": "./dist/components/*.css",
         "./web-types.json": "./dist/web-types.json",
         "./vscode.html-custom-data.json": "./dist/vscode.html-custom-data.json",
         "./vscode.css-custom-data.json": "./dist/vscode.css-custom-data.json",
+        "./package.json": "./package.json",
         "./contract": {
             "types": "./dist/contract/index.d.ts",
             "import": "./dist/contract/index.js"
@@ -56,6 +59,9 @@
         "docs:build": "pnpm build && vitepress build docs",
         "docs:preview": "vitepress preview docs",
         "changeset": "changeset"
+    },
+    "dependencies": {
+        "@bestiary-ui/styles-core": "file:../bestiary-ui-styles-core"
     },
     "devDependencies": {
         "@biomejs/biome": "^1.9.4",

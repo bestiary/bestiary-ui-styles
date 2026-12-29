@@ -59,11 +59,12 @@
     }
 
     .b-tree-toggle {
+        position: relative;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: calc(var(--b-space-unit) * 5);
-        height: calc(var(--b-space-unit) * 5);
+        width: max(24px, calc(var(--b-space-unit) * 5));
+        height: max(24px, calc(var(--b-space-unit) * 5));
         padding: 0;
         border: 0;
         border-radius: var(--b-radius-xs);
@@ -72,7 +73,8 @@
         cursor: pointer;
         transition: transform var(--b-duration-fast) var(--b-ease-default);
 
-        &:dir(rtl) {
+        &:dir(rtl),
+        [dir="rtl"] & {
             transform: scaleX(-1);
         }
     }

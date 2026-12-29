@@ -65,6 +65,8 @@
         font-size: var(--b-rating-size);
         line-height: 1;
         cursor: pointer;
+        min-width: 24px;
+        min-height: 24px;
         transition: color var(--b-duration-fast) var(--b-ease-default), transform
             var(--b-duration-fast) var(--b-ease-default);
 
@@ -78,6 +80,12 @@
             color: var(--b-accent);
         }
 
+        & > svg {
+            width: 1em;
+            height: 1em;
+            flex-shrink: 0;
+        }
+
         &[data-half="true"],
         &[data-half=""] {
             background: linear-gradient(90deg, var(--b-accent) 50%, var(--b-rating-empty) 50%);
@@ -86,10 +94,30 @@
             color: transparent;
 
             /* Fill right half first in RTL layouts */
-            &:dir(rtl) {
+            &:dir(rtl),
+            [dir="rtl"] & {
                 background: linear-gradient(270deg, var(--b-accent) 50%, var(--b-rating-empty) 50%);
                 -webkit-background-clip: text;
                 background-clip: text;
+            }
+
+            /* SVG icons cannot use background-clip: text; restore currentColor and mask half */
+            &:has(svg) {
+                background: transparent;
+                -webkit-background-clip: border-box;
+                background-clip: border-box;
+                color: var(--b-accent);
+
+                & > svg {
+                    -webkit-mask-image: linear-gradient(90deg, #000 50%, rgb(0 0 0 / 0.25) 50%);
+                    mask-image: linear-gradient(90deg, #000 50%, rgb(0 0 0 / 0.25) 50%);
+                }
+
+                &:dir(rtl) > svg,
+                [dir="rtl"] & > svg {
+                    -webkit-mask-image: linear-gradient(270deg, #000 50%, rgb(0 0 0 / 0.25) 50%);
+                    mask-image: linear-gradient(270deg, #000 50%, rgb(0 0 0 / 0.25) 50%);
+                }
             }
         }
 

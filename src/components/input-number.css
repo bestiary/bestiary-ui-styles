@@ -108,6 +108,9 @@
         }
 
         &[data-layout="stacked"] {
+            height: auto;
+            min-height: max(48px, var(--b-input-number-height));
+
             & > input {
                 text-align: start;
             }
@@ -118,8 +121,10 @@
                 border-inline-start: var(--b-border-width) solid var(--b-border-default);
 
                 & > .b-input-number-btn {
+                    position: relative;
                     flex: 1 1 50%;
-                    min-width: calc(var(--b-space-unit) * 6.5);
+                    min-width: max(24px, calc(var(--b-space-unit) * 6.5));
+                    min-height: 24px;
                     font-size: var(--b-text-xs);
                     line-height: 1;
 

@@ -7,7 +7,7 @@ All 55 component modules live in `@layer bestiary.components`, use `.b-*` class 
 - **Severities (`data-severity`):** `primary` (default) | `secondary` | `success` | `info` | `warning` | `danger` | `contrast`
 - **Sizes (`data-size`):** `xs` | `sm` | `md` (default) | `lg` | `xl` (also supported on `.b-btn-group` and `.b-input-group`)
 - **Universal Modifiers:** `data-fluid="true"` (100% width), `data-raised="true"` (elevated shadow), `data-disabled="true"` / `aria-disabled="true"` / `:disabled`, `data-invalid="true"` / `aria-invalid="true"`, `data-loading="true"`, `:read-only`
-- **Themes (`data-theme` on `<html>` or subtree):** default (`:root`), `dark`, `system`, `high-contrast`, `compact`
+- **Themes (`data-theme` / orthogonal axes on `<html>` or subtree):** default (`:where(:root)`), `data-theme="dark"`, `data-theme="system"`, `data-theme="high-contrast"` / `data-contrast="high"`, `data-density="compact"` (or `data-theme~="compact"`). Axes compose cleanly (e.g. `data-theme="dark" data-density="compact"`).
 
 ---
 
@@ -17,10 +17,10 @@ All 55 component modules live in `@layer bestiary.components`, use `.b-*` class 
 2. **Input** (`.b-input`, `.b-input-group`, `.b-input-addon`): `data-variant="outlined|filled"`, `data-size`, `aria-invalid="true"`.
 3. **Textarea** (`.b-textarea`): `data-variant`, `data-size="sm|md|lg"`, `aria-invalid="true"`, `field-sizing: content`.
 4. **Field** (`.b-field`, `.b-field-label`, `.b-field-hint`, `.b-field-error`): reacts via `:has([aria-invalid="true"])`, `:has(:disabled)`, `:has([required])`.
-5. **Checkbox** (`.b-checkbox`): `data-severity`, `data-size="sm|md|lg"`, `:indeterminate`, `aria-invalid`.
-6. **Radio** (`.b-radio`, `.b-radio-group`): `data-severity`, `data-size`, `data-orientation="vertical|horizontal"`.
-7. **Switch** (`.b-switch`): `<input type="checkbox" role="switch">` or `<button role="switch" aria-checked>`, `data-severity`, `data-size`.
-8. **Select & Listbox** (`.b-select`, `.b-listbox`, `.b-option`): `data-variant`, `data-size`, `aria-selected="true"`, `data-highlighted`, `aria-disabled="true"`.
+5. **Checkbox** (`.b-checkbox`): `data-severity`, `data-size="xs|sm|md|lg|xl"`, `:indeterminate`, `aria-invalid`, `data-invalid`.
+6. **Radio** (`.b-radio`, `.b-radio-group`): `data-severity`, `data-size="xs|sm|md|lg|xl"`, `data-orientation="vertical|horizontal"`.
+7. **Switch** (`.b-switch`): `<input type="checkbox" role="switch">` or `<button role="switch" aria-checked>`, `data-severity`, `data-size="xs|sm|md|lg|xl"`.
+8. **Select & Listbox** (`.b-select`, `.b-listbox`, `.b-option`): `data-variant`, `data-size="xs|sm|md|lg|xl"`, `aria-selected="true"`, `data-highlighted`, `aria-disabled="true"`.
 9. **Slider** (`.b-slider`): `<input type="range">`, `data-severity`, `data-size="sm|md|lg"`.
 10. **InputNumber** (`.b-input-number`, `.b-input-number-btn`, `.b-input-number-actions`): `data-layout="stacked|horizontal"`, `data-size="sm|md|lg"`.
 11. **InputOTP** (`.b-otp`, `.b-otp-slot`, `.b-otp-separator`): `data-size="sm|md|lg"`, `data-active="true"`, `aria-invalid="true"`.
@@ -30,7 +30,7 @@ All 55 component modules live in `@layer bestiary.components`, use `.b-*` class 
 15. **ColorPicker** (`.b-color-picker`, `.b-color-area`, `.b-color-hue`, `.b-color-alpha`, `.b-color-swatch`): `--b-color-value`, `--b-color-hue-value`, `aria-selected="true"`.
 16. **FileUpload** (`.b-upload`, `.b-upload-dropzone`, `.b-upload-list`, `.b-upload-item`): `data-dragging="true"`.
 17. **Rating** (`.b-rating`, `.b-rating-item`): `data-filled`, `data-half`, `data-severity`, `data-size="sm|md|lg"`.
-18. **Segmented** (`.b-segmented`, `.b-segmented-item`): covers SelectButton & ToggleButton; `aria-pressed="true"`, `aria-checked="true"`, `data-size="sm|md|lg"`.
+18. **Segmented** (`.b-segmented`, `.b-segmented-item`): covers SelectButton & ToggleButton; `aria-pressed="true"`, `aria-checked="true"`, `data-size="xs|sm|md|lg|xl"`.
 19. **FloatLabel** (`.b-float-label`): floats `> label` automatically via `:has(:focus)` and `:has(:not(:placeholder-shown))`.
 
 ---
@@ -63,7 +63,7 @@ All 55 component modules live in `@layer bestiary.components`, use `.b-*` class 
 38. **Tabs** (`.b-tabs`, `.b-tab-list`, `.b-tab`, `.b-tab-panel`): `data-variant="line|pills|enclosed"`, `data-orientation`, `aria-selected="true"`.
 39. **Accordion** (`.b-accordion`, `.b-accordion-item`, `.b-accordion-trigger`, `.b-accordion-panel`): `<details>`/`<summary>` or `data-state="open"`.
 40. **Breadcrumb** (`.b-breadcrumb`, `.b-breadcrumb-item`): `aria-current="page"`.
-41. **Pagination** (`.b-pagination`, `.b-pagination-item`): `data-size="sm|md|lg"`, `aria-current="page"`.
+41. **Pagination** (`.b-pagination`, `.b-pagination-item`): `data-size="xs|sm|md|lg|xl"`, `aria-current="page"`.
 42. **Stepper** (`.b-stepper`, `.b-step`, `.b-step-indicator`, `.b-step-connector`): `data-status="pending|active|complete|error"`, `data-orientation`.
 43. **NavMenu** (`.b-menubar`, `.b-sidebar-nav`, `.b-nav-group`, `.b-nav-item`): `aria-current="page"`, `data-state="active"`.
 44. **Command** (`.b-command`, `.b-command-input`, `.b-command-list`, `.b-command-group`, `.b-command-item`, `.b-command-shortcut`): `data-label` on group, `data-highlighted`.

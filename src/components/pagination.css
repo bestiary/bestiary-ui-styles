@@ -10,6 +10,12 @@
         gap: var(--b-pagination-gap);
         list-style: none;
 
+        &[data-size="xs"] {
+            --b-pagination-item-size: calc(var(--b-space-unit) * 6.5);
+            --b-pagination-font-size: var(--b-text-xs);
+            --b-pagination-radius: var(--b-radius-sm);
+        }
+
         &[data-size="sm"] {
             --b-pagination-item-size: calc(var(--b-space-unit) * 7.5);
             --b-pagination-font-size: var(--b-text-xs);
@@ -19,6 +25,12 @@
         &[data-size="lg"] {
             --b-pagination-item-size: calc(var(--b-space-unit) * 11);
             --b-pagination-font-size: var(--b-text-md);
+        }
+
+        &[data-size="xl"] {
+            --b-pagination-item-size: calc(var(--b-space-unit) * 12.5);
+            --b-pagination-font-size: var(--b-text-lg);
+            --b-pagination-radius: var(--b-radius-lg);
         }
     }
 

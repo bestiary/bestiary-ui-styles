@@ -1,21 +1,9 @@
-/**
- * Ordered CSS Cascade Layers shared across `@bestiary-ui/styles` and `@bestiary-ui/styles-utils`.
- * Every built CSS entry point begins with this exact layer order.
- */
-export const BESTIARY_LAYERS = [
-    "bestiary.reset",
-    "bestiary.tokens",
-    "bestiary.theme",
-    "bestiary.base",
-    "bestiary.components",
-    "bestiary.utilities",
-] as const;
+import { BESTIARY_LAYERS, type BestiaryLayer, LAYER_PREAMBLE } from "@bestiary-ui/styles-core";
 
-/** Union of valid Bestiary CSS cascade layer names. */
-export type BestiaryLayer = (typeof BESTIARY_LAYERS)[number];
+export { BESTIARY_LAYERS, type BestiaryLayer, LAYER_PREAMBLE };
 
-/** Exact `@layer` preamble prepended to every emitted CSS entry point. */
-export const BESTIARY_LAYER_PREAMBLE = `@layer ${BESTIARY_LAYERS.join(", ")};` as const;
+/** Exact `@layer` preamble prepended to every emitted CSS entry point (alias of {@link LAYER_PREAMBLE}). */
+export const BESTIARY_LAYER_PREAMBLE = LAYER_PREAMBLE;
 
 /** Semantic color intent applied via `data-severity`. */
 export type Severity =

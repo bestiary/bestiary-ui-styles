@@ -36,7 +36,8 @@
             transform: translateX(-50%);
 
             /* Compensate inset-inline-start: 50% physical centering in RTL */
-            &:dir(rtl) {
+            &:dir(rtl),
+            [dir="rtl"] & {
                 transform: translateX(50%);
             }
         }
@@ -49,7 +50,8 @@
             transform: translateX(-50%);
 
             /* Compensate inset-inline-start: 50% physical centering in RTL */
-            &:dir(rtl) {
+            &:dir(rtl),
+            [dir="rtl"] & {
                 transform: translateX(50%);
             }
         }
@@ -119,5 +121,11 @@
     .b-toast-body {
         color: var(--b-text-muted);
         line-height: var(--b-leading-normal);
+    }
+
+    @media print {
+        .b-toast-viewport {
+            display: none !important;
+        }
     }
 }

@@ -61,15 +61,23 @@
             --b-alert-bg: var(--b-bg-surface);
             --b-alert-border: color-mix(in oklch, var(--b-accent) 55%, var(--b-border-default));
         }
+
+        &[data-severity="warning"]:not([data-variant="solid"]) {
+            --b-alert-title-color: color-mix(in oklch, var(--b-accent), var(--b-text-main) 48%);
+        }
     }
 
     .b-alert-title {
+        min-width: 0;
         font-weight: 600;
         color: var(--b-alert-title-color);
         line-height: var(--b-leading-tight);
+        overflow-wrap: anywhere;
     }
 
     .b-alert-body {
+        min-width: 0;
         color: inherit;
+        overflow-wrap: anywhere;
     }
 }

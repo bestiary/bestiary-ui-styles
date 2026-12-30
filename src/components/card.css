@@ -15,10 +15,19 @@
         background-color: var(--b-card-bg);
         color: var(--b-card-color);
         box-shadow: var(--b-card-shadow);
-        overflow: hidden;
         transition: border-color var(--b-duration-fast) var(--b-ease-default), box-shadow
             var(--b-duration-fast) var(--b-ease-default), transform var(--b-duration-fast)
             var(--b-ease-default);
+
+        & > :first-child {
+            border-start-start-radius: calc(var(--b-card-radius) - var(--b-border-width));
+            border-start-end-radius: calc(var(--b-card-radius) - var(--b-border-width));
+        }
+
+        & > :last-child {
+            border-end-start-radius: calc(var(--b-card-radius) - var(--b-border-width));
+            border-end-end-radius: calc(var(--b-card-radius) - var(--b-border-width));
+        }
 
         &[data-variant="outlined"] {
             --b-card-shadow: none;
@@ -30,11 +39,13 @@
             --b-card-shadow: none;
         }
 
-        &[data-fluid="true"] {
+        &[data-fluid="true"],
+        &[data-fluid=""] {
             width: 100%;
         }
 
-        &[data-raised="true"] {
+        &[data-raised="true"],
+        &[data-raised=""] {
             --b-card-shadow: var(--b-shadow-md);
 
             &:hover {
@@ -62,7 +73,8 @@
             --b-card-pad-y: calc(var(--b-space-unit) * 6);
         }
 
-        &[data-loading="true"] {
+        &[data-loading="true"],
+        &[data-loading=""] {
             position: relative;
             pointer-events: none;
             opacity: 0.78;
@@ -101,7 +113,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .b-card[data-loading="true"]::before {
+        .b-card:is([data-loading="true"], [data-loading=""])::before {
             animation: none;
         }
     }
@@ -112,15 +124,19 @@
         align-items: center;
         justify-content: space-between;
         gap: calc(var(--b-space-unit) * 3);
+        min-width: 0;
         padding-inline: var(--b-card-pad-x);
         padding-block: var(--b-card-pad-y);
         border-block-end: var(--b-border-width) solid var(--b-border-default);
+        overflow-wrap: anywhere;
     }
 
     .b-card-body {
         flex: 1 1 auto;
+        min-width: 0;
         padding-inline: var(--b-card-pad-x);
         padding-block: var(--b-card-pad-y);
+        overflow-wrap: anywhere;
     }
 
     .b-card-footer {
@@ -128,10 +144,12 @@
         align-items: center;
         justify-content: flex-end;
         gap: calc(var(--b-space-unit) * 2);
+        min-width: 0;
         padding-inline: var(--b-card-pad-x);
         padding-block: calc(var(--b-card-pad-y) * 0.85);
         border-block-start: var(--b-border-width) solid var(--b-border-default);
         background-color: color-mix(in oklch, var(--b-bg-muted) 45%, transparent);
+        overflow-wrap: anywhere;
 
         &:has(> .b-pagination) {
             justify-content: space-between;

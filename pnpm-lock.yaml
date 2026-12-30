@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@bestiary-ui/styles-core':
-        specifier: file:../bestiary-ui-styles-core
-        version: file:../bestiary-ui-styles-core
+        specifier: ^1.0.1
+        version: 1.0.1
     devDependencies:
       '@biomejs/biome':
         specifier: ^1.9.4
@@ -142,8 +142,8 @@ packages:
     resolution: {integrity: sha512-Ba/6lOf3owPUZdMZL2e28M8VRCJ9MTC8Kni0sIdTAneihvp+frPRIuVDBMktmpx2Wpk74ZH7OYQ+SZq+KN58Kg==}
     engines: {node: '>=6.9.0'}
 
-  '@bestiary-ui/styles-core@file:../bestiary-ui-styles-core':
-    resolution: {directory: ../bestiary-ui-styles-core, type: directory}
+  '@bestiary-ui/styles-core@1.0.1':
+    resolution: {integrity: sha512-2OuYkaeqx7lLmU06ThmYqpixuub34wj74+QiRS8I4XiCTqkxM3+ePa+Dn8EvUa7XYP7p6cVKyuAz+Fd8DrqafA==}
     engines: {node: '>=20'}
 
   '@biomejs/biome@1.9.4':
@@ -2027,7 +2027,7 @@ snapshots:
       '@babel/helper-string-parser': 7.29.20
       '@babel/helper-validator-identifier': 7.29.20
 
-  '@bestiary-ui/styles-core@file:../bestiary-ui-styles-core': {}
+  '@bestiary-ui/styles-core@1.0.1': {}
 
   '@biomejs/biome@1.9.4':
     optionalDependencies:

@@ -10,9 +10,11 @@
         align-items: center;
         justify-content: center;
         gap: var(--b-empty-gap);
+        min-width: 0;
         padding: var(--b-empty-pad);
         text-align: center;
         color: var(--b-text-muted);
+        overflow-wrap: anywhere;
 
         &[data-severity="success"] {
             --b-accent: var(--b-color-success);

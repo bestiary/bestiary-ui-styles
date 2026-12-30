@@ -89,7 +89,7 @@
             --b-radio-size: calc(var(--b-space-unit) * 6.5);
         }
 
-        &:hover:not(:disabled) {
+        &:hover:not(:disabled, [aria-disabled="true"], [data-disabled="true"], [data-disabled=""]) {
             border-color: var(--b-accent);
         }
 
@@ -103,11 +103,15 @@
         }
 
         &[aria-invalid="true"],
-        &[data-invalid="true"] {
+        &[data-invalid="true"],
+        &[data-invalid=""] {
             --b-radio-border: var(--b-color-danger);
         }
 
-        &:disabled {
+        &:disabled,
+        &[aria-disabled="true"],
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.5;
             cursor: not-allowed;
         }

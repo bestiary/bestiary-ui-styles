@@ -9,13 +9,15 @@
         flex-direction: column;
         gap: var(--b-field-gap);
 
-        &:has([aria-invalid="true"]) {
+        &:has([aria-invalid="true"], [data-invalid="true"], [data-invalid=""]) {
             --b-field-label-color: var(--b-field-error-color);
         }
 
         &:has(
                 :is(input, textarea, select):disabled,
-                :is(input, textarea, select)[aria-disabled="true"]
+                :is(input, textarea, select)[aria-disabled="true"],
+                :is(input, textarea, select)[data-disabled="true"],
+                :is(input, textarea, select)[data-disabled=""]
             ) {
             opacity: 0.65;
         }

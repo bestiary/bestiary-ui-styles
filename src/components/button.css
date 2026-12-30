@@ -113,7 +113,12 @@
             --b-btn-shadow: none;
             --b-btn-px: calc(var(--b-space-unit) * 1);
 
-            &:hover:not(:disabled, [aria-disabled="true"]) {
+            &:hover:not(
+                    :disabled,
+                    [aria-disabled="true"],
+                    [data-disabled="true"],
+                    [data-disabled=""]
+                ) {
                 text-decoration: underline;
                 text-underline-offset: 0.2em;
             }
@@ -121,21 +126,11 @@
 
         &[data-variant="outline"],
         &[data-variant="ghost"],
-        &[data-variant="link"] {
+        &[data-variant="link"],
+        &[data-variant="soft"] {
             &[data-severity="warning"] {
-                --b-btn-color: color-mix(in oklch, var(--b-accent), var(--b-color-on-warning) 40%);
-
-                [data-theme="dark"] & {
-                    --b-btn-color: var(--b-accent);
-                }
-            }
-        }
-
-        &[data-variant="soft"][data-severity="warning"] {
-            --b-btn-color: color-mix(in oklch, var(--b-accent), var(--b-color-on-warning) 42%);
-
-            [data-theme="dark"] & {
-                --b-btn-color: var(--b-accent);
+                /* Mix with --b-text-main so warning text auto-adapts across light, dark, HC, and print without themes.css */
+                --b-btn-color: color-mix(in oklch, var(--b-accent), var(--b-text-main) 48%);
             }
         }
 
@@ -173,17 +168,20 @@
         }
 
         /* Modifiers */
-        &[data-fluid="true"] {
+        &[data-fluid="true"],
+        &[data-fluid=""] {
             width: 100%;
         }
 
-        &[data-raised="true"] {
+        &[data-raised="true"],
+        &[data-raised=""] {
             --b-btn-shadow: var(--b-shadow-md);
 
             &:hover:not(
                     :disabled,
                     [aria-disabled="true"],
                     [data-disabled="true"],
+                    [data-disabled=""],
                     [data-loading="true"],
                     [data-loading=""]
                 ) {
@@ -223,6 +221,7 @@
                 :disabled,
                 [aria-disabled="true"],
                 [data-disabled="true"],
+                [data-disabled=""],
                 [data-loading="true"],
                 [data-loading=""]
             ) {
@@ -233,6 +232,7 @@
                 :disabled,
                 [aria-disabled="true"],
                 [data-disabled="true"],
+                [data-disabled=""],
                 [data-loading="true"],
                 [data-loading=""]
             ) {
@@ -242,14 +242,14 @@
 
         &:disabled,
         &[aria-disabled="true"],
-        &[data-disabled="true"] {
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: var(--b-opacity-disabled, 0.5);
             pointer-events: none;
         }
 
         &[data-loading="true"],
         &[data-loading=""] {
-            cursor: wait;
             pointer-events: none;
             opacity: 0.8;
 
@@ -269,7 +269,8 @@
         display: inline-flex;
         align-items: stretch;
 
-        &[data-fluid="true"] {
+        &[data-fluid="true"],
+        &[data-fluid=""] {
             display: flex;
             width: 100%;
 

@@ -3,7 +3,7 @@ import { defineConfig } from "vitepress";
 export default defineConfig({
   title: "Bestiary UI Styles",
   description:
-    "Framework-agnostic modern CSS design system — 55 components, 2-level OKLCH tokens, 4 built-in themes, deterministic @layer cascade.",
+    "Framework-agnostic modern CSS design system — 55 components, 2-level OKLCH tokens, 5-axis themes, deterministic @layer cascade.",
   base: process.env.DOCS_BASE ?? "/bestiary-ui-styles/",
   cleanUrls: true,
   lastUpdated: true,
@@ -74,7 +74,7 @@ export default defineConfig({
       },
     ],
 
-    socialLinks: [{ icon: "github", link: "https://github.com/bestiary-ui/bestiary-ui-styles" }],
+    socialLinks: [{ icon: "github", link: "https://github.com/bestiary/bestiary-ui-styles" }],
 
     footer: {
       message: "Released under the MIT License.",

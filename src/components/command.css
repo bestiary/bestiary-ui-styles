@@ -33,6 +33,18 @@
             box-shadow: inset 0 -2px 0 var(--b-ring-color);
         }
 
+        [data-contrast="high"] &:focus-visible {
+            outline: var(--b-ring-width) solid var(--b-ring-color);
+            outline-offset: calc(var(--b-ring-width) * -1);
+        }
+
+        @media (prefers-contrast: more) {
+            :root:not([data-contrast="normal"]) &:focus-visible {
+                outline: var(--b-ring-width) solid var(--b-ring-color);
+                outline-offset: calc(var(--b-ring-width) * -1);
+            }
+        }
+
         &::placeholder {
             color: var(--b-text-muted);
         }
@@ -52,7 +64,7 @@
         flex-direction: column;
         gap: 2px;
 
-        &::before {
+        &[data-label]::before {
             content: attr(data-label);
             display: block;
             padding: calc(var(--b-space-unit) * 1.5) calc(var(--b-space-unit) * 2.5);
@@ -80,15 +92,27 @@
         cursor: pointer;
         transition: background-color var(--b-duration-fast) var(--b-ease-default);
 
-        &:hover:not([aria-disabled="true"]),
+        &:hover:not([aria-disabled="true"], [data-disabled="true"], [data-disabled=""]),
         &[data-highlighted="true"],
         &[data-highlighted=""],
         &[aria-selected="true"] {
             background-color: color-mix(in oklch, var(--b-color-primary) 14%, transparent);
-            color: var(--b-color-primary);
+            color: color-mix(in oklch, var(--b-color-primary), var(--b-text-main) 30%);
+
+            [data-contrast="high"] & {
+                color: var(--b-text-main);
+            }
+
+            @media (prefers-contrast: more) {
+                :root:not([data-contrast="normal"]) & {
+                    color: var(--b-text-main);
+                }
+            }
         }
 
-        &[aria-disabled="true"] {
+        &[aria-disabled="true"],
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.45;
             pointer-events: none;
         }
@@ -99,5 +123,17 @@
         color: var(--b-text-muted);
         font-family: var(--b-font-mono);
         font-size: var(--b-text-xs);
+    }
+
+    @media (forced-colors: active) {
+        .b-command-item:is(
+                [data-highlighted="true"],
+                [data-highlighted=""],
+                [aria-selected="true"]
+            ) {
+            forced-color-adjust: none;
+            background-color: Highlight;
+            color: HighlightText;
+        }
     }
 }

@@ -22,16 +22,28 @@
         transition: border-color var(--b-duration-fast) var(--b-ease-default), box-shadow
             var(--b-duration-fast) var(--b-ease-default);
 
+        &[data-variant="filled"] {
+            --b-combobox-bg: var(--b-bg-muted);
+            --b-combobox-border: transparent;
+            box-shadow: none;
+        }
+
         &:focus-within {
             border-color: var(--b-combobox-border-focus);
             box-shadow: 0 0 0 3px
                 color-mix(in oklch, var(--b-combobox-border-focus) 20%, transparent);
         }
 
-        &[data-variant="filled"] {
-            --b-combobox-bg: var(--b-bg-muted);
-            --b-combobox-border: transparent;
-            box-shadow: none;
+        [data-contrast="high"] &:focus-within {
+            outline: var(--b-ring-width) solid var(--b-ring-color);
+            outline-offset: var(--b-ring-offset);
+        }
+
+        @media (prefers-contrast: more) {
+            :root:not([data-contrast="normal"]) &:focus-within {
+                outline: var(--b-ring-width) solid var(--b-ring-color);
+                outline-offset: var(--b-ring-offset);
+            }
         }
 
         &[data-size="sm"] {
@@ -43,13 +55,15 @@
             --b-combobox-min-height: calc(var(--b-space-unit) * 11.5);
         }
 
-        &[data-fluid="true"] {
+        &[data-fluid="true"],
+        &[data-fluid=""] {
             width: 100%;
         }
 
-        &:has([aria-invalid="true"], [data-invalid="true"]),
+        &:has([aria-invalid="true"], [data-invalid="true"], [data-invalid=""]),
         &[aria-invalid="true"],
-        &[data-invalid="true"] {
+        &[data-invalid="true"],
+        &[data-invalid=""] {
             --b-combobox-border: var(--b-color-danger);
             --b-combobox-border-focus: var(--b-color-danger);
         }
@@ -59,14 +73,16 @@
             background-color: color-mix(in oklch, var(--b-bg-muted) 55%, var(--b-bg-surface));
         }
 
-        &[data-loading="true"] {
+        &[data-loading="true"],
+        &[data-loading=""] {
             cursor: wait;
             opacity: 0.8;
         }
 
         &:has(> .b-combobox-input:disabled, > .b-combobox-input[aria-disabled="true"]),
         &[aria-disabled="true"],
-        &[data-disabled="true"] {
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.55;
             background-color: var(--b-bg-muted);
             pointer-events: none;

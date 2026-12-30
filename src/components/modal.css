@@ -88,17 +88,30 @@
         align-items: center;
         justify-content: space-between;
         gap: calc(var(--b-space-unit) * 3);
+        min-width: 0;
         padding-inline: var(--b-modal-pad-x);
         padding-block: var(--b-modal-pad-y);
         border-block-end: var(--b-border-width) solid var(--b-border-default);
         font-weight: 600;
+        overflow-wrap: anywhere;
+
+        & > :not(button) {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        & > button {
+            flex-shrink: 0;
+        }
     }
 
     .b-modal-body {
         flex: 1 1 auto;
+        min-width: 0;
         padding-inline: var(--b-modal-pad-x);
         padding-block: var(--b-modal-pad-y);
         overflow-y: auto;
+        overflow-wrap: anywhere;
     }
 
     .b-modal-footer {

@@ -64,6 +64,10 @@
         &[data-severity="secondary"] {
             --b-accent: var(--b-color-secondary);
         }
+
+        &[data-severity="contrast"] {
+            --b-accent: var(--b-color-contrast);
+        }
     }
 
     .b-timeline-marker {

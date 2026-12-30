@@ -32,12 +32,14 @@
         }
 
         &[aria-invalid="true"],
-        &[data-invalid="true"] {
+        &[data-invalid="true"],
+        &[data-invalid=""] {
             --b-color-picker-border: var(--b-color-danger);
         }
 
         &[aria-disabled="true"],
-        &[data-disabled="true"] {
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.55;
             pointer-events: none;
         }

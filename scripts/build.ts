@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { createRequire } from "node:module";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { bundle, transform } from "lightningcss";
+import { bundle, Features, transform } from "lightningcss";
 import { BESTIARY_CLASSES, LAYER_PREAMBLE } from "../src/contract/components.js";
 
 const require = createRequire(import.meta.url);
@@ -61,12 +61,12 @@ const DATA_ATTRIBUTES: AttrSpec[] = [
     {
         name: "data-density",
         description: "Orthogonal spacing density axis (combinable with data-theme).",
-        values: ["compact"],
+        values: ["normal", "compact"],
     },
     {
         name: "data-theme",
         description: "Active Bestiary UI color theme.",
-        values: ["default", "dark", "system", "high-contrast", "compact"],
+        values: ["light", "dark", "system"],
     },
     {
         name: "data-state",
@@ -217,8 +217,8 @@ const DATA_ATTRIBUTES: AttrSpec[] = [
     },
     {
         name: "data-contrast",
-        description: "Orthogonal contrast axis (e.g. high-contrast mode).",
-        values: ["high"],
+        description: "Orthogonal contrast axis (WCAG AAA high-contrast or OS opt-out).",
+        values: ["normal", "high"],
     },
     {
         name: "data-active",
@@ -244,6 +244,11 @@ const DATA_ATTRIBUTES: AttrSpec[] = [
         name: "data-radius",
         description: "Orthogonal border-radius scale axis.",
         values: ["sharp", "default", "round"],
+    },
+    {
+        name: "data-label",
+        description: "Group heading label rendered via ::before on .b-command-group.",
+        values: [],
     },
 ];
 
@@ -297,6 +302,7 @@ function buildFullIndexBundle(componentsEntry: string, outPath: string): void {
         filename: componentsEntry,
         minify: true,
         targets: TARGETS,
+        exclude: Features.LightDark,
         errorRecovery: false,
     });
 
@@ -317,6 +323,7 @@ function buildFullIndexBundle(componentsEntry: string, outPath: string): void {
         code: Buffer.from(combined),
         minify: true,
         targets: TARGETS,
+        exclude: Features.LightDark,
         errorRecovery: false,
     });
 
@@ -334,6 +341,7 @@ function buildComponentsBundle(componentsEntry: string, outPath: string): void {
         filename: componentsEntry,
         minify: true,
         targets: TARGETS,
+        exclude: Features.LightDark,
         errorRecovery: false,
     });
 
@@ -370,6 +378,7 @@ function buildStandaloneEntry(entryPath: string, outPath: string): void {
         code: Buffer.from(raw),
         minify: true,
         targets: TARGETS,
+        exclude: Features.LightDark,
         errorRecovery: false,
     });
 
@@ -396,6 +405,39 @@ function listCssFiles(dir: string): string[] {
         .map((file) => join(dir, file));
 }
 
+const INTERNAL_HELPER_TOKENS = new Set([
+    "--b-sd-tx",
+    "--b-sd-ty",
+    "--b-drawer-enter-x",
+    "--b-drawer-enter-y",
+]);
+
+function extractConsumerVars(css: string): Array<{ name: string; fallback: string }> {
+    const results: Array<{ name: string; fallback: string }> = [];
+    const varStartRe = /var\(\s*(--b-[a-z0-9-]+)\s*([,)])/g;
+    for (const match of css.matchAll(varStartRe)) {
+        const name = match[1];
+        const delim = match[2];
+        if (delim === ")") {
+            results.push({ name, fallback: "inherit" });
+            continue;
+        }
+        // Walk forward with balanced parenthesis depth to capture nested functions like oklch(...) or var(...)
+        let idx = (match.index ?? 0) + match[0].length;
+        let depth = 1;
+        const start = idx;
+        while (idx < css.length && depth > 0) {
+            const ch = css[idx];
+            if (ch === "(") depth++;
+            else if (ch === ")") depth--;
+            if (depth > 0) idx++;
+        }
+        const fallback = css.slice(start, idx).replace(/\s+/g, " ").trim() || "inherit";
+        results.push({ name, fallback });
+    }
+    return results;
+}
+
 function extractCssTokens(): Array<{ name: string; defaultValue: string; scope: string }> {
     const tokens = new Map<string, { name: string; defaultValue: string; scope: string }>();
 
@@ -407,22 +449,62 @@ function extractCssTokens(): Array<{ name: string; defaultValue: string; scope: 
     for (const [category, group] of Object.entries(coreTokens.default)) {
         if (typeof group !== "object" || group === null) continue;
         for (const [name, defaultValue] of Object.entries(group)) {
-            if (name.startsWith("--b-")) {
+            if (name.startsWith("--b-") && !INTERNAL_HELPER_TOKENS.has(name)) {
                 tokens.set(name, { name, defaultValue, scope: `Theme Token (${category})` });
             }
         }
     }
 
-    // 2. Component Tokens from src/components/*.css
+    // Shared cross-component accent tokens (registered before component scan so they are not attributed to a single file)
+    tokens.set("--b-accent", {
+        name: "--b-accent",
+        defaultValue: "var(--b-color-primary)",
+        scope: "Shared Component Accent Token",
+    });
+    tokens.set("--b-on-accent", {
+        name: "--b-on-accent",
+        defaultValue: "var(--b-color-on-primary)",
+        scope: "Shared Component On-Accent Token",
+    });
+
+    // 2. Component Tokens from src/components/*.css (declarations + consumer API var(--b-*) tokens)
     const tokenRe = /(--b-[a-z0-9-]+)\s*:\s*([^;]+);/g;
     for (const compFile of listCssFiles(join(srcDir, "components"))) {
         const compName = relative(join(srcDir, "components"), compFile).replace(/\.css$/, "");
         const css = readFileSync(compFile, "utf8");
         for (const match of css.matchAll(tokenRe)) {
             const name = match[1];
+            if (INTERNAL_HELPER_TOKENS.has(name)) continue;
             const defaultValue = match[2].replace(/\s+/g, " ").trim();
             if (!tokens.has(name)) {
                 tokens.set(name, { name, defaultValue, scope: `Component Token (${compName})` });
+            }
+        }
+        for (const { name, fallback } of extractConsumerVars(css)) {
+            if (INTERNAL_HELPER_TOKENS.has(name)) continue;
+            if (!tokens.has(name)) {
+                tokens.set(name, {
+                    name,
+                    defaultValue: fallback,
+                    scope: `Component Token (${compName})`,
+                });
+            }
+        }
+    }
+
+    // 3. Additional theme/core tokens declared in styles-core (e.g. --b-hc-ring-color)
+    for (const coreCssFile of [
+        join(stylesCoreDistDir, "tokens.css"),
+        ...listCssFiles(join(stylesCoreDistDir, "themes")),
+    ]) {
+        if (!existsSync(coreCssFile)) continue;
+        const css = readFileSync(coreCssFile, "utf8");
+        for (const match of css.matchAll(tokenRe)) {
+            const name = match[1];
+            if (INTERNAL_HELPER_TOKENS.has(name)) continue;
+            const defaultValue = match[2].replace(/\s+/g, " ").trim();
+            if (!tokens.has(name)) {
+                tokens.set(name, { name, defaultValue, scope: "Theme Token (core)" });
             }
         }
     }
@@ -443,6 +525,7 @@ function buildIdeMetadata(): void {
         $schema: "https://json.schemastore.org/web-types",
         name: pkgJson.name,
         version: pkgJson.version,
+        "js-types-syntax": "typescript",
         "description-markup": "markdown",
         contributions: {
             html: {
@@ -451,13 +534,11 @@ function buildIdeMetadata(): void {
                     description: attr.description,
                     value: {
                         kind: "plain",
-                        type: attr.values.map((v) => `"${v}"`).join(" | "),
+                        type:
+                            attr.values.length > 0
+                                ? attr.values.map((v) => `"${v}"`).join(" | ")
+                                : "string",
                     },
-                    "attribute-value": {
-                        kind: "plain",
-                        type: attr.values.map((v) => `"${v}"`).join(" | "),
-                    },
-                    values: attr.values.map((v) => ({ name: v })),
                 })),
             },
             css: {
@@ -481,11 +562,18 @@ function buildIdeMetadata(): void {
     // 2. VS Code HTML custom data
     const vscodeHtml = {
         version: 1.1,
-        globalAttributes: DATA_ATTRIBUTES.map((attr) => ({
-            name: attr.name,
-            description: attr.description,
-            values: attr.values.map((v) => ({ name: v })),
-        })),
+        globalAttributes: DATA_ATTRIBUTES.map((attr) =>
+            attr.values.length > 0
+                ? {
+                      name: attr.name,
+                      description: attr.description,
+                      values: attr.values.map((v) => ({ name: v })),
+                  }
+                : {
+                      name: attr.name,
+                      description: attr.description,
+                  }
+        ),
     };
     writeFileSync(
         join(distDir, "vscode.html-custom-data.json"),
@@ -516,6 +604,8 @@ function main(): void {
 
     // 1. Full bundle: @bestiary-ui/styles-core (layers + reset + tokens + base) + all 55 components
     buildFullIndexBundle(join(srcDir, "index.css"), join(distDir, "index.css"));
+    // Minimal side-effect type declaration for TS 5.6+ noUncheckedSideEffectImports
+    writeFileSync(join(distDir, "index.d.ts"), "export {};\n", "utf8");
     builtCount++;
 
     // 1b. Components-only bundle (55 components without inlined styles-core)

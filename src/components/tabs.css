@@ -8,25 +8,25 @@
         flex-direction: column;
         gap: var(--b-tabs-gap);
 
-        &[data-size="xs"] .b-tab {
+        &[data-size="xs"] > .b-tab-list > .b-tab {
             --b-tab-px: calc(var(--b-space-unit) * 2);
             --b-tab-py: calc(var(--b-space-unit) * 1.25);
             font-size: var(--b-text-xs);
         }
 
-        &[data-size="sm"] .b-tab {
+        &[data-size="sm"] > .b-tab-list > .b-tab {
             --b-tab-px: calc(var(--b-space-unit) * 2.5);
             --b-tab-py: calc(var(--b-space-unit) * 1.75);
             font-size: var(--b-text-xs);
         }
 
-        &[data-size="lg"] .b-tab {
+        &[data-size="lg"] > .b-tab-list > .b-tab {
             --b-tab-px: calc(var(--b-space-unit) * 4.5);
             --b-tab-py: calc(var(--b-space-unit) * 3);
             font-size: var(--b-text-md);
         }
 
-        &[data-size="xl"] .b-tab {
+        &[data-size="xl"] > .b-tab-list > .b-tab {
             --b-tab-px: calc(var(--b-space-unit) * 5.5);
             --b-tab-py: calc(var(--b-space-unit) * 3.5);
             font-size: var(--b-text-lg);
@@ -42,7 +42,7 @@
                 border-inline-end: var(--b-border-width) solid var(--b-tabs-border);
             }
 
-            & .b-tab[aria-selected="true"]::after {
+            & > .b-tab-list > .b-tab[aria-selected="true"]::after {
                 inset-inline: auto calc(var(--b-border-width) * -1);
                 inset-block: 0;
                 inline-size: 2px;
@@ -59,7 +59,7 @@
                 background-color: var(--b-bg-muted);
             }
 
-            & .b-tab {
+            & > .b-tab-list > .b-tab {
                 border-radius: var(--b-radius-sm);
 
                 &::after {
@@ -70,12 +70,22 @@
                     background-color: var(--b-bg-surface);
                     color: var(--b-text-main);
                     box-shadow: var(--b-shadow-xs);
+
+                    [data-contrast="high"] & {
+                        border: var(--b-border-width) solid var(--b-border-strong);
+                    }
+
+                    @media (prefers-contrast: more) {
+                        :root:not([data-contrast="normal"]) & {
+                            border: var(--b-border-width) solid var(--b-border-strong);
+                        }
+                    }
                 }
             }
         }
 
         &[data-variant="enclosed"] {
-            & .b-tab {
+            & > .b-tab-list > .b-tab {
                 border: var(--b-border-width) solid transparent;
                 border-block-end: 0;
                 border-start-start-radius: var(--b-radius-md);
@@ -126,7 +136,7 @@
         transition: color var(--b-duration-fast) var(--b-ease-default), background-color
             var(--b-duration-fast) var(--b-ease-default);
 
-        &:hover:not(:disabled, [aria-disabled="true"]) {
+        &:hover:not(:disabled, [aria-disabled="true"], [data-disabled="true"], [data-disabled=""]) {
             color: var(--b-text-main);
         }
 
@@ -145,7 +155,9 @@
         }
 
         &:disabled,
-        &[aria-disabled="true"] {
+        &[aria-disabled="true"],
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.45;
             pointer-events: none;
         }
@@ -158,6 +170,20 @@
 
         &[hidden] {
             display: none;
+        }
+    }
+
+    @media (forced-colors: active) {
+        .b-tabs[data-variant="pills"] > .b-tab-list {
+            border: 1px solid ButtonBorder;
+        }
+
+        .b-tabs > .b-tab-list > .b-tab[aria-selected="true"],
+        .b-tabs[data-variant] > .b-tab-list > .b-tab[aria-selected="true"] {
+            forced-color-adjust: none;
+            background-color: Highlight;
+            color: HighlightText;
+            border-color: Highlight;
         }
     }
 }

@@ -90,7 +90,7 @@
             inset-inline: 0;
             inset-block-start: 0;
             inset-block-end: auto;
-            width: 100vw;
+            width: 100%;
             height: auto;
             max-height: 85dvh;
             border-inline-start: 0;
@@ -103,7 +103,7 @@
             inset-inline: 0;
             inset-block-start: auto;
             inset-block-end: 0;
-            width: 100vw;
+            width: 100%;
             height: auto;
             max-height: 85dvh;
             border-inline-start: 0;
@@ -126,17 +126,30 @@
         align-items: center;
         justify-content: space-between;
         gap: calc(var(--b-space-unit) * 3);
+        min-width: 0;
         padding-inline: var(--b-drawer-pad-x);
         padding-block: var(--b-drawer-pad-y);
         border-block-end: var(--b-border-width) solid var(--b-border-default);
         font-weight: 600;
+        overflow-wrap: anywhere;
+
+        & > :not(button) {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        & > button {
+            flex-shrink: 0;
+        }
     }
 
     .b-drawer-body {
         flex: 1 1 auto;
+        min-width: 0;
         padding-inline: var(--b-drawer-pad-x);
         padding-block: var(--b-drawer-pad-y);
         overflow-y: auto;
+        overflow-wrap: anywhere;
     }
 
     .b-drawer-footer {

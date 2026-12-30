@@ -33,11 +33,24 @@
     }
 
     .b-splitter-handle {
+        position: relative;
         flex: 0 0 auto;
         inline-size: var(--b-splitter-handle-size);
         background-color: var(--b-bg-muted);
         cursor: col-resize;
         transition: background-color var(--b-duration-fast) var(--b-ease-default);
+
+        /* WCAG 2.2 SC 2.5.8: minimum 24x24px hit area */
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 50% auto auto 50%;
+            transform: translate(-50%, -50%);
+            min-width: 24px;
+            min-height: 24px;
+            width: 100%;
+            height: 100%;
+        }
 
         &:hover,
         &:focus-visible,

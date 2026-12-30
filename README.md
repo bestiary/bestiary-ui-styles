@@ -1,24 +1,50 @@
 # `@bestiary-ui/styles`
 
-Framework-agnostic modern CSS design system for the **Bestiary UI** ecosystem — **55 components**, **2-level OKLCH tokens**, **4 built-in themes**, zero JS runtime, zero `@apply`, and deterministic `@layer` cascade compatibility with `@bestiary-ui/styles-utils`.
+Framework-agnostic modern CSS design system — **55 pure-CSS components**, **2-level OKLCH tokens**, **5-axis opt-in themes**, zero JS runtime, zero `@apply`, and deterministic `@layer` cascade. Works standalone in plain HTML/CDN, SSR (PHP, Django, Go, Rails), or any frontend framework (Vue, React, Svelte, Astro, Angular).
+
+- **Documentation:** [bestiary.github.io/bestiary-ui-styles](https://bestiary.github.io/bestiary-ui-styles/)
+- **Component Contract:** [COMPONENTS_CONTRACT.md](./COMPONENTS_CONTRACT.md)
+
+> **Browser support:** Chrome 111+, Safari 16.4+, Firefox 121+ (CSS Nesting is compiled out; `:has()` is used by 7 form/layout components; native `<dialog>` entry transitions via `@starting-style`, Popover API, and `field-sizing` progressively enhance in newer browsers).
 
 ## Installation
 
 ```bash
+npm install @bestiary-ui/styles
+# or
 pnpm add @bestiary-ui/styles
+# or
+yarn add @bestiary-ui/styles
 ```
+
+> Works with any bundler (Vite, Webpack, Rollup, Parcel, LightningCSS), PostCSS, SSR templates, or directly via CDN `<link rel="stylesheet">` with zero build step.
 
 ## Quick Start
 
 ### Full Bundle
 ```ts
 import "@bestiary-ui/styles";
-// Optional built-in themes:
-import "@bestiary-ui/styles/themes/dark.css";
-import "@bestiary-ui/styles/themes/system.css";
-import "@bestiary-ui/styles/themes/high-contrast.css";
-import "@bestiary-ui/styles/themes/compact.css";
+// All functional theme modes (light, dark, system, high-contrast, compact):
+import "@bestiary-ui/styles/themes.css";
+// Optional accent & radius presets (not bundled inside themes.css):
+import "@bestiary-ui/styles/themes/accents.css";
+import "@bestiary-ui/styles/themes/radius.css";
 ```
+
+Individual theme files can also be imported separately (`themes/light.css`, `themes/dark.css`, `themes/system.css`, `themes/high-contrast.css`, `themes/compact.css`).
+
+### CDN (No Build Step)
+```html
+<!-- Full bundle (core + all 55 components) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@bestiary-ui/styles@1/dist/index.css" />
+
+<!-- Optional: built-in themes, accents & radius presets -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@bestiary-ui/styles@1/dist/themes.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@bestiary-ui/styles@1/dist/themes/accents.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@bestiary-ui/styles@1/dist/themes/radius.css" />
+```
+
+*(Also available via `https://unpkg.com/@bestiary-ui/styles@1/dist/index.css` — or load individual components via `.../dist/components/button.css`.)*
 
 ### Zero-Duplication Core + Components (Vite / npm)
 Pair `@bestiary-ui/styles-core` directly with the components-only bundle so token updates propagate automatically via `pnpm up @bestiary-ui/styles-core`:
@@ -48,21 +74,23 @@ import { BESTIARY_CLASSES, type Severity, type ButtonVariant } from "@bestiary-u
 
 See [COMPONENTS_CONTRACT.md](./COMPONENTS_CONTRACT.md) for the complete HTML/CSS/ARIA reference for all 55 components.
 
-## Themes
+## Themes (5 Orthogonal Axes)
 
-Toggle themes dynamically via `data-theme` and orthogonal axes (`data-density`, `data-contrast`) on `<html>` (or any subtree):
+Toggle themes dynamically via 5 independent attributes on `<html>` (or any nested subtree):
 
-- Default Light (`:where(:root)` via `@bestiary-ui/styles-core`)
-- `data-theme="dark"` (`@bestiary-ui/styles/themes/dark.css`)
-- `data-theme="system"` or automatic `@media (prefers-color-scheme: dark)` (`@bestiary-ui/styles/themes/system.css`)
-- `data-theme="high-contrast"` or `data-contrast="high"` (`@bestiary-ui/styles/themes/high-contrast.css` — WCAG AAA, 2px borders)
-- `data-density="compact"` (or `data-theme~="compact"`) (`@bestiary-ui/styles/themes/compact.css` — tighter `--b-space-unit` and radii)
+- `data-theme="light|dark|system"` (`themes/light.css`, `themes/dark.css`, `themes/system.css`, or aggregated `themes.css`)
+- `data-contrast="normal|high"` (`themes/high-contrast.css` — WCAG AAA ≥7.0:1, 2px borders, `prefers-contrast: more`, `forced-colors: active`)
+- `data-density="normal|compact"` (`themes/compact.css` — tighter `--b-space-unit` and typography)
+- `data-accent="emerald|blue|indigo|mono|amber|rose"` (`themes/accents.css`, separate from `themes.css`)
+- `data-radius="sharp|default|round"` (`themes/radius.css`, separate from `themes.css`)
 
 Axes compose cleanly without duplicating themes:
 
 ```html
-<html data-theme="dark" data-density="compact">
+<html data-theme="dark" data-accent="indigo" data-contrast="high" data-density="compact" data-radius="sharp">
 ```
+
+> **Nested `data-contrast` subtrees:** When toggling `data-contrast="high"` or `data-contrast="normal"` on a nested subtree, also specify `data-theme="light"` (or `data-theme="dark"`) on that same element so high-contrast tokens resolve against the intended polarity.
 
 ## 2-Level Token Customization
 

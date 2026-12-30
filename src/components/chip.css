@@ -65,6 +65,10 @@
             --b-chip-border: color-mix(in oklch, var(--b-accent) 45%, var(--b-border-default));
         }
 
+        &[data-severity="warning"]:not([data-variant="solid"]) {
+            --b-chip-color: color-mix(in oklch, var(--b-accent), var(--b-text-main) 48%);
+        }
+
         &[data-size="sm"] {
             --b-chip-px: calc(var(--b-space-unit) * 2);
             --b-chip-py: calc(var(--b-space-unit) * 0.5);
@@ -76,16 +80,18 @@
             --b-chip-font-size: var(--b-text-sm);
         }
 
-        &[data-raised="true"] {
+        &[data-raised="true"],
+        &[data-raised=""] {
             box-shadow: var(--b-shadow-md);
 
-            &:hover:not([aria-disabled="true"], [data-disabled="true"]) {
+            &:hover:not([aria-disabled="true"], [data-disabled="true"], [data-disabled=""]) {
                 box-shadow: var(--b-shadow-lg);
             }
         }
 
         &[aria-disabled="true"],
-        &[data-disabled="true"] {
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.5;
             pointer-events: none;
         }

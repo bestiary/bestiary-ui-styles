@@ -2,7 +2,7 @@
 
 ## Shared 6-Layer Contract
 
-Every built CSS file in `@bestiary-ui/styles` (all 64 entry points) and every CSS output from `@bestiary-ui/styles-utils` shares the exact same foundation from `@bestiary-ui/styles-core` (installed automatically), beginning with this declaration:
+Every built CSS file in `@bestiary-ui/styles` (all 69 entry points) and every CSS output from `@bestiary-ui/styles-utils` shares the exact same foundation from `@bestiary-ui/styles-core` (installed automatically), beginning with this declaration:
 
 ```css
 @layer bestiary.reset, bestiary.tokens, bestiary.theme, bestiary.base, bestiary.components, bestiary.utilities;
@@ -47,4 +47,4 @@ Instead of generating combinatorial class matrices (`5 variants × 7 severities 
 - **`data-severity`**: sets `--b-accent` and `--b-on-accent` (`primary`, `secondary`, `success`, `info`, `warning`, `danger`, `contrast`).
 - **`data-variant`**: computes background, border, hover, and active tints dynamically using `color-mix(in oklch, var(--b-accent), ...)`.
 - **`data-size`**: scales height, padding, font-size, and radius from `--b-space-unit` (`xs`, `sm`, `md`, `lg`, `xl`).
-- **Universal modifiers**: `data-fluid="true"`, `data-raised="true"`, `data-loading="true"`, `data-disabled="true"` / `aria-disabled="true"` / `:disabled`, `data-invalid="true"` / `aria-invalid="true"`, `:read-only`.
+- **Shared modifiers (where applicable)**: `data-fluid="true"`, `data-raised="true"`, `data-loading="true"`, `data-disabled="true"` / `aria-disabled="true"` / `:disabled`, `data-invalid="true"` / `aria-invalid="true"`, `:read-only`.

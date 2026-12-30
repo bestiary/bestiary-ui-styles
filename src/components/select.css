@@ -14,7 +14,8 @@
         display: inline-flex;
         align-items: center;
         width: 100%;
-        height: var(--b-select-height);
+        height: max(24px, var(--b-select-height));
+        min-height: 24px;
         padding-inline-start: var(--b-select-px);
         padding-inline-end: calc(var(--b-select-px) + 1.5rem);
         border: var(--b-border-width) solid var(--b-select-border);
@@ -39,8 +40,15 @@
             background-position: 0.68rem 50%, 1rem 50%;
         }
 
-        &:hover:not(:disabled, [aria-disabled="true"]) {
+        &:hover:not(:disabled, [aria-disabled="true"], [data-disabled="true"], [data-disabled=""]) {
             border-color: var(--b-select-border-hover);
+        }
+
+        &[data-variant="filled"] {
+            --b-select-bg: var(--b-bg-muted);
+            --b-select-border: transparent;
+            --b-select-border-hover: var(--b-border-default);
+            box-shadow: none;
         }
 
         &:focus,
@@ -51,11 +59,16 @@
             box-shadow: 0 0 0 3px color-mix(in oklch, var(--b-select-border-focus) 20%, transparent);
         }
 
-        &[data-variant="filled"] {
-            --b-select-bg: var(--b-bg-muted);
-            --b-select-border: transparent;
-            --b-select-border-hover: var(--b-border-default);
-            box-shadow: none;
+        [data-contrast="high"] &:focus-visible {
+            outline: var(--b-ring-width) solid var(--b-ring-color);
+            outline-offset: var(--b-ring-offset);
+        }
+
+        @media (prefers-contrast: more) {
+            :root:not([data-contrast="normal"]) &:focus-visible {
+                outline: var(--b-ring-width) solid var(--b-ring-color);
+                outline-offset: var(--b-ring-offset);
+            }
         }
 
         &[data-size="xs"] {
@@ -84,24 +97,28 @@
             --b-select-radius: var(--b-radius-lg);
         }
 
-        &[data-fluid="true"] {
+        &[data-fluid="true"],
+        &[data-fluid=""] {
             width: 100%;
         }
 
         &[aria-invalid="true"],
-        &[data-invalid="true"] {
+        &[data-invalid="true"],
+        &[data-invalid=""] {
             --b-select-border: var(--b-color-danger);
             --b-select-border-focus: var(--b-color-danger);
         }
 
-        &[data-loading="true"] {
+        &[data-loading="true"],
+        &[data-loading=""] {
             cursor: wait;
             opacity: 0.75;
         }
 
         &:disabled,
         &[aria-disabled="true"],
-        &[data-disabled="true"] {
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.55;
             background-color: var(--b-bg-muted);
             cursor: not-allowed;
@@ -146,7 +163,7 @@
         user-select: none;
         transition: background-color var(--b-duration-fast) var(--b-ease-default);
 
-        &:hover:not([aria-disabled="true"]),
+        &:hover:not([aria-disabled="true"], [data-disabled="true"], [data-disabled=""]),
         &[data-highlighted="true"],
         &[data-highlighted=""] {
             background-color: var(--b-bg-muted);
@@ -154,13 +171,34 @@
 
         &[aria-selected="true"] {
             background-color: color-mix(in oklch, var(--b-color-primary) 14%, transparent);
-            color: var(--b-color-primary);
+            color: color-mix(in oklch, var(--b-color-primary), var(--b-text-main) 30%);
             font-weight: 500;
+
+            [data-contrast="high"] & {
+                color: var(--b-text-main);
+            }
+
+            @media (prefers-contrast: more) {
+                :root:not([data-contrast="normal"]) & {
+                    color: var(--b-text-main);
+                }
+            }
         }
 
-        &[aria-disabled="true"] {
+        &[aria-disabled="true"],
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.45;
             pointer-events: none;
+        }
+    }
+
+    @media (forced-colors: active) {
+        .b-option:is([data-highlighted="true"], [data-highlighted=""]),
+        .b-option[aria-selected="true"] {
+            forced-color-adjust: none;
+            background-color: Highlight;
+            color: HighlightText;
         }
     }
 }

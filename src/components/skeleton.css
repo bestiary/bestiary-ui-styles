@@ -49,4 +49,10 @@
             background: var(--b-skeleton-bg);
         }
     }
+
+    @media (forced-colors: active) {
+        .b-skeleton {
+            border: 1px solid ButtonBorder;
+        }
+    }
 }

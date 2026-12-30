@@ -114,13 +114,17 @@
     }
 
     .b-toast-title {
+        min-width: 0;
         font-weight: 600;
         line-height: var(--b-leading-tight);
+        overflow-wrap: anywhere;
     }
 
     .b-toast-body {
+        min-width: 0;
         color: var(--b-text-muted);
         line-height: var(--b-leading-normal);
+        overflow-wrap: anywhere;
     }
 
     @media print {

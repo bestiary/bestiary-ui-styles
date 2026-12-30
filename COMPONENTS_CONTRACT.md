@@ -6,8 +6,8 @@ All 55 component modules live in `@layer bestiary.components`, use `.b-*` class 
 
 - **Severities (`data-severity`):** `primary` (default) | `secondary` | `success` | `info` | `warning` | `danger` | `contrast`
 - **Sizes (`data-size`):** `xs` | `sm` | `md` (default) | `lg` | `xl` (also supported on `.b-btn-group` and `.b-input-group`)
-- **Universal Modifiers:** `data-fluid="true"` (100% width), `data-raised="true"` (elevated shadow), `data-disabled="true"` / `aria-disabled="true"` / `:disabled`, `data-invalid="true"` / `aria-invalid="true"`, `data-loading="true"`, `:read-only`
-- **Themes (`data-theme` / orthogonal axes on `<html>` or subtree):** default (`:where(:root)`), `data-theme="dark"`, `data-theme="system"`, `data-theme="high-contrast"` / `data-contrast="high"`, `data-density="compact"` (or `data-theme~="compact"`). Axes compose cleanly (e.g. `data-theme="dark" data-density="compact"`).
+- **Shared Modifiers (where applicable):** `data-fluid="true"` (100% width), `data-raised="true"` (elevated shadow), `data-disabled="true"` / `aria-disabled="true"` / `:disabled`, `data-invalid="true"` / `aria-invalid="true"`, `data-loading="true"`, `:read-only`
+- **Themes (5 orthogonal axes on `<html>` or subtree):** `data-theme="light|dark|system"`, `data-accent="emerald|blue|indigo|mono|amber|rose"`, `data-contrast="normal|high"`, `data-density="normal|compact"`, `data-radius="sharp|default|round"`. Axes compose cleanly (e.g. `data-theme="dark" data-density="compact"`). When toggling `data-contrast="high"` or `data-contrast="normal"` on a nested subtree, also set `data-theme="light"` (or `data-theme="dark"`) on the same element.
 
 ---
 
@@ -31,7 +31,7 @@ All 55 component modules live in `@layer bestiary.components`, use `.b-*` class 
 16. **FileUpload** (`.b-upload`, `.b-upload-dropzone`, `.b-upload-list`, `.b-upload-item`): `data-dragging="true"`.
 17. **Rating** (`.b-rating`, `.b-rating-item`): `data-filled`, `data-half`, `data-severity`, `data-size="sm|md|lg"`.
 18. **Segmented** (`.b-segmented`, `.b-segmented-item`): covers SelectButton & ToggleButton; `aria-pressed="true"`, `aria-checked="true"`, `data-size="xs|sm|md|lg|xl"`.
-19. **FloatLabel** (`.b-float-label`): floats `> label` automatically via `:has(:focus)` and `:has(:not(:placeholder-shown))`.
+19. **FloatLabel** (`.b-float-label`): floats `> label` automatically via `:has(:focus)`, `:has(:not(:placeholder-shown))`, `:has(select:valid)`, or `data-filled="true"`. Requires `placeholder=" "` on `<input>`/`<textarea>` (and `required` on `<select>` with an empty default `<option value="">`); adapts `--b-float-label-bg` for `data-variant="filled"`.
 
 ---
 

@@ -15,13 +15,13 @@ Base layers, reset, tokens, and built-in themes are sourced from `@bestiary-ui/s
 
 | Category | Key Tokens | Default (Emerald Light) |
 |---|---|---|
-| **Primary** | `--b-color-primary`, `--b-color-on-primary`, `--b-ring-color` | `oklch(54% 0.16 155)` / `oklch(99% 0.005 155)` |
+| **Primary** | `--b-color-primary`, `--b-color-on-primary`, `--b-ring-color` | `oklch(50% 0.15 164)` / `oklch(99% 0.005 155)` |
 | **Semantics** | `--b-color-{secondary,success,info,warning,danger,contrast}` | OKLCH semantic palette |
 | **Surfaces** | `--b-bg-canvas`, `--b-bg-surface`, `--b-bg-elevated`, `--b-bg-muted` | Warm slate canvas & crisp white surface |
 | **Text & Borders** | `--b-text-main`, `--b-text-muted`, `--b-border-default`, `--b-border-width` | High-legibility slate, `1px` border |
 | **Spacing & Radii** | `--b-space-unit`, `--b-radius-{xs,sm,md,lg,xl,full}` | `0.25rem`, `0.5rem` (`md`) |
 | **Typography** | `--b-font-sans`, `--b-font-mono`, `--b-text-base`, `--b-text-{xs..4xl}` | System UI, `1rem` base |
-| **Shadows & Motion** | `--b-shadow`, `--b-shadow-{xs,sm,md,lg}`, `--b-duration-{fast,normal}` | Layered OKLCH shadows, `120ms` / `200ms` |
+| **Shadows & Motion** | `--b-shadow`, `--b-shadow-{xs,sm,md,lg,xl}`, `--b-duration-{fast,normal}` | Layered OKLCH shadows, `120ms` / `200ms` |
 
 ## Level 2 — Component Tokens (`--b-<comp>-*`)
 

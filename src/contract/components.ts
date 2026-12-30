@@ -1,6 +1,24 @@
-import { BESTIARY_LAYERS, type BestiaryLayer, LAYER_PREAMBLE } from "@bestiary-ui/styles-core";
+import {
+    type AccentName,
+    BESTIARY_LAYERS,
+    type BestiaryLayer,
+    type ContrastName,
+    type DensityName,
+    LAYER_PREAMBLE,
+    type RadiusName,
+    type ThemeName,
+} from "@bestiary-ui/styles-core";
 
-export { BESTIARY_LAYERS, type BestiaryLayer, LAYER_PREAMBLE };
+export {
+    type AccentName,
+    BESTIARY_LAYERS,
+    type BestiaryLayer,
+    type ContrastName,
+    type DensityName,
+    LAYER_PREAMBLE,
+    type RadiusName,
+    type ThemeName,
+};
 
 /** Exact `@layer` preamble prepended to every emitted CSS entry point (alias of {@link LAYER_PREAMBLE}). */
 export const BESTIARY_LAYER_PREAMBLE = LAYER_PREAMBLE;
@@ -77,9 +95,6 @@ export type ToastPosition =
     | "bottom-left"
     | "top-center"
     | "bottom-center";
-
-/** Built-in theme identifiers applied via `data-theme` (or `data-density="compact"`). */
-export type ThemeName = "default" | "dark" | "system" | "high-contrast" | "compact";
 
 /**
  * Canonical map of all `.b-*` CSS class names across all 55 Bestiary UI components.

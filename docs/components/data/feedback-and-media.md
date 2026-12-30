@@ -99,4 +99,4 @@ Covers **`alert`**, **`progress`**, **`meter`**, **`spinner`**, **`skeleton`**, 
 | **Skeleton** | `.b-skeleton` | `data-shape="text\|rect\|circle"` | `--b-skeleton-bg`, `--b-skeleton-highlight` |
 | **Empty / Result** | `.b-empty`, `.b-result`, `.b-result-icon`, `.b-result-title`, `.b-result-actions` | `data-severity` | `--b-empty-pad`, `--b-empty-gap` |
 | **Timeline** | `.b-timeline`, `.b-timeline-item`, `.b-timeline-marker`, `.b-timeline-connector` | `data-orientation`, `data-severity` | `--b-timeline-marker-size`, `--b-timeline-line-color` |
-| **Carousel / Image** | `.b-carousel`, `.b-carousel-track`, `.b-carousel-slide`, `.b-image`, `.b-image-preview` | `aria-current`, `open` | `--b-carousel-radius`, `--b-image-radius` |
+| **Carousel / Image** | `.b-carousel`, `.b-carousel-track`, `.b-carousel-slide`, `.b-image`, `.b-image-preview`, `.b-image-toolbar` | `aria-current`, `open` | `--b-carousel-radius`, `--b-image-radius` |

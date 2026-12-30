@@ -34,16 +34,14 @@
             color: var(--b-textarea-placeholder);
         }
 
-        &:hover:not(:disabled, [aria-disabled="true"], :read-only) {
+        &:hover:not(
+                :disabled,
+                [aria-disabled="true"],
+                [data-disabled="true"],
+                [data-disabled=""],
+                :read-only
+            ) {
             border-color: var(--b-textarea-border-hover);
-        }
-
-        &:focus,
-        &:focus-visible {
-            outline: 2px solid transparent;
-            border-color: var(--b-textarea-border-focus);
-            box-shadow: 0 0 0 3px
-                color-mix(in oklch, var(--b-textarea-border-focus) 20%, transparent);
         }
 
         &[data-variant="filled"] {
@@ -55,6 +53,26 @@
             &:focus,
             &:focus-visible {
                 background-color: var(--b-bg-surface);
+            }
+        }
+
+        &:focus,
+        &:focus-visible {
+            outline: 2px solid transparent;
+            border-color: var(--b-textarea-border-focus);
+            box-shadow: 0 0 0 3px
+                color-mix(in oklch, var(--b-textarea-border-focus) 20%, transparent);
+        }
+
+        [data-contrast="high"] &:focus-visible {
+            outline: var(--b-ring-width) solid var(--b-ring-color);
+            outline-offset: var(--b-ring-offset);
+        }
+
+        @media (prefers-contrast: more) {
+            :root:not([data-contrast="normal"]) &:focus-visible {
+                outline: var(--b-ring-width) solid var(--b-ring-color);
+                outline-offset: var(--b-ring-offset);
             }
         }
 
@@ -72,25 +90,33 @@
             --b-textarea-min-height: calc(var(--b-space-unit) * 28);
         }
 
-        &[data-fluid="true"] {
+        &[data-fluid="true"],
+        &[data-fluid=""] {
             width: 100%;
         }
 
         &[aria-invalid="true"],
-        &[data-invalid="true"] {
+        &[data-invalid="true"],
+        &[data-invalid=""] {
             --b-textarea-border: var(--b-color-danger);
             --b-textarea-border-hover: var(--b-color-danger);
             --b-textarea-border-focus: var(--b-color-danger);
         }
 
-        &:read-only:not(:disabled, [aria-disabled="true"], [data-disabled="true"]) {
+        &:read-only:not(
+                :disabled,
+                [aria-disabled="true"],
+                [data-disabled="true"],
+                [data-disabled=""]
+            ) {
             background-color: color-mix(in oklch, var(--b-bg-muted) 55%, var(--b-bg-surface));
             cursor: default;
         }
 
         &:disabled,
         &[aria-disabled="true"],
-        &[data-disabled="true"] {
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.55;
             background-color: var(--b-bg-muted);
             resize: none;

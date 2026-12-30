@@ -45,6 +45,7 @@
         gap: calc(var(--b-space-unit) * 1.5);
 
         & > button {
+            position: relative;
             width: calc(var(--b-space-unit) * 2);
             height: calc(var(--b-space-unit) * 2);
             padding: 0;
@@ -55,10 +56,39 @@
             transition: width var(--b-duration-fast) var(--b-ease-default), background-color
                 var(--b-duration-fast) var(--b-ease-default);
 
+            /* WCAG 2.2 SC 2.5.8: minimum 24x24px hit area */
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 50% auto auto 50%;
+                transform: translate(-50%, -50%);
+                min-width: 24px;
+                min-height: 24px;
+                width: 100%;
+                height: 100%;
+            }
+
             &[aria-current="true"],
             &[aria-selected="true"] {
                 width: calc(var(--b-space-unit) * 5);
                 background-color: var(--b-color-primary);
+            }
+        }
+    }
+
+    @media (forced-colors: active) {
+        .b-carousel-dots > button {
+            border: 1px solid ButtonBorder;
+
+            &:is(
+                    [aria-current="true"],
+                    [aria-selected="true"],
+                    [data-active="true"],
+                    [data-active=""]
+                ) {
+                forced-color-adjust: none;
+                background-color: Highlight;
+                border-color: Highlight;
             }
         }
     }

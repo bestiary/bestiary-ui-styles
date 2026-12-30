@@ -4,6 +4,7 @@ import { useData } from "vitepress";
 import {
   initDocState,
   PREVIEW_THEMES,
+  previewThemeAttrLabel,
   selectedTheme,
   setPreviewTheme,
 } from "../state";
@@ -23,7 +24,7 @@ watch(isDark, (dark) => {
 
 <template>
   <div class="vp-theme-bar">
-    <span><strong>Preview Theme</strong> (<code>data-theme="{{ selectedTheme }}"</code>)</span>
+    <span><strong>Preview Theme</strong> (<code>{{ previewThemeAttrLabel(selectedTheme) }}</code>)</span>
     <div class="vp-demo-tabs" role="group" aria-label="Preview theme switcher">
       <button
         v-for="t in PREVIEW_THEMES"

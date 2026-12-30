@@ -9,7 +9,8 @@
         width: 100%;
 
         &[aria-disabled="true"],
-        &[data-disabled="true"] {
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.55;
             pointer-events: none;
         }

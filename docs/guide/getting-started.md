@@ -1,10 +1,10 @@
 <script setup lang="ts">
 const installCode = {
   html: `<!-- Full bundle via CDN -->
-<link rel="stylesheet" href="https://unpkg.com/@bestiary-ui/styles/dist/index.css" />
+<link rel="stylesheet" href="https://unpkg.com/@bestiary-ui/styles@1/dist/index.css" />
 <!-- Optional built-in themes -->
-<link rel="stylesheet" href="https://unpkg.com/@bestiary-ui/styles/dist/themes/dark.css" />
-<link rel="stylesheet" href="https://unpkg.com/@bestiary-ui/styles/dist/themes/compact.css" />`,
+<link rel="stylesheet" href="https://unpkg.com/@bestiary-ui/styles@1/dist/themes/dark.css" />
+<link rel="stylesheet" href="https://unpkg.com/@bestiary-ui/styles@1/dist/themes/compact.css" />`,
   vite: `// Install: pnpm add @bestiary-ui/styles
 // main.ts
 import "@bestiary-ui/styles";
@@ -28,7 +28,7 @@ import { App } from "./App";
 createRoot(document.getElementById("root")!).render(<App />);`,
   ssr: `{# Base layout template (Twig / Jinja2 / Go html/template) #}
 <!doctype html>
-<html lang="en" data-theme="default">
+<html lang="en" data-theme="light">
   <head>
     <link rel="stylesheet" href="/static/bestiary/index.css" />
     <link rel="stylesheet" href="/static/bestiary/themes/dark.css" />
@@ -40,11 +40,11 @@ createRoot(document.getElementById("root")!).render(<App />);`,
 };
 
 const modularCode = {
-  html: `<link rel="stylesheet" href="https://unpkg.com/@bestiary-ui/styles/dist/reset.css" />
-<link rel="stylesheet" href="https://unpkg.com/@bestiary-ui/styles/dist/tokens.css" />
-<link rel="stylesheet" href="https://unpkg.com/@bestiary-ui/styles/dist/base.css" />
-<link rel="stylesheet" href="https://unpkg.com/@bestiary-ui/styles/dist/components/button.css" />
-<link rel="stylesheet" href="https://unpkg.com/@bestiary-ui/styles/dist/components/card.css" />`,
+  html: `<link rel="stylesheet" href="https://unpkg.com/@bestiary-ui/styles@1/dist/reset.css" />
+<link rel="stylesheet" href="https://unpkg.com/@bestiary-ui/styles@1/dist/tokens.css" />
+<link rel="stylesheet" href="https://unpkg.com/@bestiary-ui/styles@1/dist/base.css" />
+<link rel="stylesheet" href="https://unpkg.com/@bestiary-ui/styles@1/dist/components/button.css" />
+<link rel="stylesheet" href="https://unpkg.com/@bestiary-ui/styles@1/dist/components/card.css" />`,
   vite: `import "@bestiary-ui/styles/reset.css";
 import "@bestiary-ui/styles/tokens.css";
 import "@bestiary-ui/styles/base.css";
@@ -60,6 +60,7 @@ import "@bestiary-ui/styles/base.css";
 import "@bestiary-ui/styles/components/button.css";`,
   ssr: `<link rel="stylesheet" href="/static/bestiary/reset.css" />
 <link rel="stylesheet" href="/static/bestiary/tokens.css" />
+<link rel="stylesheet" href="/static/bestiary/base.css" />
 <link rel="stylesheet" href="/static/bestiary/components/button.css" />`,
 };
 

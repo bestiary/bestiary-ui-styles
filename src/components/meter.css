@@ -62,4 +62,15 @@
         color: var(--b-text-muted);
         list-style: none;
     }
+
+    @media (forced-colors: active) {
+        .b-meter-track {
+            border: 1px solid ButtonBorder;
+        }
+
+        .b-meter-segment {
+            forced-color-adjust: none;
+            background-color: Highlight;
+        }
+    }
 }

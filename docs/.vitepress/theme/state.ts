@@ -56,3 +56,17 @@ export function setPreviewTheme(theme: PreviewTheme): void {
     window.localStorage.setItem(THEME_KEY, theme);
   }
 }
+
+export function previewThemeAttrs(theme: PreviewTheme): Record<string, string> {
+  if (theme === "dark") return { "data-theme": "dark" };
+  if (theme === "high-contrast") return { "data-theme": "light", "data-contrast": "high" };
+  if (theme === "compact") return { "data-theme": "light", "data-density": "compact" };
+  return { "data-theme": "light" };
+}
+
+export function previewThemeAttrLabel(theme: PreviewTheme): string {
+  if (theme === "dark") return 'data-theme="dark"';
+  if (theme === "high-contrast") return 'data-theme="light" data-contrast="high"';
+  if (theme === "compact") return 'data-theme="light" data-density="compact"';
+  return 'data-theme="light"';
+}

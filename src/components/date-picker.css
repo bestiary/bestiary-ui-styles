@@ -9,6 +9,8 @@
         display: inline-flex;
         flex-direction: column;
         gap: calc(var(--b-space-unit) * 3);
+        max-width: 100%;
+        overflow-x: auto;
         padding: var(--b-calendar-pad);
         border: var(--b-border-width) solid var(--b-calendar-border);
         border-radius: var(--b-calendar-radius);
@@ -16,7 +18,8 @@
         color: var(--b-text-main);
         box-shadow: var(--b-shadow-sm);
 
-        &[data-fluid="true"] {
+        &[data-fluid="true"],
+        &[data-fluid=""] {
             display: flex;
             width: 100%;
 
@@ -50,12 +53,14 @@
         }
 
         &[aria-invalid="true"],
-        &[data-invalid="true"] {
+        &[data-invalid="true"],
+        &[data-invalid=""] {
             --b-calendar-border: var(--b-color-danger);
         }
 
         &[aria-disabled="true"],
-        &[data-disabled="true"] {
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.55;
             pointer-events: none;
         }
@@ -94,7 +99,14 @@
         transition: background-color var(--b-duration-fast) var(--b-ease-default), color
             var(--b-duration-fast) var(--b-ease-default);
 
-        &:hover:not(:disabled, [data-selected="true"], [data-selected=""]) {
+        &:hover:not(
+                :disabled,
+                [aria-disabled="true"],
+                [data-disabled="true"],
+                [data-disabled=""],
+                [data-selected="true"],
+                [data-selected=""]
+            ) {
             background-color: var(--b-bg-muted);
         }
 
@@ -125,7 +137,10 @@
             opacity: 0.5;
         }
 
-        &:disabled {
+        &:disabled,
+        &[aria-disabled="true"],
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.35;
             pointer-events: none;
         }
@@ -142,5 +157,13 @@
         font-family: var(--b-font-mono);
         font-size: var(--b-text-sm);
         font-variant-numeric: tabular-nums;
+    }
+
+    @media (forced-colors: active) {
+        .b-calendar-day:is([aria-selected="true"], [data-selected="true"], [data-selected=""]) {
+            forced-color-adjust: none;
+            background-color: Highlight;
+            color: HighlightText;
+        }
     }
 }

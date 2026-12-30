@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from "vue";
-import { selectedTheme } from "../state";
+import { previewThemeAttrs, selectedTheme } from "../state";
 
 const props = withDefaults(
   defineProps<{
@@ -150,7 +150,7 @@ async function copyCode() {
     <div
       v-show="activeTab === 'preview'"
       class="vp-bestiary-stage"
-      :data-theme="selectedTheme"
+      v-bind="previewThemeAttrs(selectedTheme)"
     >
       <slot :attrs="slotAttrs" :state="state" />
     </div>

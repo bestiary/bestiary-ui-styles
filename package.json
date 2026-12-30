@@ -2,7 +2,16 @@
     "name": "@bestiary-ui/styles",
     "version": "1.0.0",
     "description": "Framework-agnostic modern CSS design system for Bestiary UI",
+    "author": "Bestiary",
     "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/bestiary/bestiary-ui-styles.git"
+    },
+    "homepage": "https://github.com/bestiary/bestiary-ui-styles#readme",
+    "bugs": {
+        "url": "https://github.com/bestiary/bestiary-ui-styles/issues"
+    },
     "keywords": [
         "bestiary-ui",
         "css",
@@ -27,7 +36,11 @@
     "style": "./dist/index.css",
     "web-types": "./dist/web-types.json",
     "exports": {
-        ".": "./dist/index.css",
+        ".": {
+            "types": "./dist/index.d.ts",
+            "style": "./dist/index.css",
+            "default": "./dist/index.css"
+        },
         "./index.css": "./dist/index.css",
         "./layers.css": "./dist/layers.css",
         "./reset.css": "./dist/reset.css",
@@ -43,12 +56,14 @@
         "./package.json": "./package.json",
         "./contract": {
             "types": "./dist/contract/index.d.ts",
-            "import": "./dist/contract/index.js"
+            "import": "./dist/contract/index.js",
+            "default": "./dist/contract/index.js"
         }
     },
     "scripts": {
         "build": "tsx scripts/build.ts && tsc -p tsconfig.json",
         "typecheck": "tsc -p tsconfig.json --noEmit",
+        "lint": "biome lint src scripts tests e2e",
         "format": "biome format --write src scripts tests e2e biome.json package.json tsconfig.json",
         "format:check": "biome format src scripts tests e2e biome.json package.json tsconfig.json",
         "test": "vitest run tests/",
@@ -58,10 +73,11 @@
         "docs:dev": "vitepress dev docs",
         "docs:build": "pnpm build && vitepress build docs",
         "docs:preview": "vitepress preview docs",
+        "prepublishOnly": "pnpm build && pnpm typecheck && pnpm test",
         "changeset": "changeset"
     },
     "dependencies": {
-        "@bestiary-ui/styles-core": "file:../bestiary-ui-styles-core"
+        "@bestiary-ui/styles-core": "^1.0.1"
     },
     "devDependencies": {
         "@biomejs/biome": "^1.9.4",

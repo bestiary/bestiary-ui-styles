@@ -39,6 +39,7 @@
 
         &[data-severity="warning"] {
             --b-accent: var(--b-color-warning);
+            color: color-mix(in oklch, var(--b-accent), var(--b-text-main) 48%);
         }
 
         &[data-severity="secondary"] {

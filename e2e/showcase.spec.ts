@@ -63,11 +63,11 @@ test.describe("@bestiary-ui/styles Docs & Showcase Portal E2E", () => {
 
         await page.locator("#studio-radius").fill("1.1");
         await page.locator("#studio-radius").dispatchEvent("input");
-        expect(parseFloat(await getVar("--b-radius-md"))).toBeCloseTo(1.1, 1);
+        expect(Number.parseFloat(await getVar("--b-radius-md"))).toBeCloseTo(1.1, 1);
 
         await page.click("#studio-reset");
         expect(await getVar("--b-color-primary")).toContain("164");
-        expect(parseFloat(await getVar("--b-radius-md"))).toBeCloseTo(0.5, 1);
+        expect(Number.parseFloat(await getVar("--b-radius-md"))).toBeCloseTo(0.5, 1);
     });
 
     test("applies Emerald Green primary and computed styles across all 4 themes", async ({
@@ -83,7 +83,7 @@ test.describe("@bestiary-ui/styles Docs & Showcase Portal E2E", () => {
 
         const defaultBg = await getBodyBg();
         expect(await getRootVar("--b-color-primary")).toContain("164");
-        expect(parseFloat(await getRootVar("--b-space-unit"))).toBeCloseTo(0.25, 2);
+        expect(Number.parseFloat(await getRootVar("--b-space-unit"))).toBeCloseTo(0.25, 2);
         expect(await getRootVar("--b-border-width")).toBe("1px");
 
         await page.locator('.docs-theme-switcher [data-theme-pick="dark"]').click();
@@ -92,13 +92,13 @@ test.describe("@bestiary-ui/styles Docs & Showcase Portal E2E", () => {
         expect(await getRootVar("--b-color-primary")).toContain("68%");
 
         await page.locator('.docs-theme-switcher [data-theme-pick="high-contrast"]').click();
-        await expect(page.locator("html")).toHaveAttribute("data-theme", "high-contrast");
+        await expect(page.locator("html")).toHaveAttribute("data-contrast", "high");
         expect(await getRootVar("--b-border-width")).toBe("2px");
-        expect(await getRootVar("--b-color-primary")).toContain("40%");
+        expect(await getRootVar("--b-color-primary")).toContain("37%");
 
         await page.locator('.docs-theme-switcher [data-theme-pick="compact"]').click();
         await expect(page.locator("html")).toHaveAttribute("data-density", "compact");
-        expect(parseFloat(await getRootVar("--b-space-unit"))).toBeCloseTo(0.2, 2);
+        expect(Number.parseFloat(await getRootVar("--b-space-unit"))).toBeCloseTo(0.2, 2);
     });
 
     test("opens native <dialog> modal/drawer and reacts via :has() in field & float-label", async ({
@@ -114,20 +114,27 @@ test.describe("@bestiary-ui/styles Docs & Showcase Portal E2E", () => {
         await page.locator("#demo-drawer [data-close-drawer]").first().click();
         await expect(page.locator("#demo-drawer")).not.toBeVisible();
 
-        const invalidLabelColor = await page.evaluate(
-            () => getComputedStyle(document.querySelector('label[for="inp-err"]')!).color
-        );
-        const normalLabelColor = await page.evaluate(
-            () => getComputedStyle(document.querySelector('label[for="inp-domain"]')!).color
-        );
+        const invalidLabelColor = await page.evaluate(() => {
+            const el = document.querySelector('label[for="inp-err"]');
+            return el ? getComputedStyle(el).color : "";
+        });
+        const normalLabelColor = await page.evaluate(() => {
+            const el = document.querySelector('label[for="inp-domain"]');
+            return el ? getComputedStyle(el).color : "";
+        });
+        expect(invalidLabelColor).not.toBe("");
         expect(invalidLabelColor).not.toBe(normalLabelColor);
 
         const floatLabel = page.locator("#demo-float-label > label");
-        const initialTop = await floatLabel.evaluate((el) => parseFloat(getComputedStyle(el).top));
+        const initialTop = await floatLabel.evaluate((el) =>
+            Number.parseFloat(getComputedStyle(el).top)
+        );
         expect(initialTop).toBeGreaterThan(5);
         await page.fill("#float-input", "Bestiary");
         await page.waitForTimeout(180);
-        const floatedTop = await floatLabel.evaluate((el) => parseFloat(getComputedStyle(el).top));
+        const floatedTop = await floatLabel.evaluate((el) =>
+            Number.parseFloat(getComputedStyle(el).top)
+        );
         expect(floatedTop).toBeLessThan(initialTop);
     });
 
@@ -160,8 +167,8 @@ test.describe("@bestiary-ui/styles Docs & Showcase Portal E2E", () => {
                 const cs = getComputedStyle(el);
                 return {
                     bg: cs.backgroundColor,
-                    fontSize: parseFloat(cs.fontSize),
-                    paddingTop: parseFloat(cs.paddingTop),
+                    fontSize: Number.parseFloat(cs.fontSize),
+                    paddingTop: Number.parseFloat(cs.paddingTop),
                     shadow: cs.boxShadow,
                 };
             });
@@ -237,7 +244,7 @@ test.describe("@bestiary-ui/styles Docs & Showcase Portal E2E", () => {
             document.documentElement.setAttribute("data-density", "compact");
         });
         const spaceUnit = await page.evaluate(() =>
-            parseFloat(
+            Number.parseFloat(
                 getComputedStyle(document.documentElement).getPropertyValue("--b-space-unit")
             )
         );

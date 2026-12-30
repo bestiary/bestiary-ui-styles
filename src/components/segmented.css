@@ -12,7 +12,8 @@
         border-radius: var(--b-segmented-radius);
         background-color: var(--b-segmented-bg);
 
-        &[data-fluid="true"] {
+        &[data-fluid="true"],
+        &[data-fluid=""] {
             display: flex;
             width: 100%;
 
@@ -61,7 +62,7 @@
             var(--b-duration-fast) var(--b-ease-default), box-shadow var(--b-duration-fast)
             var(--b-ease-default);
 
-        &:hover:not(:disabled, [aria-disabled="true"]) {
+        &:hover:not(:disabled, [aria-disabled="true"], [data-disabled="true"], [data-disabled=""]) {
             color: var(--b-text-main);
         }
 
@@ -74,9 +75,23 @@
         }
 
         &:disabled,
-        &[aria-disabled="true"] {
+        &[aria-disabled="true"],
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.45;
             pointer-events: none;
+        }
+    }
+
+    @media (forced-colors: active) {
+        .b-segmented {
+            border: 1px solid ButtonBorder;
+        }
+
+        .b-segmented-item:is([aria-pressed="true"], [aria-checked="true"], [data-state="active"]) {
+            forced-color-adjust: none;
+            background-color: Highlight;
+            color: HighlightText;
         }
     }
 }

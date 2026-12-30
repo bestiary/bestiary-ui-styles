@@ -37,7 +37,7 @@
         &:has(input:focus, textarea:focus, select:focus) > label,
         &:has(input:not(:placeholder-shown), textarea:not(:placeholder-shown), select:valid)
             > label,
-        &[data-filled="true"] > label {
+        &:is([data-filled="true"], [data-filled=""]) > label {
             top: 0;
             transform: translateY(-50%);
             background-color: var(--b-float-label-bg);
@@ -49,7 +49,23 @@
             color: var(--b-float-label-focus-color);
         }
 
-        &:has([aria-invalid="true"], [data-invalid="true"]) > label {
+        &:has(
+                .b-input[data-variant="filled"],
+                .b-textarea[data-variant="filled"],
+                .b-select[data-variant="filled"]
+            ) {
+            --b-float-label-bg: var(--b-bg-muted);
+        }
+
+        &:has(
+                .b-input[data-variant="filled"]:focus,
+                .b-textarea[data-variant="filled"]:focus,
+                .b-select[data-variant="filled"]:focus
+            ) {
+            --b-float-label-bg: var(--b-bg-surface);
+        }
+
+        &:has([aria-invalid="true"], [data-invalid="true"], [data-invalid=""]) > label {
             color: var(--b-color-danger);
         }
     }

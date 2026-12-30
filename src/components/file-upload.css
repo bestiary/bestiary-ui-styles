@@ -9,12 +9,13 @@
         width: 100%;
 
         &[aria-invalid="true"] .b-upload-dropzone,
-        &[data-invalid="true"] .b-upload-dropzone {
+        &:is([data-invalid="true"], [data-invalid=""]) .b-upload-dropzone {
             border-color: var(--b-color-danger);
         }
 
         &[aria-disabled="true"],
-        &[data-disabled="true"] {
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.55;
             pointer-events: none;
         }
@@ -38,7 +39,8 @@
             var(--b-duration-fast) var(--b-ease-default);
 
         &:hover,
-        &[data-dragging="true"] {
+        &[data-dragging="true"],
+        &[data-dragging=""] {
             border-color: var(--b-color-primary);
             background-color: color-mix(in oklch, var(--b-color-primary) 8%, var(--b-bg-surface));
             color: var(--b-text-main);
@@ -57,10 +59,21 @@
         align-items: center;
         justify-content: space-between;
         gap: calc(var(--b-space-unit) * 3);
+        min-width: 0;
         padding: calc(var(--b-space-unit) * 2.5) calc(var(--b-space-unit) * 3.5);
         border: var(--b-border-width) solid var(--b-border-default);
         border-radius: var(--b-radius-md);
         background-color: var(--b-bg-surface);
         font-size: var(--b-text-sm);
+        overflow-wrap: anywhere;
+
+        & > :not(button) {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        & > button {
+            flex-shrink: 0;
+        }
     }
 }

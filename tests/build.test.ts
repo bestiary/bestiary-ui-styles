@@ -110,12 +110,27 @@ describe("@bestiary-ui/styles build artifacts", () => {
     it('uses explicit [data-X="true"], [data-X=""] instead of bare boolean [data-X] selectors', () => {
         const srcCompDir = join(pkgRoot, "src", "components");
         const bareBooleanRe =
-            /\[data-(loading|icon-only|dot|interactive|striped|hoverable|bordered|indeterminate|highlighted|today|selected|in-range|outside|filled|half)\]/;
+            /\[data-(loading|icon-only|dot|interactive|striped|hoverable|bordered|indeterminate|highlighted|today|selected|in-range|outside|filled|half|fluid|raised|disabled|invalid|active|dragging)\]/;
         for (const file of readdirSync(srcCompDir).filter((f) => f.endsWith(".css"))) {
-            const content = readFileSync(join(srcCompDir, file), "utf8");
-            expect(content, `bare boolean data-* selector found in ${file}`).not.toMatch(
+            const raw = readFileSync(join(srcCompDir, file), "utf8");
+            const stripped = raw.replace(/\/\*[\s\S]*?\*\//g, "");
+            expect(stripped, `bare boolean data-* selector found in ${file}`).not.toMatch(
                 bareBooleanRe
             );
+
+            const lines = stripped.split("\n");
+            for (let i = 0; i < lines.length; i++) {
+                for (const match of lines[i].matchAll(/\[data-([a-z-]+)="true"\]/g)) {
+                    const attr = `data-${match[1]}`;
+                    const windowText = lines
+                        .slice(Math.max(0, i - 1), Math.min(lines.length, i + 3))
+                        .join(" ");
+                    expect(
+                        windowText.includes(`[${attr}=""]`),
+                        `${file}:${i + 1} has [${attr}="true"] without paired [${attr}=""]`
+                    ).toBe(true);
+                }
+            }
         }
     });
 
@@ -155,14 +170,48 @@ describe("@bestiary-ui/styles build artifacts", () => {
         expect(ratingCss).toContain("mask-image:");
     });
 
-    it("compiles CSS Nesting (&) for Safari 16.4 / Firefox 113 and includes forced-colors, print, and RTL fallbacks", () => {
+    it("compiles CSS Nesting (&) for Safari 16.4 / Firefox 121 and includes forced-colors, prefers-contrast, print, and RTL fallbacks", () => {
         const indexCss = readFileSync(join(distDir, "index.css"), "utf8");
         expect(indexCss).not.toMatch(/&\[|&:|&>/);
+        expect(indexCss).not.toContain("--lightningcss-");
+        expect(indexCss).not.toMatch(/\[data-theme=["']?high-contrast["']?\]/);
         expect(indexCss).toContain("oklch(");
         expect(indexCss).toContain("color-mix(");
         expect(indexCss).toContain("@media (forced-colors:active)");
+        expect(indexCss).toContain("@media (prefers-contrast:more)");
         expect(indexCss).toContain("@media print");
         expect(indexCss).toContain("[dir=rtl]");
+
+        for (const comp of [
+            "progress.css",
+            "meter.css",
+            "skeleton.css",
+            "slider.css",
+            "tabs.css",
+            "segmented.css",
+            "rating.css",
+            "tooltip.css",
+            "dropdown.css",
+            "select.css",
+            "avatar.css",
+            "tree.css",
+            "nav-menu.css",
+            "command.css",
+        ]) {
+            const css = readFileSync(join(distDir, "components", comp), "utf8");
+            expect(css, `${comp} missing forced-colors support`).toContain(
+                "@media (forced-colors:active)"
+            );
+            expect(css, `${comp} contains dead [data-theme=high-contrast]`).not.toMatch(
+                /\[data-theme=["']?high-contrast["']?\]/
+            );
+        }
+
+        const selectCss = readFileSync(join(distDir, "components", "select.css"), "utf8");
+        expect(selectCss).toContain("max(24px,");
+
+        const contractFiles = readdirSync(join(distDir, "contract"));
+        expect(contractFiles.filter((f) => f.endsWith(".map"))).toEqual([]);
     });
 
     it("emits components-only dist/components.css without inlined styles-core layers", () => {
@@ -191,6 +240,28 @@ describe("@bestiary-ui/styles build artifacts", () => {
             readFileSync(join(distDir, "vscode.html-custom-data.json"), "utf8")
         );
         expect(vscodeHtml.version).toBe(1.1);
+        const themeAttr = vscodeHtml.globalAttributes.find(
+            (a: { name: string }) => a.name === "data-theme"
+        );
+        expect(themeAttr.values.map((v: { name: string }) => v.name)).toEqual([
+            "light",
+            "dark",
+            "system",
+        ]);
+        const contrastAttr = vscodeHtml.globalAttributes.find(
+            (a: { name: string }) => a.name === "data-contrast"
+        );
+        expect(contrastAttr.values.map((v: { name: string }) => v.name)).toEqual([
+            "normal",
+            "high",
+        ]);
+        const densityAttr = vscodeHtml.globalAttributes.find(
+            (a: { name: string }) => a.name === "data-density"
+        );
+        expect(densityAttr.values.map((v: { name: string }) => v.name)).toEqual([
+            "normal",
+            "compact",
+        ]);
         expect(
             vscodeHtml.globalAttributes.some((a: { name: string }) => a.name === "data-variant")
         ).toBe(true);
@@ -200,14 +271,34 @@ describe("@bestiary-ui/styles build artifacts", () => {
         expect(
             vscodeHtml.globalAttributes.some((a: { name: string }) => a.name === "data-radius")
         ).toBe(true);
+        const dataLabelAttr = vscodeHtml.globalAttributes.find(
+            (a: { name: string }) => a.name === "data-label"
+        );
+        expect(dataLabelAttr).toBeDefined();
+        expect(dataLabelAttr.values).toBeUndefined();
+
+        const webTypesLabel = webTypes.contributions.html.attributes.find(
+            (a: { name: string }) => a.name === "data-label"
+        );
+        expect(webTypesLabel?.value?.type).toBe("string");
 
         const vscodeCss = JSON.parse(
             readFileSync(join(distDir, "vscode.css-custom-data.json"), "utf8")
         );
         expect(vscodeCss.version).toBe(1.1);
-        expect(
-            vscodeCss.properties.some((p: { name: string }) => p.name === "--b-color-primary")
-        ).toBe(true);
+        for (const expectedToken of [
+            "--b-color-primary",
+            "--b-hc-ring-color",
+            "--b-progress-value",
+            "--b-meter-value",
+            "--b-color-value",
+            "--b-color-hue-value",
+        ]) {
+            expect(
+                vscodeCss.properties.some((p: { name: string }) => p.name === expectedToken),
+                `Missing ${expectedToken} in vscode.css-custom-data.json`
+            ).toBe(true);
+        }
     });
 
     it("has no @apply directives and no dependency on @bestiary-ui/styles-utils", () => {

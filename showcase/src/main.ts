@@ -9,11 +9,12 @@ import {
   BESTIARY_CLASSES,
   type DrawerSide,
   type Severity,
-  type ThemeName,
 } from "../../src/contract/index.js";
 import { COMPONENT_CATALOG, type ComponentDoc, type ComponentGroup } from "./catalog.js";
 
-const THEMES: Array<{ id: ThemeName; label: string }> = [
+type ShowcaseTheme = "default" | "dark" | "high-contrast" | "compact";
+
+const THEMES: Array<{ id: ShowcaseTheme; label: string }> = [
   { id: "default", label: "Default" },
   { id: "dark", label: "Dark" },
   { id: "high-contrast", label: "High-Contrast" },
@@ -200,7 +201,7 @@ app.innerHTML = `
               <label class="b-field-label" for="studio-primary">Primary Color (<code>--b-color-primary</code>)</label>
               <div class="docs-row">
                 <input type="color" id="studio-primary" class="docs-color-input" value="#158f5e" />
-                <button class="b-btn" data-size="xs" data-variant="soft" data-preset-primary="oklch(54% 0.16 155)">Emerald</button>
+                <button class="b-btn" data-size="xs" data-variant="soft" data-preset-primary="oklch(50% 0.15 164)">Emerald</button>
                 <button class="b-btn" data-size="xs" data-variant="soft" data-preset-primary="oklch(55% 0.22 260)">Indigo</button>
                 <button class="b-btn" data-size="xs" data-variant="soft" data-preset-primary="oklch(58% 0.21 25)">Crimson</button>
               </div>
@@ -400,13 +401,19 @@ const cbIndet = document.querySelector<HTMLInputElement>("#cb-indet");
 if (cbIndet) cbIndet.indeterminate = true;
 
 // Theme switcher (syncs desktop + mobile drawer buttons)
-function applyTheme(theme: ThemeName): void {
+function applyTheme(theme: ShowcaseTheme): void {
+  document.documentElement.removeAttribute("data-density");
+  document.documentElement.removeAttribute("data-contrast");
   if (theme === "compact") {
-    document.documentElement.setAttribute("data-theme", "default");
+    document.documentElement.setAttribute("data-theme", "light");
     document.documentElement.setAttribute("data-density", "compact");
+  } else if (theme === "high-contrast") {
+    document.documentElement.setAttribute("data-theme", "light");
+    document.documentElement.setAttribute("data-contrast", "high");
+  } else if (theme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
   } else {
-    document.documentElement.removeAttribute("data-density");
-    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.setAttribute("data-theme", "light");
   }
   document.querySelectorAll<HTMLButtonElement>("[data-theme-pick]").forEach((b) => {
     b.dataset.variant = b.dataset.themePick === theme ? "solid" : "outline";
@@ -415,7 +422,7 @@ function applyTheme(theme: ThemeName): void {
 applyTheme("default");
 
 document.querySelectorAll<HTMLButtonElement>("[data-theme-pick]").forEach((btn) => {
-  btn.addEventListener("click", () => applyTheme(btn.dataset.themePick as ThemeName));
+  btn.addEventListener("click", () => applyTheme(btn.dataset.themePick as ShowcaseTheme));
 });
 
 // Mobile drawer

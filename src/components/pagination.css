@@ -38,8 +38,8 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: var(--b-pagination-item-size);
-        height: var(--b-pagination-item-size);
+        min-width: max(24px, var(--b-pagination-item-size));
+        height: max(24px, var(--b-pagination-item-size));
         padding-inline: calc(var(--b-space-unit) * 2.25);
         border: var(--b-border-width) solid var(--b-border-default);
         border-radius: var(--b-pagination-radius);
@@ -54,7 +54,13 @@
             var(--b-duration-fast) var(--b-ease-default), color var(--b-duration-fast)
             var(--b-ease-default);
 
-        &:hover:not(:disabled, [aria-disabled="true"], [aria-current="page"]) {
+        &:hover:not(
+                :disabled,
+                [aria-disabled="true"],
+                [data-disabled="true"],
+                [data-disabled=""],
+                [aria-current="page"]
+            ) {
             background-color: var(--b-bg-muted);
             border-color: var(--b-border-strong);
         }
@@ -66,9 +72,20 @@
         }
 
         &:disabled,
-        &[aria-disabled="true"] {
+        &[aria-disabled="true"],
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.45;
             pointer-events: none;
+        }
+    }
+
+    @media (forced-colors: active) {
+        .b-pagination-item[aria-current="page"] {
+            forced-color-adjust: none;
+            background-color: Highlight;
+            border-color: Highlight;
+            color: HighlightText;
         }
     }
 }

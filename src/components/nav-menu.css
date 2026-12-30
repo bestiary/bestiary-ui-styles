@@ -56,7 +56,7 @@
         transition: background-color var(--b-duration-fast) var(--b-ease-default), color
             var(--b-duration-fast) var(--b-ease-default);
 
-        &:hover:not(:disabled, [aria-disabled="true"]) {
+        &:hover:not(:disabled, [aria-disabled="true"], [data-disabled="true"], [data-disabled=""]) {
             background-color: var(--b-bg-muted);
             color: var(--b-text-main);
         }
@@ -64,14 +64,34 @@
         &[aria-current="page"],
         &[data-state="active"] {
             background-color: color-mix(in oklch, var(--b-color-primary) 14%, transparent);
-            color: var(--b-color-primary);
+            color: color-mix(in oklch, var(--b-color-primary), var(--b-text-main) 30%);
             font-weight: 600;
+
+            [data-contrast="high"] & {
+                color: var(--b-text-main);
+            }
+
+            @media (prefers-contrast: more) {
+                :root:not([data-contrast="normal"]) & {
+                    color: var(--b-text-main);
+                }
+            }
         }
 
         &:disabled,
-        &[aria-disabled="true"] {
+        &[aria-disabled="true"],
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.45;
             pointer-events: none;
+        }
+    }
+
+    @media (forced-colors: active) {
+        .b-nav-item:is([aria-current="page"], [data-state="active"]) {
+            forced-color-adjust: none;
+            background-color: Highlight;
+            color: HighlightText;
         }
     }
 }

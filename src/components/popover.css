@@ -7,6 +7,7 @@
         --b-popover-shadow: var(--b-shadow-lg);
         --b-popover-pad: calc(var(--b-space-unit) * 4);
 
+        margin: 0;
         padding: var(--b-popover-pad);
         border: var(--b-border-width) solid var(--b-popover-border);
         border-radius: var(--b-popover-radius);
@@ -47,6 +48,12 @@
                 opacity: 0;
                 transform: translateY(-4px);
             }
+        }
+    }
+
+    @media print {
+        .b-popover {
+            display: none !important;
         }
     }
 }

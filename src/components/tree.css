@@ -11,7 +11,8 @@
         color: var(--b-text-main);
 
         &[aria-disabled="true"],
-        &[data-disabled="true"] {
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.55;
             pointer-events: none;
         }
@@ -45,14 +46,26 @@
         }
 
         &[aria-selected="true"],
-        &[data-selected="true"] {
+        &[data-selected="true"],
+        &[data-selected=""] {
             background-color: color-mix(in oklch, var(--b-color-primary) 14%, transparent);
-            color: var(--b-color-primary);
+            color: color-mix(in oklch, var(--b-color-primary), var(--b-text-main) 30%);
             font-weight: 500;
+
+            [data-contrast="high"] & {
+                color: var(--b-text-main);
+            }
+
+            @media (prefers-contrast: more) {
+                :root:not([data-contrast="normal"]) & {
+                    color: var(--b-text-main);
+                }
+            }
         }
 
         &[aria-disabled="true"],
-        &[data-disabled="true"] {
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.45;
             pointer-events: none;
         }
@@ -87,5 +100,13 @@
         margin-inline-start: calc(var(--b-space-unit) * 2.5);
         border-inline-start: var(--b-border-width) solid var(--b-border-default);
         list-style: none;
+    }
+
+    @media (forced-colors: active) {
+        .b-tree-row:is([data-selected="true"], [data-selected=""], [aria-selected="true"]) {
+            forced-color-adjust: none;
+            background-color: Highlight;
+            color: HighlightText;
+        }
     }
 }

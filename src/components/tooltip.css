@@ -8,6 +8,7 @@
         --b-tooltip-py: calc(var(--b-space-unit) * 1.25);
 
         display: inline-block;
+        margin: 0;
         padding-inline: var(--b-tooltip-px);
         padding-block: var(--b-tooltip-py);
         border: 0;
@@ -47,6 +48,18 @@
             @starting-style {
                 opacity: 0;
             }
+        }
+    }
+
+    @media (forced-colors: active) {
+        .b-tooltip {
+            border: 1px solid CanvasText;
+        }
+    }
+
+    @media print {
+        .b-tooltip {
+            display: none !important;
         }
     }
 }

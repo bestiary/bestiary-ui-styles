@@ -56,14 +56,14 @@ Covers **`dropdown`** (`.b-menu`), **`popover`**, **`tooltip`**, **`toast`**, an
   code='<div class="b-toast-viewport" data-position="bottom-right">
   <div class="b-toast" data-severity="success">
     <div class="b-toast-title">Published</div>
-    <div class="b-toast-body">All 64 CSS entry points compiled with zero warnings.</div>
+    <div class="b-toast-body">All 69 CSS entry points compiled with zero warnings.</div>
   </div>
 </div>'
 >
   <div class="vp-demo-col" style="max-width:24rem;">
     <div class="b-toast" data-severity="primary">
       <div class="b-toast-title">Build Succeeded</div>
-      <div class="b-toast-body">All 64 CSS entry points compiled cleanly.</div>
+      <div class="b-toast-body">All 69 CSS entry points compiled cleanly.</div>
     </div>
     <div class="b-toast" data-severity="danger">
       <div class="b-toast-title">Validation Warning</div>

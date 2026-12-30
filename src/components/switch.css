@@ -47,26 +47,32 @@
 
         &[data-severity="secondary"] {
             --b-accent: var(--b-color-secondary);
+            --b-on-accent: var(--b-color-on-secondary);
         }
 
         &[data-severity="success"] {
             --b-accent: var(--b-color-success);
+            --b-on-accent: var(--b-color-on-success);
         }
 
         &[data-severity="info"] {
             --b-accent: var(--b-color-info);
+            --b-on-accent: var(--b-color-on-info);
         }
 
         &[data-severity="warning"] {
             --b-accent: var(--b-color-warning);
+            --b-on-accent: var(--b-color-on-warning);
         }
 
         &[data-severity="danger"] {
             --b-accent: var(--b-color-danger);
+            --b-on-accent: var(--b-color-on-danger);
         }
 
         &[data-severity="contrast"] {
             --b-accent: var(--b-color-contrast);
+            --b-on-accent: var(--b-color-on-contrast);
         }
 
         &[data-size="xs"] {
@@ -94,6 +100,7 @@
             background-color: var(--b-accent);
 
             &::after {
+                background-color: var(--b-on-accent);
                 transform: translateX(calc(var(--b-switch-width) - var(--b-switch-height)));
             }
 
@@ -106,13 +113,15 @@
 
         /* Use box-shadow instead of outline so :focus-visible ring never collides with invalid state */
         &[aria-invalid="true"],
-        &[data-invalid="true"] {
+        &[data-invalid="true"],
+        &[data-invalid=""] {
             box-shadow: 0 0 0 2px var(--b-color-danger);
         }
 
         &:disabled,
         &[aria-disabled="true"],
-        &[data-disabled="true"] {
+        &[data-disabled="true"],
+        &[data-disabled=""] {
             opacity: 0.5;
             cursor: not-allowed;
         }

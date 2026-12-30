@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { selectedTheme } from "../state";
+import { previewThemeAttrs, selectedTheme } from "../state";
 
 const primary = ref("oklch(50% 0.15 155)");
 const spaceUnit = ref(0.25);
@@ -30,7 +30,7 @@ function reset() {
     <div class="vp-demo-controls">
       <label>
         Primary
-        <button type="button" class="vp-demo-tab" @click="primary = 'oklch(50% 0.15 155)'">Emerald</button>
+        <button type="button" class="vp-demo-tab" @click="primary = 'oklch(50% 0.15 164)'">Emerald</button>
         <button type="button" class="vp-demo-tab" @click="primary = 'oklch(55% 0.22 260)'">Indigo</button>
         <button type="button" class="vp-demo-tab" @click="primary = 'oklch(58% 0.21 25)'">Crimson</button>
         <button type="button" class="vp-demo-tab" @click="primary = 'oklch(62% 0.17 55)'">Amber</button>
@@ -45,7 +45,7 @@ function reset() {
       </label>
     </div>
 
-    <div class="vp-bestiary-stage" :data-theme="selectedTheme" :style="stageStyle">
+    <div class="vp-bestiary-stage" v-bind="previewThemeAttrs(selectedTheme)" :style="stageStyle">
       <div class="vp-demo-col">
         <div class="vp-demo-row">
           <button class="b-btn" data-variant="solid">Solid</button>

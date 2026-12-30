@@ -26,6 +26,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      - run: pnpm build:showcase
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       - name: Create Release Pull Request or Publish to npm
